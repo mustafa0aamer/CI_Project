@@ -1,0 +1,2381 @@
+Received: 31 March 2020
+
+Revised: 12 February 2021
+
+Accepted: 8 May 2021
+
+DOI: 10.1002/isaf.1498
+
+R E S E A R C H A R T I C L E
+
+Particle swarm optimization approach to portfolio construction
+
+Ren-Raw Chen1
+
+| Wiliam Kaihua Huang2
+
+| Shih-Kuo Yeh3
+
+1Graduate School of Business Administration,
+Fordham University, New York, NY, USA
+
+Summary
+
+2Union Bank of Switzerland, Shanghai, China
+
+Particle swarm optimization (PSO) is an artificial intelligence technique that can be
+
+3Department of Finance, National Chung
+Hsing University, Taichung, Taiwan
+
+Correspondence
+Shih-Kuo Yeh, Department of Finance,
+National Chung Hsing University,
+250 Kuo-Kuang Road, Taichung 402,
+Taiwan.
+Email: seiko@nchu.edu.tw
+
+used to find approximate solutions to extremely difficult or impossible numeric
+
+optimization problems. Recently, PSO algorithms have been widely used in solving
+
+complex financial optimization problems. This paper presents a PSO approach to
+
+solve a portfolio construction problem, since this methodology is a population-based
+
+heuristic algorithm that is suitable for solving high-dimensional constrained optimiza-
+
+tion problems. The computational results show that PSO algorithms have advantages
+
+in optimizing the Sortino ratio, especially in speed, when the size of the portfolio is
+
+large.
+
+K E Y W O R D S
+
+particle swarm optimization, portfolio construction, Sortino ratio
+
+1
+
+|
+
+I N T RO DU CT I O N
+
+Though the use of PSO in finance applications has been volumi-
+
+nous (see Section 2), there have only been a limited number of papers
+
+Portfolio optimization (or portfolio construction) has had a long his-
+
+using PSO on portfolios. Unfortunately, either (1) they employ very
+
+tory, and yet it remains as one of the most popular research topics in
+
+few stocks (Kendall & Su, 2005; Zhu et al., 2011), (2) experiments are
+
+finance. Investors, especially institutional investors, pay attention to
+
+performed on simulated data (Corazza et al., 2013), or (3) they explore
+
+portfolio construction in a high-dimensional space, namely using
+
+limitations of PSO in complex constrained problems (Cura, 2009).
+
+fewer observations than the number of assets to construct an esti-
+
+What we demonstrate in this paper is the power of PSO in a high-
+
+mated diversified portfolio. The high-dimensional portfolio construc-
+
+tion problem is popular and realistic, as there are, indeed, many assets
+
+dimensional search and how it can be easily used for a large number
+of stocks such as the S&P 500 portfolio.2 In particular, we compare
+
+in the market. Yet, until recently, high-dimensional portfolio construc-
+
+the performance of PSO with SciPy, a popular Python optimization
+
+tion problems were computationally impermissible. Luckily, with the
+
+algorithm, and examine how constraints imposed on the portfolio
+
+help of fast-growing artificial intelligence (AI) techniques, this high-
+
+optimization problem (see Section 2 for details) render AI methods
+
+dimensional optimization problem can now possibly be solved by AI
+
+such as PSO particularly useful.
+
+techniques in a faster and better way.
+
+To demonstrate the importance of constraints for PSO, we
+
+Particle swarm optimization (PSO) is an AI technique that can be
+
+employ two very popular portfolio performance indices used by the
+
+used to find approximate solutions to extremely difficult or impossible
+
+financial
+
+industry:
+
+the Sharpe ratio index, which represents a
+
+numeric optimization problems. As a result, it is a natural choice to
+
+nonconstraint portfolio optimization problem, and the Sortino ratio
+
+use to solve the portfolio optimization problem. In particular, we dem-
+onstrate in constrained cases1 where PSO has the most advantage.
+
+index, which represents a constraint problem. Not only are these the
+
+two indices popular in practice, they are also similar to each other (cal-
+
+This is because constraints in constructing a portfolio lead to non-
+
+culation-wise) and yet different enough to cause drastic differences in
+
+differentiability of portfolio value in portfolio weights and, as
+expected, the usual numerical algorithms that require first‑ and
+
+PSO versus SciPy outcomes.
+
+In addition to the methodological advantage by comparing the
+
+second-order derivatives should fail.
+
+two indices, the introduction of PSO in solving the Sortino ratio index
+
+(first time in the literature) is useful in practice. The general portfolio
+
+We thank the two referees for their valuable comments. All errors are our own.
+
+theory (which the Sharpe ratio index is based upon) has been widely
+
+182
+
+© 2021 John Wiley & Sons, Ltd.
+
+wileyonlinelibrary.com/journal/isaf
+
+Intell Sys Acc Fin Mgmt. 2021;28:182–194.
+
+CHEN ET AL.
+
+183
+
+criticized to inappropriately measure risk using standard deviation
+
+Besides the original PSO, many modified PSO algorithms have
+
+(or variance) of stock returns. The reason is that standard deviation is
+“symmetrical,” in that it measures upside volatility (when the market
+
+been created for different portfolio optimization problems. Golmakani
+
+and Fazel (2011) come up with a CBIPSO algorithm which means
+
+rises) equally as downside volatility (when the market plummets). Yet,
+
+combining Binary PSO proposed by Kennedy and Eberhart (1997) and
+
+investors view upward volatility favorably and downward volatility
+
+improved PSO with mutation. The proposed combined binary
+
+only as risk. The Sortino ratio index efficiently corrects this bias. The
+
+and improved PSO performed better than a generic algorithm in opti-
+
+Sortino ratio will only include downward returns in the standard devi-
+
+mizing the efficient frontier. Deng et al. (2012) invent an improved
+
+ation calculation and, hence, only capture downward returns as risk.
+
+PSO combining mutation and linear decreasing coefficients to opti-
+
+This straightforward correction in computing the standard deviation
+
+mize the efficient frontier. The results confirm that the proposed PSO
+
+unfortunately causes the standard optimization algorithms that rely
+
+is more robust than other PSO-variants and outperforms other
+
+on differentiability to fail. As we demonstrate, PSO can outperform
+
+genetic algorithm, simulated annealing and Tabu search.
+
+SciPy in such a situation.
+
+In addition to portfolio optimization, PSO has been also used in
+
+Lastly, we compare a few varieties of PSO for the portfolio opti-
+
+other financial applications, some in combination with other AI/ML
+
+mization problem and find no improvements. The very basic PSO is
+
+methods. Cagcag Yolcu and Alpaslan (2018) used PSO in combination
+
+already efficient for the portfolio optimization problem.
+
+with a fuzzy time series to study the TAIEX stock index of Taiwan.
+
+The remainder of this paper is organized as follows. Section 2 pre-
+
+Gao and Su (2020) studied bitcoin returns from June 2, 2016, to
+
+sents a literature review. PSO algorithms and the portfolio optimiza-
+
+December 30, 2018, using PSO and other AI/machine-learning tools
+
+tion problem are explained in Section 3. Section 4 presents the
+
+(support vector machine and NN). In a series of studies, Lahmiri (2016,
+
+computational experimental results. Finally, the conclusions are drawn
+
+2017) investigated (1) six interest rate series and (2) electricity and
+
+in Section 5.
+
+2
+
+|
+
+L I T E R A T U R E R E V I EW
+
+crude oil prices using various varieties of neural networks in which
+
+PSO was used to determine the initial weights. In a subsequent article,
+
+Lahmiri (2018) tried to forecast intra-day stock prices with various AI/
+
+machine-learning models: support vector regression, singular spec-
+
+trum analysis, and PSO. Pradeepkumar and Ravi (2017) forecast the
+
+PSO is a heuristic optimization method proposed by Kennedy and
+
+volatilities of four exchange rates (JPY, GBP, EUR, and INR), two com-
+
+Eberhart (1995). In 2000, some popular heuristic optimization methods,
+
+modity indices (gold and crude oil), and two stock indices (S&P 500
+
+including genetic algorithm, Tabu search, and simulated annealing, were
+
+and NSE India Stock Index) using a PSO-trained quantile regression
+
+used to find the cardinality-constrained efficient frontier for a portfolio
+
+neural network. Lu et al. (2013) used a two-level PSO to solve a credit
+
+(Chang et al., 2000). Kendall and Su (2005), for the first time, applied
+
+PSO to solve the portfolio optimization problem based on the Sharpe
+
+portfolio management problem that sought to minimize the maximum
+expected loss due to defaults.3 Marinakis et al. (2009) used PSO for
+
+ratio subject to constraints of both restricted and unrestricted short
+
+feature selection and classification in credit risk and audit. Though
+
+selling. The PSO results outperformed Excel Solver on the portfolios
+
+neural networks are the common models for classifying credit quality,
+
+with 5, 12, and 20 stocks. Zhu et al. (2011) demonstrated that PSO is
+
+Marinakis et al. (2009) used PSO to select features that determine the
+
+better in optimizing the Sharpe ratio under restricted and unrestricted
+
+credit quality of a company.
+
+portfolio compared with a genetic algorithm and Excel Solver on port-
+
+A thorough review of the literature revealed that most compari-
+
+folios with 8, 15, and 49 assets. However, when optimizing the efficient
+
+sons are between heuristics (genetic algorithm, simulated annealing,
+
+frontier, Zhu et al. (2011) found PSO is only generally better than other
+
+and Tabu search) and Visual Basic for Applications. None of the
+
+methods. Also, their experiment illustrates that even using models with
+
+papers compare the results with the popular and powerful Python
+
+linear decreasing parameters cannot significantly improve the results.
+
+optimization package SciPy-SLSQP (sequential least-squares program-
+
+Corazza et al. (2013) relaxed the assumption that returns are elliptically
+
+ming). The experimental results of this paper will be compared with
+
+distributed and hence no easy solutions to the portfolio problem can be
+
+results optimized by SciPy in Section 4.
+
+found. In studying a series of novel risk measures (which are non-
+
+As the PSO-related literature is surveyed, we find that a speed
+
+differentiable) via a large number of simulations, they concluded that
+
+comparison and the relationship between algorithm speed and param-
+
+PSO provides satisfactory outcomes. Lastly, Cura (2009) employed
+
+eters setting seem rarely examined. Since speed is also a very crucial
+
+PSO to find the cardinality-constrained (i.e., a 0/1 selection variable
+
+factor in practical portfolio construction,
+
+its relevant performance
+
+was included in choosing stocks) efficient frontier. He compared PSO
+
+comparison will also be incorporated in Section 4.
+
+with three other search algorithms (genetic algorithm, tabu search, and
+
+simulated annealing) on four portfolios: the Hang Seng in Hong Kong,
+
+the DAX 100 in Germany, the FTSE 100 in the UK, the S&P 100 in
+
+3
+
+| A L G O R I T H M S A B O U T P S O
+
+the USA, and the Nikkei in Japan. The experimental results showed that
+
+none of the four heuristics significantly outperformed the others, but
+
+PSO is a kind of optimization algorithm in computer science. It was
+
+PSO was better when dealing with portfolio construction under
+
+invented by Kennedy and Eberhart (1995) by simulating the social
+
+low risk.
+
+behavior of flocking birds. Subsequently, a lot of research has been
+
+ 21600074, 2021, 3, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/isaf.1498 by Egyptian National Sti. Network (Enstinet), Wiley Online Library on [12/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License184
+
+CHEN ET AL.
+
+done about PSO, including parameter sensitivity analysis and modified
+
+PSO algorithms that improve the performance compared with the
+
+original PSO.
+
+Jamous et al. (2015) found that a new particle swarm with center
+
+of mass can perform better in convergence rate, complexity and scal-
+ability by introducing popular existing modified PSO algorithms –
+
+Center Particle Swarm Optimization and Linear Decreasing Weight
+
+Particle Swarm Optimization. The following will demonstrate more
+
+details about the original PSO and two modified PSO algorithms men-
+
+tioned above.
+
+3.1
+
+| Basic PSO
+
+and will focus on a local search. Similarly, c2 scales the contribution of
+swarm social experience. A larger c2 means the particle is confident
+about the swarm and pays more attention to a global search. So, there
+
+is a trade-off between a global and local search when balancing c1 and
+In our experiments, the parameters are set as c1 = 1.49618,
+c2.
+c2 = 1.49618, w = 0.7298, as suggested by van den Bergh and
+Engelbrecht (2006).
+
+| Particle swarm with center of mass
+
+3.2
+optimization
+
+Particle swarm with center of mass optimization (PSOCM) adds in a
+
+new virtual particle to the basic PSO by considering the swarm as
+
+PSO is a social population-based heuristic search algorithm for optimi-
+
+a system of point masses. The center of mass can be expressed as
+
+zation. A PSO swarm represents a population containing a lot of parti-
+
+cles. Each particle represents a possible solution. For portfolio
+
+optimization, each particle is a possible weight assignment for the
+portfolio. Denote the kth particle (where k = 1,…,K particles) at the lth
+iteration (where l = 1,…,L iterations) as Xl
+with n elements.4
+
+k ¼ ⟨x1, x2, …, xn⟩l
+
+k is a vector
+
+Initially, the particles are randomly dropped in a feasible area.
+
+Then, at each iteration, the particle Xl
+velocity Vl
+
+k will be updated according to
+k, which is also a vector with n dimensions. The update for-
+
+XnS
+
+XnS
+
+Xcm ¼
+
+F Xkð
+
+Þ
+
+k¼1
+
+k¼1
+
+1
+F Xkð
+
+Þ
+
+(cid:3)Xk
+
+ð3Þ
+
+where Xk and Xcm are both vectors, and nS is the number of particles
+in the swarm. The (cid:3) symbol in the equation represents element-wise
+
+multiplication; for example, the value of 1/F(Xk) will multiply each ele-
+ment in vector Xk.
+
+Then, the new velocity update rule can be formulated as follows:
+
+mula is as follows:
+
+k ¼ Xl
+Xlþ1
+
+k þ Vl
+
+k
+
+k ¼ wVl
+Vlþ1
+
+k þ c1r1
+
+(cid:4)
+
+pl
+k þ Xcm
+2
+
+(cid:5)
+
+(cid:2) Xl
+k
+
+þ c2r2
+
+(cid:4)
+
+gl þ Xcm
+2
+
+(cid:5)
+
+(cid:2) Xl
+k
+
+ð4Þ
+
+ð1Þ
+
+where the velocity is decided by the following rule, which is the
+
+essential part of the PSO algorithm:
+
+k ¼ wVl
+Vlþ1
+
+(cid:1)
+k þ c1r1 pl
+
+k (cid:2) Xl
+
+k
+
+(cid:3)
+
+(cid:1)
+þ c2r2 gl (cid:2) Xl
+k
+
+(cid:3)
+
+According to the study by Jamous et al.
+
+(2015), the term
+
+(cid:8)
+(cid:6)
+pl
+k þ Xcm
+
+(cid:9)
+(cid:7)
+=2
+
+(cid:2) Xl
+
+k is responsible for the attraction of a particle's cur-
+rent position towards its own best position and the center of mass of
+
+ð2Þ
+
+the swarm, which helps the cognitive behavior component to avoid
+
+where r1 and r2 are uniform random numbers and c1 and c2 are posi-
+tive acceleration coefficients. Each particle, which is a vector of values
+k ¼ ⟨x1, x2, …, xn⟩l
+k, is valued by target function F Xl
+Xl
+the target function is the Sharpe ratio (Equation 13) or the Sortino
+
+. In this paper,
+
+(cid:1) (cid:3)
+
+k
+
+ratio (Equation 16). If PSO is minimizing the target function, then the
+
+is the personal best position that
+
+less the target function value is the better the performance. In addi-
+tion, pl
+k ¼
+k
+⟨x1, x2, …, xn⟩l
+k has experienced since the first iteration. Moreover, gl is
+the global best position (at iteration l) that the whole swarm has expe-
+
+the particle Xl
+
+the local optima. The term gl þ Xcm
+k helps improve the diver-
+sity of the swarm during the global search. The parameters are set to
+be c1 = 0.5, c2 = 2.3, w = 0.5 for the experiment part of this paper.
+
+½
+ð
+
+Þ=2
+
+(cid:4) (cid:2) Xl
+
+3.3
+
+|
+
+Linear decreasing coefficients technique
+
+As mentioned, coefficients c1, c2, and w control the trade-off between
+a global search and local search. Since the particles are randomly
+
+dropped in the feasible space at the initial stage, then intuitively the
+
+particles should focus on a global search in the beginning; then, when
+
+rienced since the first iteration. Finally, w is the decay factor for previ-
+
+converging at the final stage, the particles should pay more attention
+
+ous velocity. Intuitively, the velocity is comprised of three velocity
+
+to a local search. To achieve this goal, the coefficients can decrease or
+
+components: the previous velocity, a velocity toward the personal
+
+increase linearly as iteration increases. This technique can be formu-
+
+best position, and a velocity toward the global best position.
+
+lated as follows:
+
+PSO is controlled by three parameters: w, c1, and c2. The
+constant w measures the weight for previous velocity, if w ≤ 1 the
+
+velocity will decay overtime until it becomes zero, if w > 1, the veloc-
+
+ity will keep accelerating and cannot move back. The first scale con-
+
+stant c1 scales the contribution of personal cognitive experience.
+A larger c1 relative to c2 means the particle is confident about itself
+
+w ¼ wmin (cid:2) wmax
+
+ð
+
+Þ
+
+þ wmax
+
+c1 ¼ c1,min (cid:2) c1,max
+
+ð
+
+þ c1,max
+
+ð5Þ
+
+c2 ¼ c2,max (cid:2) c2,min
+
+ð
+
+þ c1,min
+
+L (cid:2) k
+L
+k
+L
+k
+L
+
+Þ
+
+Þ
+
+ 21600074, 2021, 3, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/isaf.1498 by Egyptian National Sti. Network (Enstinet), Wiley Online Library on [12/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons LicenseCHEN ET AL.
+
+185
+
+where L is the maximum iteration the PSO algorithms can run, which
+
+investment performance and minimize their risk. The problem can be
+
+is set to be 100 in the experiment part, and k represents the current
+
+formulated as follows:
+
+iteration. PSO and PSOCM with this technique are denoted as PSOLD
+
+and PSOCMLD, respectively.
+
+3.4
+
+| Constraint satisfaction
+
+For the portfolio optimization problem, there is a necessary con-
+
+straint, Equation 3, that is the sum of weights equals to one and
+
+an optional short-selling constraint, Equation 5. Since the particle
+
+moves randomly,
+
+in most cases, the particle cannot provide a
+
+feasible solution after position update. This paper employs the
+
+following algorithm proposed by Cura (2009) to make sure the
+
+particle is feasible.
+
+k ¼ ⟨x1, x2,…, xn⟩l
+
+For portfolio optimization, vector Xl
+n asset weights. xi represents the ith element in Xl
+for ith asset. (The subscript k in Xl
+
+k contains
+k or, say, the weight
+k means the kth particle in the
+swarm, which is different from the subscript i in xi). In order to let each
+particle be feasible and satisfy Equation 5, four different measures
+(δ*, ε*, η, and ϕ) about the sum of difference between original weight xi
+and bounds ui or ℓi are defined as follows:
+
+max μ
+
+P ¼
+
+min σ2
+
+P ¼
+
+X
+
+n
+
+xiμ
+i
+X
+n
+
+i¼1
+X
+n
+
+i¼1
+
+j¼1
+
+subject to
+
+X
+n
+
+i¼1
+
+xi ¼ 1
+
+xixjσij
+
+ð8Þ
+
+ð9Þ
+
+where n is the total number of assets, xi is the weight for the ith asset
+in the portfolio, μi = E[Ri] is the expected return of asset i (and Ri is
+the random return), σij = cov[Ri, Rj] is the covariance between returns
+i and j, σ2
+P (measure for risk) is the variance of the portfolio return, and
+μP = E[RP] is the expected return for the portfolio.
+
+With data, individual means and variances/covariances are com-
+
+puted as follows:
+
+μ
+i ¼ E Ri
+½
+(cid:4)
+X
+1
+T
+T
+
+¼
+
+t¼1
+
+Ri,t
+
+ð10Þ
+
+δ(cid:5) ¼
+
+ε(cid:5) ¼
+
+η ¼
+
+ϕ ¼
+
+X
+n
+
+i¼1
+X
+n
+
+i¼1
+X
+n
+
+i¼1
+X
+n
+
+i¼1
+
+f
+
+max 0,ui (cid:2) xi
+max 0,xi (cid:2) ℓi
+
+f
+
+g
+
+g
+
+f
+
+max 0,xi (cid:2) ui
+max 0, ℓi (cid:2) xi
+
+f
+
+g
+
+g
+
+and
+
+ð6Þ
+
+(cid:8)
+
+(cid:9)
+
+σij ¼ cov Ri, Rj
+X
+1
+T
+T (cid:2) 1
+
+¼
+
+t¼1
+
+Ri,t (cid:2) μ
+ð
+i
+
+(cid:6)
+Þ Rj,t (cid:2) μ
+j
+
+(cid:7)
+
+ð11Þ
+
+If a particle exceeds the upper bound or goes below the lower
+
+bound on any dimension, then it will be arranged as follows:
+
+where T is the total number of observations in the data.
+
+8
+
+>>>>>><
+>>>>>>:
+
+ℓi
+ui
+
+xi þ
+
+xi þ
+
+xi ¼
+
+ui (cid:2) xi
+δ(cid:5)
+xi (cid:2) ℓi
+ε(cid:5)
+
+η
+
+ϕ
+
+An alternative (and equivalent) calculation of mean and variance
+
+of the portfolio can be computed more conveniently as follows:
+
+ð7Þ
+
+where
+
+μ
+P ¼
+
+σ2
+P ¼
+
+X
+T
+
+1
+T
+
+1
+T (cid:2) 1
+
+RP,t
+
+t¼1
+X
+T
+
+t¼1
+
+RP,t (cid:2) μ
+ð
+P
+
+Þ2
+
+ð12Þ
+
+3.5
+
+| Portfolio selection problem
+
+RP,t ¼
+
+X
+n
+
+i¼1
+
+wiRi,t
+
+Now we turn to the portfolio problem. The variables to be solved for
+⟨x1, x2, …, xn⟩ are portfolio weights. Each particle i at
+j contains n such weights ⟨x1, x2, …, xn⟩l
+iteration,
+for each particle,
+(as personal best pl
+
+k. As we loop through each
+its best history will be recorded
+k). The best of the personal bests will be the global
+best gl. At each iteration, the global best is updated, and convergence
+can be reached after a large enough number of iterations.
+
+iteration
+
+The mean–variance problem is a multiobjective optimization
+
+problem (specifically,
+
+two
+
+objectives). This
+
+is
+
+a
+
+nontrivial
+
+optimization problem. No single solution exists that can simulta-
+
+neously satisfy two objectives optimally. As a result, there are sev-
+
+eral optimal solutions, which are called Pareto optimal solutions.
+
+Among Pareto optimal solutions, none of the objective functions
+
+According to the Markowitz (1952) mean and variance model, risk
+
+can be improved while not degrading other object functions. Then
+
+is represented by the variance of the portfolio returns and the perfor-
+
+the efficient
+
+frontier
+
+is interpolated by all
+
+the Pareto optimal
+
+mance by the expected return.
+
+Investors wish to maximize their
+
+solutions.
+
+ 21600074, 2021, 3, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/isaf.1498 by Egyptian National Sti. Network (Enstinet), Wiley Online Library on [12/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License186
+
+CHEN ET AL.
+
+Sharpe (1966) introduced a measure of risk-adjusted portfolio
+
+multiple locally optimal points within each region. Consequently, as
+
+performance and proposed a reward-to-variability ratio (called the
+
+the number of assets increases,
+
+they become complex high-
+
+Sharpe ratio or Sharpe index), which is defined as follows:
+
+dimensional problems. In the rest of this paper, the performance and
+
+ISharpe ¼
+
+μ
+
+P (cid:2) Rf
+σP
+
+where Rf is the return from the risk-free asset and
+
+r
+
+ﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+Þ2
+
+RP,t (cid:2) μ
+ð
+P
+
+X
+T
+
+1
+T (cid:2) 1
+
+t¼1
+
+σP ¼
+
+ð13Þ
+
+ð14Þ
+
+speed of SciPy-SLSQP, standard PSO and PSOCM will be tested on
+
+these optimization problems. SciPy is a popular, free and open-source
+
+Python library used for scientific computing and technical computing.
+
+In addition, SLSQP optimizer is a sequential least-squares program-
+
+ming algorithm that uses the traditional quasi-Newton method to
+
+obtain optimal solutions. Since it is a key algorithm included in SciPy
+
+packages, we choose SciPy-SLSQP as the benchmark for comparison
+
+testing.
+
+The Sharpe ratio represents the extra return per unit risk. Using
+
+Equation 13 as the objective function, and subject to Equation 9, is a
+
+4
+
+|
+
+EX PE RI MENT AL RE SU LT S
+
+single-objective portfolio optimization problem. Since the portfolio
+
+weights can be negative and positive,
+
+this is an unrestricted
+
+This part will test the performance and speed of SciPy-SLSQP, PSO,
+
+portfolio optimization. When returns are normally distributed, a
+
+and PSOCM on five portfolios with different number of assets for
+
+closed-form solution exists for the portfolio weights that can be the
+
+RSharpe, URSharpe and RSortino portfolio optimization problems.
+
+benchmark for this problem.
+
+Restricted portfolio optimization places a constraint on the
+
+weights of assets. It can be formulated as follows:
+
+ℓi < xi < ui
+
+ð15Þ
+
+where ℓi is the lower bound for the weight of the ith asset and ui is its
+upper bound.
+
+If portfolio construction is restricted from short-selling, which
+means ℓi is always nonnegative, then portfolio optimization is defined
+as to maximize Equation 13 subject to Equations 9 and 15 and there
+
+Also, the effect of the number of particles on performance and speed
+
+will be tested. The experiment was done on a PC with Intel Core
+i7–7,700 3.6GHz and the algorithms are coded using Python 3.7.
+
+We note that SciPy is an “off-the-shelf” library popular in the
+
+Python community. PSO and its variants are coded from scratch.
+The parameters of the PSO are set as c1 = 0.25, c2 = 0.25, w = 0.9.
+The two random numbers r1 and r2 in Equation 2 are uniform
+random numbers. Initial positions p0
+k (for all particles
+k = 1,…,K) are also uniform random numbers.
+
+k and velocities V0
+
+exists no closed-form solution.
+
+4.1
+
+| Data
+
+Traditionally, risk measure is represented as standard deviation of
+
+the portfolio return. It considers both upside and downside moves,
+
+The data are daily stock price from S& 500 index components from
+
+which is unreasonable. Sortino (1994) introduced a new risk-adjusted
+
+October 2017 to October 2018. The S&P 500 contains 500 stocks,
+
+measure of portfolio performance that only takes the downside move
+
+and the data are resampled into eight portfolios with different num-
+
+as the risk measure. It can be formulated as follows:
+
+bers of stocks. By the way, their components are overlapped and
+
+ISortino ¼
+
+μ(cid:5)
+P (cid:2) Rf
+σ(cid:5)
+P
+
+where
+
+σ(cid:5)
+P ¼
+
+r
+
+ﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+X
+(cid:7)
+T
+2
+
+(cid:6)
+P,t (cid:2) μ(cid:5)
+R(cid:5)
+
+P
+
+t¼1
+
+ð16Þ
+
+ð17Þ
+
+P is the portfolio returns below the risk-free rate. Hence, μ(cid:5)
+and R(cid:5)
+P and
+σ(cid:5)
+P can be viewed as the mean and standard deviation of those returns
+that fall below a certain target return. In other words, only those
+
+returns, but not all returns, are used in the mean and variance
+
+calculation.
+
+selected at random.
+
+4.2
+
+| Unrestricted Sharpe ratio
+
+This section starts from the simplest case, the unrestricted Sharpe
+
+ratio index. Since there is a closed-form solution that can be used as a
+
+benchmark, we can examine the accuracies of the two numerical
+
+methods (SciPy and PSO) and, furthermore, the time required for the
+
+computation to achieve such an accuracy (note that the closed-form
+
+solution can be computed infinitely fast).
+
+The experiment used portfolios with 10, 25, 50, 100, and
+200 stocks.5 Figure 1 shows that the SciPy algorithm performs really
+
+well on this optimization problem. The Sharpe ratios obtained from
+
+These optimization problems are all nonconvex problems, which
+
+SciPy are same as the values of the closed-form solutions, which are
+
+means any problem where the objective or any of the constraints are
+
+3.390, 5.404, 8.971, 14.296, and 30.471 respectively for portfolios
+
+nonconvex. Such problems may have multiple feasible regions and
+
+with 10, 25, 50, 100, and 200 stocks. On the other hand, PSO and
+
+ 21600074, 2021, 3, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/isaf.1498 by Egyptian National Sti. Network (Enstinet), Wiley Online Library on [12/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons LicenseCHEN ET AL.
+
+187
+
+F I G U R E 1
+
+Performance comparison of unrestricted Sharpe ratio
+
+F I G U R E 2
+
+Speed comparison of
+
+unrestricted Sharpe ratio
+
+PSOCM perform poorly, especially when the number of stocks is
+
+Certainly, it is clear that the reason SciPy can produce such an
+
+large. For example, for 10 and 25 stocks, PSO produces Sharpe ratios
+
+accurate approximation (no error
+
+in the third decimal digit)
+
+is
+
+of 3.312 and 4.877, respectively, both of which are slightly lower than
+
+because the Sharpe ratio index is differentiable in portfolio
+
+the correction solutions. However, in the case of 200 stocks, PSO
+
+weights. As a result, it can quickly use first and second derivatives
+
+produces a Sharpe ratio of 10.612, which is substantially lower than
+
+to reach a better result in the next iteration, and it can converge
+
+the correct solution. PSOCM is even worse than PSO. This implies
+
+speedily. On the contrary, PSO relies on particles moving around in
+
+that PSO (or PSOCM) is not necessarily superior to a popular optimi-
+
+a heuristic manner to find 200 weights, which is unintelligent and
+
+zation tool such as SciPy. In fact, as we can see, it is significantly
+
+inefficient. Hence,
+
+it is not surprising that the results are not
+
+worse than SciPy in the given problem.
+
+as good.
+
+ 21600074, 2021, 3, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/isaf.1498 by Egyptian National Sti. Network (Enstinet), Wiley Online Library on [12/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License188
+
+CHEN ET AL.
+
+Figure 2 presents the time used by the various methods. The
+
+between 10 stocks and 200 stocks. PSO and PSOCM spend almost
+
+time SciPy spends is exponentially increasing as the number of
+
+the same amount time.
+
+stocks increases. For example, SciPy spends less than 0.5 s in the
+
+From this simple case, we conclude that the PSO family algo-
+
+cases of 10 and 25 stocks but more than 8 s in the case of
+
+rithms perform badly on the unrestricted Sharpe ratio optimization
+
+200 stocks. This is an increase in time required to arrive at an accu-
+
+problem. A gradient-based optimization method, like SciPy, performs
+
+rate solution of about 20 times. On the other hand, the time spent
+
+quite well and its result is almost the same as the closed-from
+
+by PSO and PSOCM only increases linearly (from 1 s to 2 s)
+
+solution.
+
+F I G U R E 3
+
+Performance comparison of restricted Sharpe ratio
+
+F I G U R E 4
+
+Speed comparison of
+
+restricted Sharpe ratio
+
+ 21600074, 2021, 3, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/isaf.1498 by Egyptian National Sti. Network (Enstinet), Wiley Online Library on [12/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons LicenseCHEN ET AL.
+
+189
+
+4.3
+
+| Restricted Sharpe ratio
+
+constraint is applied to the Sharpe ratio optimization. Moreover, there
+
+is no closed-form solution for this restricted optimization problem.
+
+In the previous section, the weights could be negative in order to
+
+For this part, the data are resampled into eight portfolios with
+
+short certain stocks. In reality, however, many investors or institutions
+
+10, 25, 50, 100, 200, 300, 400, and 500 stocks. All eight of the portfo-
+
+are restricted to construct a long-only portfolio. Hence, the long-only
+
+lios are used to calculate the results for comparison. As Figure 3
+
+F I G U R E 5
+
+Performance comparison of Sortino ratio
+
+F I G U R E 6
+
+Sortino ratio
+
+Speed comparison of
+
+ 21600074, 2021, 3, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/isaf.1498 by Egyptian National Sti. Network (Enstinet), Wiley Online Library on [12/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License190
+
+CHEN ET AL.
+
+shows, SciPy still dominates the other methods across the test cases
+
+4.4
+
+|
+
+Sortino ratio
+
+with different numbers of stocks. This can be interpreted that the
+
+Sharpe ratio is a continuous function, so a gradient-based optimiza-
+
+Since variance is not an appropriate approach to measure the risk, the
+
+tion method like SciPy is very effective.
+
+semi-variance introduced by Sortino (1994) could be a better alterna-
+
+However, Figure 4 demonstrates that the SciPy speed slows
+
+tive. That is because this risk measure is a modification of the Sharpe
+
+down dramatically as the number of stocks increases. In the case of a
+
+ratio and penalizes only those returns falling below a user-specified
+
+portfolio with 500 stocks, the time spent by SciPy is almost seven
+
+target or required rate of return, whereas the Sharpe ratio penalizes
+
+times as much as PSO or PSOCM.
+
+both upside and downside volatility equally. The semi-deviation
+
+F I G U R E 7
+
+Performance comparison of Sortino ratio (linear decreasing)
+
+F I G U R E 8
+
+Speed comparison of
+
+Sortino ratio (linear decreasing)
+
+ 21600074, 2021, 3, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/isaf.1498 by Egyptian National Sti. Network (Enstinet), Wiley Online Library on [12/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons LicenseCHEN ET AL.
+
+191
+
+T A B L E 1
+
+Restricted Sortino statistics for various asset-size portfolios after 10 trials
+
+10-assets portfolio
+
+SciPy speed (s)
+
+SciPy performance
+
+PSOCM speed (s)
+
+PSOCM performance
+
+PSO speed (s)
+
+PSO performance
+
+25-assets portfolio
+
+SciPy speed (s)
+
+SciPy performance
+
+PSOCM speed (s)
+
+PSOCM performance
+
+PSO speed (s)
+
+PSO performance
+
+50-assets portfolio
+
+SciPy speed (s)
+
+SciPy performance
+
+PSOCM speed (s)
+
+PSOCM performance
+
+PSO speed (s)
+
+PSO performance
+
+100-assets portfolio
+
+SciPy speed (s)
+
+SciPy performance
+
+PSOCM speed (s)
+
+PSOCM performance
+
+PSO speed (s)
+
+PSO performance
+
+200-assets portfolio
+
+SciPy speed (s)
+
+SciPy performance
+
+PSOCM speed (s)
+
+PSOCM performance
+
+PSO speed (s)
+
+PSO performance
+
+300-assets portfolio
+
+SciPy speed (s)
+
+SciPy performance
+
+PSOCM speed (s)
+
+PSOCM performance
+
+PSO speed (s)
+
+PSO performance
+
+400-assets portfolio
+
+SciPy speed (s)
+
+SciPy performance
+
+PSOCM speed (s)
+
+Mean
+
+0.8342
+
+1.8102
+
+1.3521
+
+1.8100
+
+1.1844
+
+1.8102
+
+3.1976
+
+2.4380
+
+1.3252
+
+2.4537
+
+1.1546
+
+2.4324
+
+10.97229
+
+3.32609
+
+1.53058
+
+3.37902
+
+1.29709
+
+3.33191
+
+22.36182
+
+4.29830
+
+1.90289
+
+4.34393
+
+1.57922
+
+4.35923
+
+220.0648
+
+3.9673
+
+2.6051
+
+3.6747
+
+2.2295
+
+3.7347
+
+222.0061
+
+3.9404
+
+3.2374
+
+3.6190
+
+2.8569
+
+3.6560
+
+659.5646
+
+4.7805
+
+3.8912
+
+SD
+
+0.0166
+
+0.0000
+
+0.0271
+
+0.0002
+
+0.0758
+
+0.0002
+
+0.0662
+
+0.0000
+
+0.0285
+
+0.0241
+
+0.0306
+
+0.0594
+
+0.18991
+
+0.00000
+
+0.05003
+
+0.01451
+
+0.03399
+
+0.14434
+
+0.18363
+
+0.00000
+
+0.07461
+
+0.02481
+
+0.05952
+
+0.03975
+
+2.5146
+
+0.0000
+
+0.1139
+
+0.1668
+
+0.0470
+
+0.2005
+
+1.0849
+
+0.0000
+
+0.1471
+
+0.1916
+
+0.0453
+
+0.2026
+
+5.6992
+
+0.0000
+
+0.2059
+
+Min
+
+Max
+
+0.8027
+
+1.8102
+
+1.2974
+
+1.8092
+
+0.9662
+
+1.8095
+
+3.1060
+
+2.4380
+
+1.2583
+
+2.2882
+
+1.1045
+
+2.2831
+
+10.71678
+
+3.32609
+
+1.42520
+
+3.34480
+
+1.23508
+
+2.77057
+
+21.98680
+
+4.29830
+
+1.72031
+
+4.25329
+
+1.47330
+
+4.21532
+
+0.8957
+
+1.8102
+
+1.4225
+
+1.8102
+
+1.3480
+
+1.8102
+
+3.5267
+
+2.4380
+
+1.3911
+
+2.4682
+
+1.2517
+
+2.4801
+
+12.04511
+
+3.32609
+
+1.65748
+
+3.40615
+
+1.36360
+
+3.42075
+
+22.69867
+
+4.29830
+
+2.08328
+
+4.39807
+
+1.77109
+
+4.40892
+
+218.0249
+
+236.4216
+
+3.9673
+
+2.2703
+
+3.1985
+
+2.1086
+
+3.2400
+
+3.9673
+
+2.8725
+
+3.9235
+
+2.3445
+
+4.0324
+
+220.4933
+
+228.1118
+
+3.9404
+
+2.9475
+
+3.1637
+
+2.7036
+
+3.0186
+
+651.1509
+
+4.7805
+
+3.4765
+
+3.9404
+
+3.5476
+
+3.9109
+
+2.9710
+
+3.9369
+
+685.9767
+
+4.7805
+
+4.3502
+
+(Continues)
+
+ 21600074, 2021, 3, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/isaf.1498 by Egyptian National Sti. Network (Enstinet), Wiley Online Library on [12/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License192
+
+T A B L E 1
+
+(Continued)
+
+PSOCM performance
+
+PSO speed (s)
+
+PSO performance
+
+500-assets portfolio
+
+SciPy speed (s)
+
+SciPy performance
+
+PSOCM speed (s)
+
+PSOCM performance
+
+PSO speed (s)
+
+PSO performance
+
+Mean
+
+4.4181
+
+3.4603
+
+4.4836
+
+816.7181
+
+4.8445
+
+4.5562
+
+4.4615
+
+4.0683
+
+4.4258
+
+SD
+
+0.3049
+
+0.1306
+
+0.3020
+
+4.5883
+
+0.0000
+
+0.2333
+
+0.2268
+
+0.0865
+
+0.3437
+
+CHEN ET AL.
+
+Max
+
+4.7707
+
+4.2764
+
+4.9523
+
+Min
+
+3.5762
+
+3.2948
+
+3.5912
+
+810.3069
+
+831.2686
+
+4.8445
+
+4.0419
+
+3.5452
+
+3.9083
+
+3.4324
+
+4.8445
+
+5.0660
+
+4.7422
+
+4.3518
+
+4.9032
+
+F I G U R E 9
+
+Restricted Sortino speed
+
+comparison with increasing swarm size on
+500-asset portfolio
+
+calculation can be described as follows: first, using probability weights
+
+The PSO and PSOCM with linear decreasing coefficients tech-
+
+and asset returns to calculate portfolio return series; second, filtering
+
+nique are also implemented for comparison. They are denoted as
+
+the portfolio returns under target return; finally, calculating the square
+
+PSOLD and PSOCMLD, respectively. As Figure 7 shows, the linear
+
+root of the probability-weighted squared below-target returns. Since
+
+decreasing technique does not improve the performance.
+
+It even
+
+when the weight changes a litter bit, a portfolio return may be filtered
+
+deteriorates the performance. With regard to the speed aspect,
+
+out or included in the filtered portfolio return series. Then, the semi-
+
+Figure 8 demonstrates that this technique almost cannot slow down
+
+deviation would be discrete instead of continuous, which makes the
+
+the speed.
+
+Sortino ratio much harder to optimize.
+
+According to Figure 5, PSO and PSOCM perform as well as SciPy
+
+does, and sometimes they even outperform SciPy. Taking speed into
+
+4.5
+
+| PSO experiments
+
+consideration, as Figure 6 shows, PSO and PSOCM run faster than
+
+SciPy. In some way, SciPy is a well-established and highly optimized
+package, and most of its internal algorithms are coded in C++, which
+
+Because there is random selection in the entire PSO calculation pro-
+
+cess, the optimization results would be different at each trial. In order
+
+is a high-level programming language. If PSO and PSOCM can be
+coded in C++, they could even be superior in speed.
+
+to enhance the reliability of the empirical results, 10 trials of PSO cal-
+
+culation are implemented on 10-asset, 25-asset, 50-asset, 100-asset,
+
+ 21600074, 2021, 3, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/isaf.1498 by Egyptian National Sti. Network (Enstinet), Wiley Online Library on [12/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons LicenseCHEN ET AL.
+
+193
+
+T A B L E 2
+
+Restricted Sortino statistics on 500-asset portfolio with
+
+portfolio construction subject to various constraints. When optimizing
+
+500 or 1,000 particles under 10 trials
+
+this problem based on the Sharpe ratio, SciPy clearly outperforms PSO
+
+Mean
+
+SD
+
+Min
+
+Max
+
+and PSOCM. When the problem does not take short sale restriction
+
+500 particles
+
+PSO speed (s)
+
+15.6964
+
+0.6840
+
+15.1196
+
+17.5725
+
+PSO performance
+
+4.5148
+
+0.2713
+
+4.1702
+
+4.8177
+
+PSOCM speed (s)
+
+18.3315
+
+0.6169
+
+17.3582
+
+19.3303
+
+PSOCM performance
+
+4.5260
+
+0.1823
+
+4.0863
+
+4.6697
+
+1,000 particles
+
+PSO speed (s)
+
+30.3911
+
+0.9536
+
+29.3132
+
+31.8532
+
+PSO performance
+
+4.6702
+
+0.1931
+
+4.3178
+
+4.8956
+
+into account, SciPy can achieve the same performance as a closed-form
+
+solution. This is because the Sharpe ratio is a continuous function, and
+
+hence a gradient-based method like SciPy is very suitable.
+
+However, the Sharpe ratio is not a good measure when dealing
+
+with portfolio construction. That is because the Sharpe ratio equally
+
+penalizes both downside and upside volatility, and yet ignoring the
+
+fact that upside volatility is good for investors. Therefore, we consider
+
+the Sortino ratio, which is a better alternative as it only considers
+
+downside volatility as risk. However, the Sortino ratio function is dis-
+
+PSOCM speed (s)
+
+35.3760
+
+1.2956
+
+33.6119
+
+37.0420
+
+continuous, which makes the optimization much harder.
+
+PSOCM performance
+
+4.5248
+
+0.2737
+
+3.8721
+
+4.7756
+
+Our experimental results confirm that PSOCM and PSO are faster
+
+than SciPy in a high-dimensional space and can achieve better results.
+
+PSO is good at searching optimal solutions, and its performance could
+
+200-asset, 300-asset, 400-asset, and 500-asset randomly selected
+
+be better than SciPy.
+
+portfolios. The results are summarized from Table 1. In portfolio asset
+
+Between the two PSO methods, the results generated by PSO
+
+size, both performance (restricted Sortino ratio, unshaded rows) and
+
+are more volatile than the results generated by PSOCM while we con-
+
+speed (in seconds, shaded rows) are reported.
+
+duct a10-trial examination on portfolios with 500 stocks. Also, the
+
+From Table 1, we can find that SciPy requires (exponentially)
+
+effect of the number of particles is also considered in the experiment.
+
+more time to implement as the size of the portfolio grows. It needs
+
+The results illustrate that computation time increases linearly and the
+
+only a fraction of a second (mean speed 0.8342 s) for the 10-asset
+
+performance is improved for both PSO and PSOCM as the number of
+
+portfolio but over 13 min (mean speed 816.7181 s) for the 500-asset
+
+particles increases. However, PSO improves more significantly than
+
+portfolio. On the extreme contrary, the times required for PSO
+
+PSOCM when the number of particles increases.
+
+methods do not increase much (in some cases they are even faster). In
+
+Future research might be conducted to solve the problem about
+
+general, SciPy has an advantage in performance (marginally), but it
+
+portfolio construction subject to more complicated or practical con-
+
+pays a high price in speed (substantially). As we mentioned earlier, this
+
+straints. For example, if the investment in each industry is restricted
+
+is due to the fact that nondifferential functions (e.g., restricted Sortino
+
+or the liquidity requirement is considered.
+
+ratio) contribute to AI-type methods.
+
+Regarding the two PSO methods, PSOCM does not perform on
+
+average better than standard PSO. PSOCM performs better than PSO
+
+when the portfolio is smaller. Yet, in such cases, SciPy may have a bet-
+
+ter advantage in speed.
+
+Next, we investigate the performance of the size of swarm. We
+
+study the Sortino ratio of a portfolio with 500 assets. The relationship
+
+between number of particles, performance, and speed are examined.
+
+Figure 9 illustrates the relationship between speed and the number of
+
+particles. The computation time increases linearly as the number
+
+of particles increases.
+
+The performance is reported in Table 2. It can be shown that the
+
+performance of PSO improves as the number of particles increases.
+
+From these results, we can conclude that PSO is significantly affected
+
+by the number of particles used. When the number of particles
+
+reaches 1,000, some trials even outperform the SciPy results. How-
+
+ever, the improvement of PSOCM is not that significant compared
+
+with PSO.
+
+5
+
+| C O N CL U S I O N
+
+We compared two AI-based optimization algorithms, PSO and PSOCM,
+
+with a popular numerical algorithm available in Python, SciPy, on
+
+OR CID
+
+Shih-Kuo Yeh
+
+https://orcid.org/0000-0002-3741-4712
+
+ENDNOTES
+
+1 For example, see Zhu et al. (2011).
+
+2 Though not adopted in this paper, PSO can be “GPUized.” In other
+words, the dimensionality is not a limitation to PSO as it can be dealt
+with by adding more particles that can be operated in parallel on multiple
+graphics processing units.
+
+3 This is similar to a minimax problem in a linear program. However, the
+problem here is nonlinear and PSO is used at two levels: one for mini-
+mum and one for maximum.
+
+4 As it will become clear, that element is a portfolio weight. Each particle
+k determines what the optimal portfolio weights are. At each iteration l,
+every particle moves around to improve its objective function value.
+
+5 We cannot perform exercises on portfolios with more than 200 stocks
+because the closed-form solution cannot be computed (owing to the dif-
+ficulty in inverting the variance–covariance matrix).
+
+RE FE RE NCE S
+
+Cagcag Yolcu, O., & Alpaslan, F. (2018). Prediction of TAIEX based on
+hybrid fuzzy time series model with single optimization process.
+Applied Soft Computing, 66, 18–33. https://doi.org/10.1016/j.asoc.
+2018.02.007
+
+ 21600074, 2021, 3, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/isaf.1498 by Egyptian National Sti. Network (Enstinet), Wiley Online Library on [12/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License194
+
+CHEN ET AL.
+
+Chang, T.-J., Meade, N., Beasley, J. E., & Sharaiha, Y. M. (2000). Heuristics
+for cardinality constrained portfolio optimization. Computers & Opera-
+tions Research, 27, 1271–1302. https://doi.org/10.1016/S0305-0548
+(99)00074-X
+
+Corazza, M., Fasano, G., & Gusso, R. (2013). Particle swarm optimization
+with non-smooth penalty reformulation, for a complex portfolio selec-
+tion problem. Applied Mathematics and Computation, 224, 611–624.
+https://doi.org/10.1016/j.amc.2013.07.091
+
+Cura, T. (2009). Particle swarm optimization approach to portfolio optimi-
+zation. Nonlinear Analysis: Real World Applications, 10, 2396–2406.
+https://doi.org/10.1016/j.nonrwa.2008.04.023
+
+Deng, G. F., Lin, W. T., & Lo, C. C. (2012). Markowitz-based portfolio selec-
+tion with cardinality constraints using improved particle swam optimi-
+zation. Experts Systems with Application, 39, 4558–4566. https://doi.
+org/10.1016/j.eswa.2011.09.129
+
+Gao, W., & Su, C. (2020). Analysis of earnings forecast of blockchain finan-
+cial products based on particle swarm optimization. Journal of Compu-
+tational and Applied Mathematics, 372, 112724. https://doi.org/10.
+1016/j.cam.2020.112724
+
+Golmakani, H. R., & Fazel, M. (2011). Constrained portfolio selection using
+particle swarm optimization. Experts Systems with Application, 38,
+8327–8335. https://doi.org/10.1016/j.eswa.2011.01.020
+
+Jamous, R. A., Tharwat, A. A., Seidy, E. E., & Bayoumi, B. I. (2015). A new
+particle swarm with center of mass optimization. International Journal
+of Engineering Research & Technology, 4(5), 312–317.
+
+Kendall, G., & Su, Y. (2005). A practical swarm optimization approach in
+the construction of optimal risky portfolios. Artificial Intelligence and
+Applications, 453, 140–145.
+
+Kennedy, J., & Eberhart, R. (1995). Particle swarm optimization. In Proceed-
+ings of ICNN'95—International conference on neural networks (Vol. 4, pp.
+1942–1948). Piscataway, NJ: IEEE Press.
+
+Kennedy, J., & Eberhart, R. (1997). A discrete binary version of the particle
+swarm algorithm. In Proceedings of 1997 IEEE International Conference
+on Systems, Man, and Cybernetics. Computational Cybernetics and Simu-
+lation (Vol. 5, pp. 4104–4108).
+
+Lahmiri, S. (2016). Interest rate next-day variation prediction based on
+hybrid feedforward neural network, particle swarm optimization, and
+multiresolution techniques. Physica A: Statistical Mechanics and its
+Applications, 444, 388–396. https://doi.org/10.1016/j.physa.2015.
+09.061
+
+Lahmiri, S. (2017). Comparing variational and empirical mode decomposi-
+IEEE Systems Journal,
+
+tion in forecasting day-ahead energy prices.
+11(3), 1907–1910. https://doi.org/10.1109/JSYST.2015.2487339
+Lahmiri, S. (2018). Minute-ahead stock price forecasting based on singular
+spectrum analysis and support vector regression. Applied Mathematics
+and Computation, 320, 444–451. https://doi.org/10.1016/j.amc.2017.
+09.049
+
+Lu, F.-Q., Huang, M., Ching, W.-K., & Siu, T. K. (2013). Credit portfolio
+management using two-level particle swarm optimization. Information
+Sciences, 237, 162–175. https://doi.org/10.1016/j.ins.2013.03.005
+Marinakis, Y., Marinaki, M., Doumpos, M., & Zopounidis, C. (2009). Ant
+colony and particle swarm optimization for financial classification
+problems. Expert Systems with Applications, 36(7), 10604–10611.
+https://doi.org/10.1016/j.eswa.2009.02.055
+
+Markowitz, H. (1952). Portfolio selection. Journal of Finance, 7, 77–91.
+Pradeepkumar, D., & Ravi, V. (2017). Forecasting financial time series vola-
+tility using particle swarm optimization trained quantile regression
+neural network. Applied Soft Computing, 58, 35–52. https://doi.org/10.
+1016/j.asoc.2017.04.014
+
+Sharpe, W. F. (1966). Mutual fund performance. The Journal of Business,
+
+39, 119–138.
+
+Sortino, F. A. (1994). Performance measurement in a downside risk frame-
+work. Journal of Investing, 3, 59–64. https://doi.org/10.3905/joi.3.3.59
+van den Bergh, F., & Engelbrecht, A. P. (2006). A study of particle swarm
+Sciences, 176(8),
+
+trajectories.
+
+Information
+
+optimization particle
+937–971.
+
+Zhu, H., Wang, Y., Wang, K., & Chen, Y. (2011). Particle swarm optimiza-
+tion (PSO) for the constrained portfolio optimization problem. Experts
+Systems with Application, 38, 10161–10169. https://doi.org/10.1016/
+j.eswa.2011.02.075
+
+How to cite this article: Chen, R.-R., Huang, W. K., & Yeh,
+
+S.-K. (2021). Particle swarm optimization approach to
+
+portfolio construction. Intelligent Systems in Accounting,
+Finance and Management, 28(3), 182–194. https://doi.org/10.
+
+1002/isaf.1498
+
+ 21600074, 2021, 3, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/isaf.1498 by Egyptian National Sti. Network (Enstinet), Wiley Online Library on [12/05/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License

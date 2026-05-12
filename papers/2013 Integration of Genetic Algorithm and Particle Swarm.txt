@@ -1,0 +1,1591 @@
+Appl. Math. Inf. Sci. 7, No. 6, 2397-2408 (2013)
+
+2397
+
+Applied Mathematics & Information Sciences
+An International Journal
+
+http://dx.doi.org/10.12785/amis/070633
+
+Integration of Genetic Algorithm and Particle Swarm
+Optimization for Investment Portfolio Optimization
+
+R. J. Kuo1,∗ and C. W. Hong2
+
+1 Department of Industrial Management, National Taiwan University of Science and Technology, Taipei, Taiwan
+2 Innolux Corporation, Tainan County, Taiwan
+
+Received: 25 Mar. 2013, Revised: 27 Jul. 2013, Accepted: 29 Jul. 2013
+Published online: 1 Nov. 2013
+
+Abstract: In investment market, investors often pay attention to investment portfolio selection and asset allocation under market risk.
+Thus, this study presents a two-stage method of investment portfolio based on soft computing techniques. The ﬁrst stage uses data
+envelopment analysis to select most proﬁtable funds, while hybrid of genetic algorithm (GA) and particle swarm optimization (PSO)is
+proposed to conduct asset allocation in the second stage.The evaluation results show that Sharpe value of portfolio based on the proposed
+method is superior to those of portfolio based on GA, PSO and market index. The proposed method really can help investors robustly
+obtain gains.
+
+Keywords: Decision support system, Investment portfolio, Genetic algorithm, Particle swarm optimization.
+
+1 Introduction
+
+In recent years, ﬁnancial market and social economy are
+changing sharply, hence, investors pay more attention to
+investment issues and investment products become more
+diversiﬁed. Mutual funds have the characteristics that
+investors share risks, are professionally managed and can
+be redeemed in short term, so investors prefer to invest it.
+For example, in Taiwan, the number of equity funds is
+increasing from 246 in 2005 to 299 in 2008. Fund size is
+also increasing, which amount accounts for the half.
+Thereby, equity funds play an important role in mutual
+fund in Taiwan.
+
+In discussion of portfolio, portfolio selection, asset
+allocation, and cash reserve ratio are very important and
+also make investors headachy. The traditional approaches
+to solve portfolio problems need application of many
+complex statistical methods and reference variables
+provided by many experts, so they are not adopted by the
+people. In addition, the traditional tools lack timeliness.
+For investment market, every second counts, and delay is
+not allowed. Investors stand in need of timely investment
+suggestion.
+
+thanks
+
+Recently,
+
+rapid development of
+computer technologies, soft computing techniques are
+widely used to solve many complicated problems. More
+
+to the
+
+∗ Corresponding author e-mail: rjkuo@mail.ntust.edu.tw
+
+and more investment consulting companies apply soft
+computing techniques
+to analyze data in company
+ﬁnancial reports and industry information, and provide
+investment guidelines.
+
+is able to select
+
+Therefore, this study intends to propose a two-stage
+the funds with better
+method that
+performance and determine the most suitable asset
+allocation. It can help investors who are with a little
+ﬁnancial knowledge hold portfolio with low risk and high
+gains. This study uses data envelopment analysis (DEA)
+to estimate efﬁciency of equity funds in ﬁnancial market,
+and then hybrid of genetic algorithm (GA) and particle
+swarm optimization (PSO) in asset allocation, so as to
+build highly robust portfolio.
+
+The rest of this paper is organized as follows. Section
+2 presents the backgrounds related to this study, while the
+proposed two-stage method is explained in Section 3.
+Section 4 illustrates the model evaluation results. Finally,
+the concluding remarks are made in Section 5.
+
+2 Literature Survey
+
+This section will brieﬂy present the backgrounds necessary
+for the current study. It includes portfolio, mutual fund,
+DEA, GA, PSO, and hybrid of GA and PSO.
+
+c(cid:13) 2013 NSP
+Natural Sciences Publishing Cor.
+
+2398
+
+R. J. Kuo, C. W. Hong: Integration of Genetic Algorithm and Particle...
+
+2.1 Portfolio Selection Problem
+
+Portfolio is the means of diversiﬁcation of risk in ﬁnancial
+market. Research on portfolio began as early as 1952 and
+proposed by Markowitz. Portfolio is a collection of more
+than one assets or securities. The portfolio focuses on
+diversiﬁcation of risk, maximization of return rate on
+investment and evaluation of risk and performance. When
+investors are uncertain of investment decisions, they will
+consider reduction of investment opportunities to reduce
+risk or invest different ones for diversiﬁcation of risk. As
+for investors, the focus of attention is not volatility of
+individual security but the total return rate and risk of the
+portfolioof securities. The modern portfolio theory can
+facilitate development of mutual funds and also make
+investors attain the high return and bear low risk.
+
+In the modern portfolio theory, Markowitz ﬁrstly put
+forward the portfolio in Portfolio Selection in 1952, in
+which he suggested the concept of qualifying risk, and
+risk should be added in the investment decision. The
+return rate on the securities is calculated with average
+value, the risk is estimated by variance of return rate.
+Aside, the degree of risk correlation among securities in
+portfolio is measured by covariance. The most suitable
+portfolio model is the efﬁcient set or efﬁcient frontier, the
+conditions of portfolio which meet the efﬁcient set are:
+return rate can be maximized when risk is ﬁxed, or risk is
+minimized when return rate is ﬁxed.
+
+Based on Markowitz theory, Sharpe (1963) suggested
+Capital Asset Pricing Model (CAPM). The development
+of this theory includes two parts, one is capital market
+line, and the other is security market line. Both of them
+are derived from the concept of a market portfolio. The
+method assumes that risk is linerarly related to return.
+The reward for holding a risky investment exceeding a
+risk-free one is called risk premium. Return rate on all
+securities is only affected by a single factor, and that is
+market portfolio.
+
+Sharpe (1963) suggested investment of any risky
+security or asset (real estate) bears system risk and
+unsystematic risk. Portfolio can eliminate unsystematic
+risk which is also called diversiﬁable risk. Statman (1987)
+proved portfolio can really diversify risk.
+
+2.2 Mutual Fund
+
+Mutual
+fund is a professionally managed type of
+collective investment scheme that pools money from
+many investors and invests it in securitiesto establish a
+diversiﬁed portfolio of investments. This is an indirect
+investment, and investors participate proportionally in the
+gain or loss of the fund.
+
+In terms of investment objects, funds can be divided
+into equity fund, balanced fund and bond fund. Equity
+fund will be the main focus for this study. Equity fund is
+the mutual fund which investment objects are listed stock
+and over-the-counter stock.
+
+c(cid:13) 2013 NSP
+Natural Sciences Publishing Cor.
+
+According to Regulations of Governing Securities
+Investment Trust Funds, equity fund refers to a fund in
+which total investment in stocks accounts for no less than
+70 percent of the total asset value of the fund. When the
+in a
+name of an equity fund indicates investment
+particular investment vehicle, region, or market,
+then
+investment in the vehicle, region, or market so indicated
+shall account for no less than 60 percent of the total asset
+value of the fund. According to investment objective and
+scope, equity fund can be subdivided into several types,
+such as high-tech fund and index fund, etc. Equity fund
+can be divided into domestic investment and oversea
+investment.
+
+fees and other
+
+rate, management
+
+Ippolito(1989) extended CAPM by Sharpe(1963). In
+addition to the original market portfolio factors, the fund
+turnover
+relevant
+expense rate are added, together with whether mutual
+fund receives sales charge and dummy variables of
+current year. In terms of results, fund turnover rate,
+management fees and other relevant expense rate and
+current year are not signiﬁcantly related to the mutual
+fund performance. Smith and Tito (1969) studied 38 types
+of open-end funds in US between 1958 and 1967, and
+used performance indicators by Sharpe, Treynor, Jensen
+and the one adjusted by Jensen to measure performance
+of funds. The results reveal that mutual fund performance
+is better than the market portfolio performance. The
+above four performance indicators have high correlation.
+Fama (1972) suggested two sources of excess return of
+two types of mutual funds: selectivity and market timing
+ability. Grinblatt and Titman (1992) studied 279 types of
+mutual funds between 1974 and 1984 and used regression
+model to estimate excess return and slope coefﬁcient of
+excess return. Based on empirical results, they illustrate
+that performance of mutual funds has positive correlation.
+Brown and Goestmann (1995) took 372 to 829 open-end
+funds in US in 1976-1988 as subjects and applied
+statistical validation, and found historical information can
+help analyse fund performance.
+
+Wermers (2000) investigated the performance level of
+2400 types of mutual funds in US between 1974 and
+1994, and considered active investment management of
+fund manager is not necessary according to cost-beneﬁt
+ratio. Droms and Walker (2001) used the equity fund data
+from US between 1971 and 1990 to integrate time
+for analysis of
+sequence and cross-section model
+performance of equity funds, and found the performance
+persistence exists in three years and is not signiﬁcant
+beyond four years. Annaert et al. (2003) took European
+equity funds over the period 1995 1998 as subjects and
+adopted Bayesian stochastic
+approach for
+analysis. The empirical results show those European
+equity funds have economies of scale, and efﬁciency is
+related to historical performance. Santos et al. (2005)
+employed stochastic frontier approach to evaluate 307
+Brazilian equity funds over the period 2001 2003. The
+results indicate the fewer changes the portfolio has, the
+
+frontier
+
+Appl. Math. Inf. Sci. 7, No. 6, 2397-2408 (2013) / www.naturalspublishing.com/Journals.asp
+
+2399
+
+higher efﬁciency is. Basically, the performance of funds is
+unrelated to scale.
+
+3.Jensen performance indicator
+
+evaluation model
+
+Different measurement
+
+indexes lead to different
+funds.
+of mutual
+performance
+Generally,
+the method of evaluating performance of
+mutual funds is mainly based upon CAPM, that is to say
+risk-adjusted return rate on investment severs as index to
+measure fund performance.
+
+The traditional evaluation indicators are mainly (1)
+Treynor performance indicator, (2) Sharpe performance
+indicator and (3) Jensen performance indicator, and the
+above three indexes are derived from CAPM.
+
+1.Treynor performance indicator
+
+Treynor (1965) considered that system risk can be
+used to measure performance of portfolio. Thus in
+terms of security market line, system risk stands for
+risk coefﬁcient
+to adjust return on portfolio and
+further to derive Treynor performance indicator.
+
+Ti =
+
+E (Ri) − E (cid:0)R f (cid:1)
+b i
+
+(1)
+
+Ti : Treynor performance indicator for mutual fund
+portfolio.
+E (cid:0)R f (cid:1) : risk-free interest in market.
+E (Ri) : average value of portfolio.
+b i : system risk value.
+Treynor performance indicator is the extra return
+obtained by investor when bearing a unit of system
+risk. The greater T value is, the larger the extra return
+obtained by investor when bearing a unit of system
+risk. The system risk value b
+stands for volatility of
+portfolio, the greater the b
+is, the greater volatility of
+portfolio is with volatility of market portfolio.
+
+2.Sharpe performance indicator
+
+Treynor
+
+However,
+
+Sharpe (1966) suggested relation between risk and
+return should be considered in evaluation of portfolio
+performance.
+performance
+indicator only considers system risk and ignores
+nonsystematic risk. Thus Sharpe used standard
+deviation (total
+including system risk and
+nonsystematic risk) of return rate on portfolio as risk
+coefﬁcient to adjust return rate on portfolio, which
+serves as measurement method of portfolio. The
+Equation is as follows:
+
+risks,
+
+Si =
+
+E (Ri) − E (cid:0)R f (cid:1)
+d i
+
+(2)
+
+Si : Sharpe performance indicator for mutual fund
+portfolio.
+d i : stands for standard deviation of return rate on the i
+of portfolio.
+E (Ri) : average value of portfolio.
+E (cid:0)R f (cid:1) : risk-free interest in market.
+
+and
+
+(1968)
+
+adopted
+
+indicator,
+
+concept
+the
+
+the same risk level
+
+of
+absolute
+Jensen
+performance
+performance
+evaluation of mutual fund portfolio and of market
+portfolio under
+represents
+difference of return rate on mutual fund portfolio and
+market portfolio under the same risk level, mainly
+evaluating whether mutual fund portfolio is higher
+than market portfolio under the same risk level. Thus
+J may be negative or positive. The Equation is as
+follows:
+
+Ri − R f = Ji + (cid:0)Rm − R f (cid:1) b i
+Ji : Jensen performance indicator for mutual fund
+portfolio.
+Rm : average market return rate.
+
+(3)
+
+2.3 Data Envelopment Analysis
+
+operation
+
+Data envelopment analysis (DEA) developed by
+Charnes, Cooper and Rhodes (Banker et al., 1984 and
+Charnes et al., 1978) is a mathematical programming
+technique for measuring the relative performance of
+decision making units (DMUs) on the basis of the
+observed
+of
+practice
+comparable DMUs. It has been widely applied to
+analyze the relative production efﬁciency of DMUs in
+a setting of multiple incommensurate input and output
+variables. A lot of researchers used DEA in many
+application since DEA was presented in 1978. In the
+following, applications of DEA to mutual funds will
+be discussed.
+
+sample
+
+in
+
+a
+
+results
+
+Jensens
+
+indicator
+
+Basso and Funari
+
+(2001) suggested DEA-g
+model measured performance of 50 funds in Italian
+ﬁnancial market, and g-model is multiple inputs and
+multiple outputs. The input variables are standard
+deviation and investment cost
+(subscription and
+redemption), and output variables are extra return,
+stochastic dominance indicator, Sharpes indicator,
+and
+Treynors
+indicator.
+Computational
+indicate DEA-g can take
+different views into account in fund performance. It is
+more suitable than only considering one single
+indictor, like Sharpes indicator, Treynors indicator and
+Jensens indicator, half-var, DEA-1and DEA-2. Murthi
+et al. (1997) studied performance of individual funds
+with reference to 7 types of US funds totaling 731 in
+1993 and 33 types of mutual funds totaling to 2083 in
+the third quarter. They deﬁne that input variables are
+trading fees, commission charge, turnover rate and
+standard deviation and output variable is excess return
+rate. This studymakes comparison between DEA and
+Jensens indicator and Sharpes performance indicator.
+McMullen and Robert (1998) studied 135 US equity
+funds in 1997, and the input variables contain
+
+c(cid:13) 2013 NSP
+Natural Sciences Publishing Cor.
+
+2400
+
+R. J. Kuo, C. W. Hong: Integration of Genetic Algorithm and Particle...
+
+standard deviation, minimum investment amount,
+turnover rate, and sales rate, while output variables
+include return rate of 1 year, 3 years and 5 years. The
+empirical results show large fund has less efﬁciency,
+because investment has no corresponding return.
+
+modularize collective natural behavior. Reynolds
+(1987) thought complicated collective behavior can be
+simulated by the three following aspects: follow the
+individual most closed to objects, move towards
+object, and move toward group center.
+
+2.4 Genetic Algorithm
+
+Holland proposed genetic algorithm (GA) in 1975,
+and its basic view is based on survival of the ﬁttest in
+natural selection- Charles Darwin. Based on the
+survival and reproduction of the ﬁttest, GA adopts a
+simulated encoded chromosomes and
+group of
+chromosomes. Each
+of
+the ﬁtness
+calculates
+chromosome undergoes crossover and mutation to
+produce next generation. This evolution process
+continues until the stopping criteria are reached. GA
+is appropriate for large-sized and nonlinear space
+problems whose solutionsare unpredictable. Relying
+on multi-point search and algorithmic features, it is
+not easy to fall into local optimal solution but can
+converge touniversal optimal solution. Kaboudan
+(2000) adopted GA to charge off intraday stock to
+forecast highest and lowest price for every day. The
+results indicate gain of forecast individual stocks is up
+to 20% 80% in 20 days. Oh et al.(2006)
+took
+KOSPI200 as object, and gave different weights to
+standard deviation, portfolio b
+, average trading
+volume according to market conditions to design a
+series of index funds. Kim and Han(2006) combined
+neural network with GA to simulate optimization of
+stock market. Maringer and kellerer(2003) studied
+optimization
+simulated
+annealing (SA) method and GA. Kuo et al. (2001)
+tried to combine GA-based fuzzy neural network and
+neural network to develop a stock trading decision
+support system. The computational results revealed
+that GA-based fuzzy neural networkis able to reﬂect
+the current economic situation. Chen et al. (1988)
+applied market trading data of S&P500 index options
+to genetic programming method. The results show
+genetic programming has good forecast performance.
+
+portfolio
+
+using
+
+by
+
+of
+
+2.5 Particle Swarm Optimization
+
+Particle swarm optimization (PSO) was put forward
+by Eberhart and Kennedy (1995). The concept
+is
+mainly from collective animal behavior (Boeringer
+and Werner, 2004). Although its development is a
+little late compared to GA,
+is now applied to
+solution of optimization of many portfolios. Particle
+swarm contains two concepts, one is that Boyd and
+Richerson(1985) proposed individual will refer to
+their own experience or experience of others in
+decision making according to the human decision
+process. The other is to propose simple rules to
+
+it
+
+c(cid:13) 2013 NSP
+Natural Sciences Publishing Cor.
+
+In the original PSO, particle iis represented as
+Xi = (xi1, xi2, , XiD), which represents a potential
+solution to a problem in D-dimensional space. Each
+particle keeps a memory of its previous best position
+and a velocity along each dimension,
+Pbest,
+represented as vi = (vi1, vi2, , viD). At each iteration,
+the position of the particle with the best ﬁtness value
+in the search space, designated as g, and the P vector
+of the current particle are combined to adjust the
+velocity along each dimension, and that velocity is
+then used to compute a new position for the particle
+(Eberhart and Kennedy, 1995 and Wang et al., 2005).
+The method could be divided into GBEST and
+LBEST versions (Eberhart and Kennedy, 1995),
+whose main difference is their deﬁnition of the best.
+In the GBEST version, the particle swarm optimizer
+keeps track of the overall best value, and its location,
+obtaining thus far by any particle in the population,
+which is called gbest(Gbestid). For
+the LBEST
+version, in addition to gbest, each particle keeps track
+of the best solution, called lbest(Gbestid), and it is
+attained within a local topological neighborhood of
+the particle velocities in each
+particles. However,
+dimension are held to a maximum velocity, vmax, and
+the velocity in that dimension is limited to vmax. The
+updating rule is as follows:
+
+id = n old
+n new
+
+id + c1 × rand1 × (Pbestid − Xid) + c2 × rand2 × (Gbestid − Xid)
+(4)
+
+id = X old
+X new
+
+id + n new
+id
+
+(5)
+
+where c1 and c2 determine the relative inﬂuence of the
+social and cognition components (learning factors),
+while r1 and r2 denote two random numbers
+uniformly distributed in the interval [0,1]. After the
+ﬁrst version of PSO was proposed, many efforts have
+been made to improve the performance of PSO, like (
+Shi nd Eberhart, 1998a; Shi and Eberhart, 1998b; Xie
+et al., 2002; Bergh and Engelbrecht, 2002; Bergh and
+Engelbrecht, 2003; Liu et al., 2007; Arumugam and
+Rao, 2008).
+
+2.6 Hybrid of GA and PSO
+
+Both GA and PSO have its own merits. In order to
+combine the advantages of both methods, there already
+have been many researches working on this area. Juang
+improved mathematical calculation effect of
+(2004)
+
+Appl. Math. Inf. Sci. 7, No. 6, 2397-2408 (2013) / www.naturalspublishing.com/Journals.asp
+
+2401
+
+recurrent neural network by combining GA with PSO. Shi
+et al. (2005) introduced GA into calculation process of
+PSO and calculated its adaptive value, and compared the
+value with single GA and PSO. The results indicate
+hybrid method has better optimization performance. Du et
+al. (2006) set GA operational factor into PSO position
+rid of possible local solution. The
+updated to get
+demonstration ﬁnds it can improve search and increase
+sophistication of solution. Laura and Mihai (2007) took
+fund portfolio problem as an example, and compared
+combination of GA and PSO with standard PSO. After
+veriﬁcation, the combination has signiﬁcant performance.
+Kao and Zahara (2007) applieda hybrid GA and PSO for
+multimodal function, in which initial matrix is divided
+into two parts. GA and PSO is carried out separately, and
+then crossover, and repeated solution.
+
+3 Methodology
+
+This study ﬁrstly collected the ﬁnancial reports in listed
+companies in semiconductor
+industry and conducted
+DEA of the data in the reports with reference to ﬁnancial
+the
+literatures
+indicators
+components, funds, which are qualiﬁed for portfolio.
+Next,
+two hybrids of GA and PSO are proposed to
+allocate the portfolio. The research process is illustrated
+in Figure 1.
+
+selected
+
+used
+
+and
+
+by
+
+Fig. 1: Research ﬂowchart.
+
+3.1 Fund Selection Strategy
+
+3.1.1 Data collection
+
+In investment market, investors select funds on the basis
+of different performance indicators. This study takes
+equity funds as subjects and refers to performance
+and
+variables
+
+by McMullen
+
+and Robert
+
+(1997)
+
+Generalized DEA by Basso and Funari (2001). The data
+are from http://www.ﬁn.ntu.edu.tw/.
+
+3.1.2 Performance indicators selection
+
+This study determined the performance indicators by
+referring to fund performance
+indictors used in
+(McMullen et al., 1998) and (Basso and Funari, 2005).
+Since DEA is applied to select qualiﬁed fundsfor
+portfolio with adjusted fund performance variables, it is
+necessary to differentiate performance variables. The
+smaller the input variables and the larger the output
+variables, the better, while the output variables should be
+the larger the better. Then CCR (Charnes et al., 1978)
+model is employed to calculate the efﬁciency values of
+these companies according to their corresponding input
+and output variables. Finally, using the efﬁciency values
+to carry out fund sorting.
+
+3.2 Model Construction
+
+After qualiﬁed funds have been selected by using DEA,
+this study further utilizes the selected funds to constitutea
+ﬁnancial model and construct portfolio with optimal
+performance. The training data and testing data are 11
+months and 1 month, respectively. This study proposes
+hybrid GA and PSO to solve portfolio. We ﬁrstly
+construct basic portfolio return rate as follows:
+
+n
+
+Rt =
+
+wkE (rk)
+
+k=1
+
+0<wk<1
+
+n
+
+k=1
+
+wk = 1
+
+(6)
+
+(7)
+
+(8)
+
+Use Sharp equation as ﬁtness function which is as follows:
+
+Max
+
+S =
+
+M (Rt) − R f
+pn (Rt )
+
+M (Rt) =
+
+1
+T
+
+T
+
+t=1
+
+Rt
+
+u (Rt ) =
+
+1
+T
+
+T
+
+i=1
+
+[Rt − M (RT )]2
+
+(9)
+
+(10)
+
+(11)
+
+S : ﬁtness function.
+R f : month ﬁxed interest rate of ﬁxed deposit in bank.
+M (Rt ) : monthly return rate of portfolio.
+u (Rt ) : standard deviation of portfolio
+
+This study adopts buy-and-hold strategy, so the
+weight given must be larger than zero. To avoid total
+
+c(cid:13) 2013 NSP
+Natural Sciences Publishing Cor.
+
+(cid:229)
+(cid:229)
+(cid:229)
+(cid:229)
+2402
+
+R. J. Kuo, C. W. Hong: Integration of Genetic Algorithm and Particle...
+
+than 1 in calculation, weight
+
+weight wk greater
+is
+normalized when total weight is greater than 1. In other
+words, make each weight in [0,1] and total value be 1. For
+the ﬁtness function, this study focuses on expected return
+of fund and total variance of portfolio, and intends to gain
+high return under risk. The higher ﬁtness function value
+is, the better performance is. Further, no limitation is
+made to weight of each fund with a view to selecting
+stock portfolio with better performance.
+
+3.3 Hybrid GA and PSO to Solve Portfolio
+
+The method for solving portfolio is hybrid of GA an PSO.
+Next we introduce two types of hybrid models. For the
+proposed hybrid methods,
+the ﬂoating-point encoding
+method based on Wang et al. (2005) is used. The main
+idea of the proposed methods is to combine mutation,
+which can help avoid stuck in local optimal solutions, and
+elitist strategy which is able to speed up the evolution
+with PSO according to (Kao and Zahara, 2007). This can
+provide better performance.
+
+Zahara, 2007) and the equations are as follows:
+
+xnew1
+id = uni f orm (0, 1) · xid + (1 − uni f orm (0, 1) · xid+1) id = 1, 2....n − 1
+(14)
+
+xnew1
+id = uni f orm (0, 1) · xid + (1 − uni f orm (0, 1) · xid) id = n
+(15)
+
+The mutation equation is as follows:
+
+id = xnew1
+xnew2
+
+id + rand1 × N (0, 1)
+
+(16)
+
+Xid of each particles is limited to X range, and let X j be
+between upper and lower limit:
+
+0 ≤ xi ≤ 1
+
+(17)
+
+Step 8: calculate ﬁtness function value of all particles.
+After comparison of the half of particles not to be updated
+with those after mutation, and select particles with better
+ﬁtness value by using Elitist Strategy
+
+Step 9: Stop if the speciﬁed iteration number is
+
+reached; otherwise, go back to Step 3.
+
+3.3.1 Hybrid GA and PSO- HGP1
+
+3.3.2 Hybrid GA and PSO- HGP2
+
+The computational process for HGP1 is as follows:
+
+The computational process for HGP2 is as follows:
+
+Step 1: Set up algorithm parameters.
+
+Step 1: Set up algorithm parameters.
+
+Step 2: Set up search range for X, which has impact
+on search speed. Initial speed Xid of particles is generated
+at random in given range. The initial speed of Vid is
+restricted to random generation in Vmax.
+
+Step 2: Set up search range for X, which has impact
+on search speed. Initial speed Xid of particles is generated
+at random in given range. The initial speed of Vid is
+restricted to random generation in Vmax.
+
+Step 3: Calculate ﬁtness function value of all particles.
+
+Step 3: Calculate ﬁtness function value of all particles.
+
+Step 4: Record and update individual extreme value
+(optimal position and optimal ﬁtness value of each
+particle) and extreme value of population (optimal
+position and ﬁtness value of all particles).
+
+Step 5: Sort particles according to ﬁtness values (from
+
+high to low), and equally divide them into two halves.
+
+Step 6: Use ﬁrst half of particles to update the present
+particles and substitute the second half of particles, and the
+Equation is as follows:
+
+id = w
+u new
+
+· u old
+
+id + c1 · rand2 · (cid:0)pold
+
+id − xold
+
+id (cid:1) + c2 · rand3 · (cid:0)pold
+
+id − xold
+id (cid:1)
+(12)
+
+Step 4: Record and update individual extreme value
+(optimal position and optimal ﬁtness value of each
+particle) and extreme value of population (optimal
+position and ﬁtness value of all particles).
+
+Step 5: Sort particles according to ﬁtness values (from
+
+high to low), and equally divide them into two halves.
+
+Step 6: Perform crossover and mutation of GA for ﬁrst
+half of particles to update particles, and calculate ﬁtness
+value of each particle to replace second half of particles.
+xid of each particle is limited by X range, and let xi be
+between upper and lower limit:
+
+0 ≤ xi ≤ 1
+
+(18)
+
+id = xold
+xnew
+
+id + u new
+id
+
+(13)
+
+Crossover is conducted using the equation proposed by
+Kao and Zahara (2007) as follows:
+
+Step 7: Conduct crossover and mutationfor all
+particles. Crossover is implemented based on (Kao and
+
+xnew1
+id = uni f orm (0, 1) · xid + (1 − uni f orm (0, 1) · xid+1) id = 1, 2....n − 1
+(19)
+
+c(cid:13) 2013 NSP
+Natural Sciences Publishing Cor.
+
+Appl. Math. Inf. Sci. 7, No. 6, 2397-2408 (2013) / www.naturalspublishing.com/Journals.asp
+
+2403
+
+xnew1
+id = uni f orm (0, 1) · xid + (1 − uni f orm (0, 1) · xid) id = n
+(20)
+
+Mutation equation is as follows:
+id = xnew1
+xnew2
+
+id + rand1 × N (0, 1)
+
+(21)
+
+Step 7: Use results in Step 3 to update ﬁrst half of
+
+particles, and equation is as follows:
+
+id = w
+u new
+
+· u old
+
+id + c1 · rand2 · (cid:0)pold
+
+id − xold
+
+id (cid:1) + c2 · rand3 · (cid:0)pold
+
+id − xold
+
+id (cid:1) (4)
+
+(5)
+Step 8: Stop if the speciﬁed iteration number is
+
+id = X old
+X new
+
+id + n new
+id
+
+reached; otherwise, go back to Step 3.
+
+4 Model Evaluation Results and Discussion
+
+the ﬁnancial
+
+This section takes Taiwan equity funds as an example for
+the purpose of valiation. Taiwan equity funds increase
+considerably. Currently, there are more than 100 types of
+funds. It is necessary to have a scientiﬁc way to help
+investors make right decision. In the ﬁrst phase, we ﬁnd
+out
+containing performance
+connotation based on the literature, and employs DEA to
+to select
+analyze these ﬁnancial
+suitable funds with better performance. In the second
+phase, we apply the two proposed methods, HGP1 and
+HGP2, GA and PSO to determine effective asset
+allocation according to Sharpe value.
+
+indicators in order
+
+indictors
+
+4.1 DEA Variables
+
+Funds have the characteristics of multiple input and
+output and results are closely related to whether suitable
+input and output variables are selected or not. With
+reference togeneralized DEA presented by Basso and
+Funari(2001), input and output variables suggested by
+McMullen and Robert(1997), and Taiwan equity funds,
+we select four input variables including commission,
+transaction tax rate, monthly standard deviation and b
+value, and four output variables including Sharpe’s,
+Jensen’s, Treynor’s ratio and excess return rate.
+
+4.2 Data Source and Preprocess
+
+The data in validation analysis is from monthly fund data
+provided from http://www.ﬁn.ntu.edu.tw/. The data
+period is between February 2005 and December 2008.
+Some funds whoseinput or output data are not complete
+have been deleted. In all, the number of funds is about
+140∼160, which meets the principle that number of
+decision making units must be larger than two times of
+number of input and output variables.
+
+4.3 DEA Results
+
+After using DEA to analyze the decision making units
+with the corresponding input and output data, top 15
+funds with good performance in each month are selected.
+Totally, there are 47 months for the current study. Each
+fund is ranked. Since some funds are renamed, we use the
+name of that period. The top 15 funds over the period of
+01/2006∼02/2006 are listed in Table 1.
+
+4.4 Parameter Design
+
+HGP1and HGP2 in this study need parameter setup for
+assessment. HGP1 and HGP2 are hybrid of GA and PSO,
+so this study has to set up parameters including crossover
+rate, mutation rate, maximum speed and inertial weight.
+The optimal parameters are obtained by using Taguchi
+method.
+
+The Taguchi experiment is a kind of partial factor
+experiment. Orthogonal array consists of factors and
+levels. For this current study, the parameters are four
+control
+factors, and meanwhile parameters can be
+designed in combination of three levels. Basically, the
+parameter level design will focus on four control factors
+and comply with the literature. They are summarized in
+Table 2.
+
+Table 2: Control factors and level values.
+
+The data is fund data in January 2006, and the
+parameter combination with best ﬁtness value is the
+parameters in this study. In consideration of practice and
+computational cost, Taguchi experiment is stopped after
+optimal solution is calculated ﬁfty times and no change
+occurs for HGP1. The experiment is performed 10 times.
+The other parameters are number of particles: 40, C1 and
+C2 is 2 respectively, and S/N value is shown in Figure 2.
+ten-time
+The optimal parameters of HGP1 after
+experiment are as follows: crossover rate is 0. 6, mutation
+rate is 0. 2, maximum speed is 0.4, and inertial weight is
+0. 72. In addition, Taguchi experiment is performed 10
+times for HGP2. On account of time, the experiment is
+stopped after optimal solution is calculated ﬁfty times and
+no change occurs. And other variables are number of
+particles: 40, C1 andC2 is 2 respectively. The optimal
+parameters of HGP2 are as follows: crossover rate is 0.8,
+mutation rate is 0.2, and maximum speed is 0.4, and
+inertial weight is 0. 5+rand/2, and S/N value is shown in
+Figure 3.
+
+c(cid:13) 2013 NSP
+Natural Sciences Publishing Cor.
+
+2404
+
+R. J. Kuo, C. W. Hong: Integration of Genetic Algorithm and Particle...
+
+Table 1: Top 15 funds which performance value ranks ﬁrst.
+
+Fig. 2: Level S/N value response of HGP1 factors.
+
+Fig. 3: Level S/N value responses of HGP2 factors.
+
+4.5 Asset Allocation Results
+
+The experimental periodsinclude years 2006-2008. There
+is
+are 12 months in each year, and the experiment
+performed thirty times per month. Five Sharpe values are
+used to compare portfolio performance. X axis and Y axis
+
+are month and Sharpe value, respectively. Figure 4 lists
+results of the ﬁrst period. It shows that the performance of
+the four kinds of portfolio is all better than market return.
+HGP1 is the best, followed by HGP2. For number of
+winning months, HGP1 has 12 months. For the average
+
+c(cid:13) 2013 NSP
+Natural Sciences Publishing Cor.
+
+Appl. Math. Inf. Sci. 7, No. 6, 2397-2408 (2013) / www.naturalspublishing.com/Journals.asp
+
+2405
+
+Sharp value of the 12 months in the ﬁrst period, HGP1 is
+also the ﬁrst, HGP2 is second, GA third, PSO fourth.
+Table 3 presents all these experimental results.
+
+Fig. 5: Experimental results of second period (2007).
+
+Fig. 4: Experimental results of ﬁrst period (2006).
+
+Table 4: Average monthly performance parameters of the second
+experiment (2007).
+
+Table 3: Average Sharpe value and number of winning months
+in the ﬁrst experiment (2006).
+
+In the second experimental period (2007), market
+changed sharply. The performance of 12 months based on
+four algorithms is compared with the market return, see
+Figure 5. The performance value of the four kinds of
+portfolio is better than the market return; for the number
+of winning months, HGP1 has 12 months. For the average
+monthly Sharpe value over the second research period,
+HGP1 is the ﬁrst, HGP2 is second, GA third, PSO fourth.
+But for number of winning months, GA is superior to
+PSO, and PSO is superior to GA due to Sharpe value
+depends on interaction between excess return rate and
+risk, so return rate is not always the best. Especially, the
+markets average excess return rate is up to 6.488%, more
+than other portfolio, but risk is higher, and Sharpes ratio
+performance falls. Table 4 has all these detailed results.
+
+In the third period (2008), market slowed down. Due
+to ﬁnancial crisis, the performance of portfolio over the
+third period is not as good as that over the previous
+periods. In all, Sharpe value is positive. This shows
+portfolio in this study can still obtain return in declined
+market. Figure 6 reveals that the performance value of the
+four kinds of portfolio is better than the market return.
+For the number of winning months, HGP1 has 12 months.
+
+For the average monthly Sharpe value over the third
+experimental period, HGP1 is the ﬁrst, HGP2 is second,
+GA third, PSO fourth. For
+the number of winning
+months, GA is superior to PSO. See Table 5 for details.
+
+Fig. 6: Experimental results of third period (2008).
+
+In the 30-time experiments per month, solution of
+each portfolio is different. Thus this study uses the
+standard deviation of the portfolios in the 36 months to
+disclose the stability. The results show that HGP1 has the
+best stability.
+
+c(cid:13) 2013 NSP
+Natural Sciences Publishing Cor.
+
+2406
+
+R. J. Kuo, C. W. Hong: Integration of Genetic Algorithm and Particle...
+
+Table 5: Average monthly performance parameters of the second
+experiment (2008).
+
+5 Conclusins
+
+This study aims at fund selection based on DEA and asset
+allocation via hybrid of GA and PSO. It takes the Taiwan
+equity fund for validation. Performance of the four kinds
+of portfolio methods is all better than market return.
+According to validation analysis, HGP1 performance is
+signiﬁcantly different from other algorithms, and HGP1 is
+proved to be the most effective. In the three experimental
+periods (2006, 2007, and 2008), portfolio performance
+based on HGP1 is the best and it is demonstrated that
+HGP1 has promising performance no matter what
+changes take place in market, like economic recession.
+The results also illustrate that average Sharpe value of
+four kinds of portfolio is better than market return.
+However, there is a gap in excess return rate, especially in
+2007, market’s excess return rate is much higher than the
+four kinds of portfolio. Hence, this study is not applicable
+for the investors seeking high return but for the investors
+who want to get gains in consideration of risk. The future
+study can introduce other soft computing techniques, like
+artiﬁcial immune system, to replace GA or PSO. Also,
+weight factor can be added to produce importance of
+variables.
+
+References
+
+[1] Annaert J, Van Den Broeck J, Vennet R, Determinants
+of mutual fund underperformance: a Bayesian stochastic
+frontier approach. European Journal of Operational Research,
+31, 617-632 (2003).
+
+[2] Arumugam MS, Rao MVC, On the improved performances
+of the partical swarm optimization algorithms with adaptive
+parameters, cross-over operators and root mean square(RMS)
+vataiants for computing optimal control of a class of hybrid
+systems. Applied Soft Computing, 8, 324-336 (2008).
+
+[3] Banker RD, Estimating most productive scale size using
+data envelopment analysis. European Journal of Operational
+Research, 17, 35-44 (1984).
+
+[4] Banker RD, Charnes A, Cooper WW, Some models
+for estimating technical and scale inefﬁciencies in data
+envelopment analysis. Management Science, 30, 1078-1092
+(1984).
+
+[5] Basso A, Funari S, Measuring the performance of ethical
+mutual funds: a DEA approach selection. Journal of the
+operational research society, 54, 521-531 (2003).
+
+[6] Basso A, Funari S, A data envelopment analysis approach to
+measure the mutual fund performance. European Journal of
+Operational Research, 135, 477-492 (2001).
+
+[7] Basso A, Funari S, A generalized performance attribution
+technique for mutual funds. Central European Journal of
+Operations Research, 13, 65-84 (2005).
+
+[8] Bauer JR, Richard J, Genetic algorithms and investment
+
+strategies. Wiley, 127-134 (1994).
+
+[9] Bergh FVD, EngelbrechtAP, A new locally convergent
+particle swarm optimizer. Proceeding of IEEE International
+Conference on Systems, Man and Cybernetics, 3-6 (2002).
+
+4.6 Test of Hypothesis
+
+It is noticed that Sharpe value based on HGP1 is greater
+than that in GA, PSO and HGP2 after evaluation of
+performance over 36 months. In order to validate whether
+Sharpe value bases on HGP1 is different from other
+algorithms, this study employs the Mann-Whitney U test
+with a conﬁdence level of 95% to test whether average
+value of two independent samples based on HGP1 and
+HGP2, GA, PSO have difference. Take 01/2006 as an
+example (Table 6),
+the corresponding probability of
+HGP1 and other algorithms is 0.000, smaller than 0.05 of
+signiﬁcant level. Thus, the null hypothesis H0 is rejected,
+and it is considered that average values of HGP1 and
+other
+signiﬁcant difference. After
+integration of data over the three years, no signiﬁcant
+months are depicted in Table 7.
+
+algorithms have
+
+Table 6: Validation of HGP1 and other algorithms (01/2006).
+
+Table 7: Validation of non-signiﬁcant months in HGP1 and other
+three algorithms.
+
+c(cid:13) 2013 NSP
+Natural Sciences Publishing Cor.
+
+Appl. Math. Inf. Sci. 7, No. 6, 2397-2408 (2013) / www.naturalspublishing.com/Journals.asp
+
+2407
+
+[10] Boeringer DW, Werner DH, Particle swarm optimization
+versus genetic algorithms for phased array synthesis. IEEE
+Transactions on Antennas and Propagation, 771-779 (2004).
+[11] Boyd R, Richerson PJ, Culture and the evolutionary
+
+process.University of Chicago Press,Chicago, (1985).
+
+[12] Brown
+
+Stephen
+
+J, Goestzman WN,
+
+Performance
+
+persistence. The Journal of Finance, 50, 1289-1307 (1995).
+[13] Chang JF, Hsu SW,The construction of stocks portfolios by
+using particle swarm optimization.Proceedings of Innovative
+Computing, Information and Control, 390-391 (2007).
+
+[14] Charnes A, Cooper WW, Rhodes E, Measuring the
+efﬁciency of decision making units. European Journal of
+Operational Research, 2, 429-444 (1978).
+
+[15] Chen SH, Yeh CH, Lee WC, Option pricing with
+genetic programming. Third Annual International Genetic
+Programming Conference, 22-25 (1988).
+
+[16] Chen W,Cai YM, Study on the efﬁcient frontier in portfolio
+selection by using particle swarm optimization. Chinese
+Control and Decision Conference, 269-272 (2008).
+
+[17] DashtiMA,
+
+Implementation
+construction
+Engineering
+(2007).
+
+Farjami
+of
+
+Y,
+particle
+
+Vedadi
+A,
+swarm optimization
+
+optimal
+
+of
+risky
+and Engineering Management,
+
+portfolios.
+
+AnissehM,
+in
+Industrial
+812-816
+
+[31] Kao YT, Zahara E, A hybrid genetic algorithm and particle
+swarm optimization for multimodal function. Applied Soft
+Computing, 8, 849-857 (2007).
+
+[32] Khouja M, The use of data envelopment analysis for
+technology selection. Computers and Industrial Engineering,
+28, 123-132 (1995).
+
+[33] Kim K, Han I, Genetic algorithms approach to feature
+discretization in artiﬁcial neural networks for the prediction
+of stock price index. Expert Systems with Applications, 19,
+125-132 (2006).
+
+[34] Kuo RJ, Chen JH, Hwang YC, An intelligent stock trading
+decision support system through integration of genetic
+algorithm based fuzzy neural network and artiﬁcial neural
+network. Fuzzy Sets and Systems, 118, 21-45 (2001).
+
+[35] Laura D, Mihai O, Evolving the update strategy of the
+particle swarm optimization algorithms. International Journal
+on Artiﬁcial Intelligence Tools, 16, 87-109 (2007).
+
+[36] Lee JW,Kim SH, Using analytic network process and goal
+programming for interdependent information system project
+selection.Computer and Operation Research, 27, 367-382
+(2000).
+
+[37] Maringer D, Kellerer H, Optimization of cardinality
+constrained portfolios with a hybrid local search algorithm.
+OR Spectrum 25, 481-495 (2003).
+
+[18] Dorigo M, Optimization, learning and natural algorithms.
+
+[38] Markowitz HM, Portfolio selection. Journal of Finance, 7,
+
+Ph.D. Thesis, Politecnico di Milano, (1992).
+
+77-91 (1952).
+
+[19] Droms WG, Walker DA, Performance persistence of
+international mutual funds. Global Finance Journal, 12, 237-
+248 (2001).
+
+[20] Du S, Li W, Cao K, A learning algorithm of artiﬁcial
+neural network based on GA-PSO. Intelligent Control and
+Automation, 1, 3633-3637 (2006).
+
+[21] Eberhart RC, Kennedy J, Particle swarm optimization.
+Proceedings of the IEEE International Conference on Neural
+Network, Perth, Australia, 1942-1948 (1995).
+
+[22] Eugene F, Efﬁcient capital markets: a review of theory and
+empirical work. Journal of Finance, 25, 383-417 (1970).
+[23] Fan SKS, Liang YC, Zahara E, A genetic algorithm and
+a particle swarm optimizer hybridized with Nelder-Mead
+simplex search. Computer & Industrial Engineering, 50, 401-
+425 (2006).
+
+[24] Grinblatt M,Titman S, The persistence of mutual fund
+
+performance. Journal of Finance, 47, (1992).
+
+[25] Hendry DF, C Santos, Regression models with data-
+based indicator variables. Oxford Bulletin of Economics and
+Statistics, 67, 571-595 (2005).
+
+[26] Holland J, Adaptation in natural and artiﬁcial system.
+University of Michigan Press, Ann Arbor, Michigan, USA,
+(1975).
+
+[27] Ippolito R A, Efﬁciency with costly informance: a study of
+mutual fund performance. Quarterly Journal of Economics,
+104, 1-23 (1989).
+
+[28] Jensen M, The performance of mutual funds in the period
+
+1945-1964. Journalof Finance, 23, 389-416 (1968).
+
+[29] Juang CF, A Hybrid of genetic algorithm and particle swarm
+optimization for recurrent network design. IEEE Tran on
+System, Man, and Cyberneticspart B: Cybernetics, 34, 997-
+1006 (2004).
+
+[30] Kaboudan M, Using GP forecasts to enhance proﬁtable
+trading of stocks. In Proceedings of the 5th Joint Conference
+on Information Sciences, 925-928 (2000).
+
+[39] McMullen, Patrick R, Robert A, Strong, Selection of mutual
+funds using data envelopment analysis. Journal of Business
+and Economic Studies, 4, 1-12 (1998).
+
+[40] Merwe DWVD, Engelbrecht AP, Data clustering using
+particle swarm optimization. The Congress on Evolutionary
+Computation, 215-220 (2003).
+
+[41] Murthi BPS, Yoon K, Choi, Preyas D, Efﬁciency of
+mutual funds and portfolio performance measurement: a
+non-parametric approach. EuropeanJournal of Operational
+Research, 98, 408-418 (1997).
+
+[42] Nikos ST, Timotheos A, Vassilios V, Georgios D, Active
+portfolio management with cardinality constraints: An
+application of particle swarm optimization. January paper
+NMNC, (2008).
+
+[43] Oh KJ, Kim TY, Min SH, Hyoung YL, Portfolio algorithm
+based on portfolio beta using genetic algorithm. Expert
+Systems with Applications, 30, 527-534 (2006).
+
+[44] Pareto V, Manueldeconomic politique, 2nd Edition, Girard,
+
+Paris, (1927).
+
+[45] Santos Andre, Joao T, Newton DC, Sergio DS, Evaluating
+brazilian eutual funds with stochastic frontiers abstract.
+Economics Bulletin, 13, 16 (2006) .
+
+[46] Sarkis
+
+J, Evaluating ﬂexible manufacturing systems
+alternatives
+analysis. The
+envelopment
+Engineering Economist, 43, 25-48 (1997).
+
+using
+
+data
+
+[47] Sharpe WF, Capital asset prices: a theory of market
+equilibrium under conditions of risk. the Journal of Finance,
+19, 425-442 (1964).
+
+[48] Sharpe WF, Mutual fund performance.Journal of Business,
+
+39, 119-138 (1966).
+
+[49] Shi Y, Eberhart R, A modiﬁed particle swarm optimizer.
+the IEEE International Conference on
+
+Proceedings of
+Evolutionary Computatuin, 69-73 (1998a).
+
+[50] Shi Y, Eberhart R, Parameter selection in particle swarm
+optimization. Evolutionary Computatuin, 591-600 (1998b).
+
+c(cid:13) 2013 NSP
+Natural Sciences Publishing Cor.
+
+2408
+
+R. J. Kuo, C. W. Hong: Integration of Genetic Algorithm and Particle...
+
+R.
+
+from
+
+received
+J. Kuo
+the MS degree in Industrial
+and Manufacturing Systems
+Engineering
+Iowa
+State University, Ames, IA,
+in 1990 and the PhD degree
+in Industrial and Management
+Systems
+Engineering
+from the Pennsylvania State
+University, University Park,
+PA, in 1994. Currently, he is the Distinguished Professor
+in the Department of Industrial Management at National
+Taiwan University of Science and Technology, Taiwan.
+His research interests include architecture issues of
+computational intelligence and their applications to data
+mining, electronic business, logistics and supply chain
+management and decision support systems.
+
+C. W. Hong received
+the MS degree in Industrial
+Engineering and Management
+Taipei
+National
+from
+of Technology,
+University
+he
+Currently,
+Taiwan.
+engineer
+the
+is
+senior
+for
+Corporation,
+Innolux
+Taiwan. His research interests
+include
+issues
+architecture
+of computational intelligence
+and their applications to data mining and operations
+management.
+
+[51] Shi C, Lu J, Zhang G, An extended Kuhn-tucker approach
+for linear bi-level programming. Applied Mathematics and
+Computation, 162, 51-63 (2005).
+
+[52] Smith KV, Tito DA, Risk-return measures of ex-post
+portfolio performance. Journal of Financial and Quantitative
+Analysis, 4, 297-315 (1969).
+
+[53] Song G, Guo W, Chinese open-end fund operational
+analysis.
+on Risk
+
+efﬁciency appraisal using data
+Proceedings
+of
+Management & Engineering Management, 570-575 (2008).
+[54] Statman M, How many stocks make a diversiﬁed portfolio.
+Journal of Financial and Quantitative Analysis, 22, 353- 363
+(1987).
+
+International Conference
+
+envelopment
+
+[55] Tian J, Ma J, Study of security investment optimizing
+combination based on PSACO. International Symposiums on
+Information Processing, 710-714 (2008).
+
+[56] Treynor JL, How to rate management investment funds.
+
+Harvard Business Review, 43, 63-75 (1961).
+
+[57] Wallin R, Ryan C, Maintaining diversity in EDAs for
+real-valued optimization problems. Proceedings of the 2007
+Frontiers in the Convergence of Bioscience and Information
+Technologies, 795-800 (2007).
+
+[58] Wang GM, Wang XJ, Wang ZP, Chen YL, Genetic algorithm
+for solving learning bilevel programming. Proceedings of
+the IEEE Sixth international Conference on Parallel and
+Distributed Computing, 920-924 (2005).
+
+[59] Wermers R, Mutual
+
+[60] Xu F, Chen W, Yang, L,
+
+fund performance: anempirica1
+decomposition into stock-picking talent, style, transactions
+cost, and expenses. Journal of Finance, 55, 1655-1703 (2000).
+Improved particle swarm
+optimization for realistic portfolio selection. Proceedings
+of the Eighth ACIS International Conferenceon Software
+Engineering, Artiﬁcial
+and
+Parallel/Distributed Computing, 185-190 (2007).
+
+Intelligence, Networking,
+
+[61] Zhao B, Guo CX, Bai BR, Cao YJ, An improved
+particle swarm optimization algorithm for unit commitment0.
+International Journal of Electrical Power & Energy Systems,
+28, 482-490 (2006).
+
+c(cid:13) 2013 NSP
+Natural Sciences Publishing Cor.
+
+

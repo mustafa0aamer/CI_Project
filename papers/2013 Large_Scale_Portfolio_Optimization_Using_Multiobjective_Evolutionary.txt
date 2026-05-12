@@ -1,0 +1,1795 @@
+Large-scale Portfolio Optimization Using Multi-
+objective Dynamic Mutli-Swarm Particle Swarm 
+Optimizer 
+
+J. J. Liang1 
+1School of Electrical Engineering 
+Zhengzhou University 
+Zhengzhou, China 
+liangjing@zzu.edu.cn 
+
+B. Y. Qu2 
+2School of Electric and Information Engineering 
+Zhongyuan University of Technology 
+Zhengzhou, China 
+e070088@e.ntu.edu.sg
+
+Abstract—Portfolio  optimization  problems  involve  selection  of 
+different assets to invest so that the investor is able to  maximize 
+the overall return and minimize the overall risk. The complexity 
+of  an  asset  allocation  problem  increases  with  the  increasing 
+number  of  assets  available  for  investing.  When  the  number  of 
+assets/stocks  increase  to  several  hundred,  it  is  difficult  for 
+classical  method to optimize (construct a good portfolio). In this 
+paper,  the  Multi-objective  Dynamic  Multi-Swarm  Particle 
+Swarm  Optimizer  is  employed  to  solve  a  portfolio  optimization 
+problem  with  500  assets  (stocks).  The  results  obtained  by  the 
+proposed  method  are  compared  several  other  optimization 
+methods.  The  experimental  results  show  that  this  approach  is 
+efficient  and  confirms  its  potential  to  solve  the  large  scale 
+portfolio optimization problem. 
+
+Keywords—multi-objective  particle  swarm  optimization,  large-
+scale portfolio optimization, asset allocation, dynamic multi-Swarm 
+particle swarm optimizer 
+
+I. 
+
+ INTRODUCTION  
+
+In  modern  financial  markets, portfolio allocation  is one  of 
+the major problems faced by investors and fund managers. The 
+portfolio  optimization  problem  makes  use  of  mathematical 
+approaches  to  model  assets/stock  investments  [1].  Investors 
+need  to  choose  several  assets  from  thousands  of  available 
+assets  and  form  a  single  portfolio  from  an  enormous  set  of 
+possibilities in order to simultaneously maximize the return and 
+minimize the risk. However, higher return in general is always 
+related  to  higher  risk.  People  with  varying  degrees  of  risk 
+aversion will demand different levels of return for taking on the 
+same amount of risk [2].  
+
+For  most  investors  the  asset  allocation  decision  is  a  key 
+their  portfolio  performance.  Portfolio 
+determinant  of 
+optimization  techniques  can  assist  in  the  search  for  the 
+portfolio that best suits each investor’s particular objective [3], 
+[4].  It  is  important  for  the  investors  to  understand  that  when 
+several  assets  are  combined  together,  the  overall  risk  of  the 
+portfolio may be less than that of the individual asset. As stated 
+by the Bussiness Week [5], the single best weapon against risk 
+is diversification into assets that are not highly correlated with 
+target  of  portfolio 
+one  another.  Therefore, 
+
+the  prime 
+
+This  research  is  partially  supported  by  National  Natural  Science
+Foundation  of  China  (Grant  NO.  60905039)  and  the  China  Postdoctoral
+Science Foundation (Grants NO. 20100480859). 
+
+978-1-4673-6004-3/13/$31.00 c(cid:2)2013 IEEE
+
+1
+
+optimization  is  to  find  a  better  ratio  (tradeoff)  among  each  of 
+the assets/stocks considered.  
+
+In many instance, an investor might not be very clear about 
+his  risk  profile  or  the  exact  return-risk  that  he  prefers.  In  this 
+case,  it  is  desirable  to  have  the  entire  efficient  frontier  of 
+portfolio  sets  that  give  the  average  return  against  the  possible 
+risk.  The  problem  of  developing  this  return-risk  efficient 
+frontier  can  be  formulated  as  a  large  scale  optimization 
+problem  with  two  objectives.  This  problem  always  solved 
+using  evolutionary  algorithms  (EAs)  as  they  are  able  to  find 
+multiple  Pareto-optimal  solutions  in  one  single  run.  Lin  [6] 
+applied  genetic  algorithm  on  Taiwanese  mutual  fund  for 
+portfolio selection problems with minimum transaction lots (up 
+to  204  assets  were  used  for  simulation).  Abiyev  [7]  used 
+genetic  algorithm  to  solve  fuzzy  portfolio  selection  problem 
+(12  assets  were  used  for  simulation).  Skolpadungket  applied 
+various  techniques  of  multi-objective  genetic  algorithms  to 
+solve  portfolio  optimization  (31  assets  were  used  for 
+simulation).  Other  similar  works  use  genetic  algorithms  also 
+including  ChiangLin  [8]  (42  assets),  Xu  [9]  (9  assets),  and 
+Chiam [10] (225 assets). The optimization algorithms normally 
+are incapable of effectively solving the problem when there are 
+more than a few hundred assets to be considered.  
+
+In 
+
+this  paper,  we  propose  a 
+
+large-scale  portfolio 
+optimization  using  a  Multi-objective  Dynamic  Multi-Swarm 
+Particle Swarm Optimizer (DMS-MO-PSO), which can address 
+the pareto-optimal front effectively. The remainder of the paper 
+is organized as follows. Section II briefly reviews the literature 
+of  multi-objective  portfolio  optimization.  Section  III  presents 
+the DMS-MO-PSO algorithm. Section V presents experimental 
+results. Section VI  draws conclusions 
+
+II. 
+
+ PORTFOLIO OPTIMIZATION 
+
+The  mathematical  representation  of  portfolio  optimization 
+was  introduced  by  Markowitz  in  the  fifties  and  he  was 
+rewarded  with  a  Nobel Prize in  Economics  in 1990  [11]. The 
+Markowitz  model  assumes 
+to 
+maximize  the  return  under  certain  risk  level  or  minimize  the 
+risk with certain return level [12] and this model makes use of 
+the  mean  and  variance  of  normalized  historical  asset  price  to 
+
+investors  would 
+
+like 
+
+the 
+
+ 
+ 
+ 
+ 
+ 
+measure the expected portfolio return and risk [6]. The model 
+can be expressed  as  a bi-objective problem  and  formulated  as 
+following: 
+
+Min:  
+
+Risk   
+
+σ
+2
+
+n
+
+n
+
+= (cid:166)(cid:166)
+
+=
+1
+
+i
+
+=
+1
+
+j
+
+w w
+i
+
+j
+
+σ
+ij
+
+                   (1) 
+
+Max:  
+
+Return     
+
+r
+p
+
+n
+
+= (cid:166)  
+w r
+i
+i
+
+=
+1
+
+i
+
+               (2) 
+
+evaluated  by  the  objectives.  The  particles  fly  in  the  solution 
+space  by  learning  from  its  own  and  other  particles’  historical 
+information. Each particle uses the fitness value and velocity to 
+adjust  its  flying  direction  according  to  the  best  experience  of 
+the swarm to search for the global optimum [29]. The PSO is 
+started by random initialization of all decision variables for the 
+particles in the solution space. The Velocity vi
+d and position xi
+d 
+of the dth dimension of the ith particle are updated as fellow:              
+)
+
+−
+
+−
+
++
+
+(
+
+(
+
+)
+
+∗
+
+∗
+
+∗
+
+ω=
+*
+
+rand
+
+rand
+
+2
+
+d
+v
+i
+
++ ∗
+c
+1
+
+d
+pbest
+i
+
+d
+gbest
+i
+
+d
+v
+i
+
+d
+x
+i
+
+d
+x
+i
+
+d
+1
+i
+
+c
+2
+
+d
+i
+
+Subject to: 
+
+n
+
+=(cid:166)
+w
+i
+
+=
+1
+
+i
+
+1
+
+iw ≥                        (3) 
+
+0
+
+x
+
+d
+i
+
+=
+
+x
+
+d
+i
+
++
+
+v
+
+d
+i
+
+                                                                               (4) 
+
+dimension  of  the  problem, 
+stands for the portfolio risk and 
+
+Where  n  is  the  number  of  assets  in  the  portfolio  and  the 
+2σ  
+σ  is the covariance between 
+σ  is  just  the  variance  of  that 
+ir  is  the 
+
+pr  is  the  portfolio  return,  while 
+
+iw  is  the  weight  of  ith  asset. 
+
+asset  i  and  asset  j.  If  i=j 
+
+ij
+
+ij
+
+particular  asset. 
+individual return of asset i.  
+
+With the continuous effort of various researchers including 
+Sharpe  [13],  Pang  [14],  Best  [15]  and  etc,  Markowitzs’  work 
+has  been  widely  extended.  Recent  works  also  include  various 
+constraints  for  the  portfolio  optimization  problem.  Speranza 
+[16] proposed a model that takes into the characteristics of the 
+portfolio  optimization.  Chang  [17]  extend  the  standard  model 
+to include cardinality constraints that limit a portfolio to have a 
+specified  number  of  assets  and  to  impose  limits  on  the 
+proportion  of  the  portfolio  held  in  a  given  asset.  Various 
+techniques  also  have  been  developed  to  solve  the  portfolio 
+problem.  Tettamanzi  [18],  [19],  [20]  transformed  the  multi-
+objective optimization problem into a single-objective problem 
+using  a  trade-off  function.  Crama  [21]  using  simulated 
+annealing to the portfolio problems. Diosan [22] also compared 
+three evolutionary algorithms (NSGA2, PESA and PESA2) for 
+solving the  portfolio  optimization problems. However, Due  to 
+the computational complexity of solving a large-scale quadratic 
+programming  problem,  Markowitz’s  portfolio  optimization 
+model  has  not  been  used  extensively  in  its  original  form  to 
+construct a large-scale portfolio [23]. As the number of assets 
+increases,  the  complexity  of  the  searching  space  increases 
+exponentially.  The  existing  evolutionary  algorithms  are 
+incapable  of  effectively  solving 
+the 
+dimensions  are  more  than  200  hundreds.  These  observations 
+motivated the authors to propose a more efficient optimization 
+algorithm for large-scale portfolio optimization. 
+
+the  problem  when 
+
+x
+
+i
+
+(
+1=
+2
+,
+x
+x
+i
+i
+)D
+ is 
+
+i
+
+,...,
+
+v
+
+where 
+(
+1=
+, 2
+vv
+i
+i
+=
+
+(
+
+v
+
+i
+
+)D
+
+x
+
+,...,
+the  velocity  of 
+
+ is  the  position  of  the  ith  particle, 
+ith  particle, 
+the 
+
+i
+
+)D
+
+1
+i
+
+2
+i
+
+i
+
+i
+
+,
+
+,
+
+1
+i
+
+=
+
+2
+i
+
+,...,
+
+,...,
+
+ is 
+
+gbest
+
+pbest
+
+gbest
+
+pbest
+
+(
+gbest
+
+the  best  previous 
+pbest
+pbest
+i
+position  yielding  the  best  fitness  value  for  the  ith  particle, 
+)D
+ is the best previous position 
+gbest
+i
+discovered  by  the  whole  population,  c1  and  c2  are  the 
+acceleration  constant  reflecting  the  weighting  of  stochastic 
+acceleration  term  that  pull  each  particle  towards  pbest  and 
+gbest  position  respectively.  rand1id  and  rand2id  are  two 
+random  numbers  in  the  range  (0,1),  ω is  the  inertia  weight 
+used to balance between the global and local search abilities.  
+
+The dynamic multi-swarm particle swarm optimizer (DMS-
+PSO) [26] is constructed based on the local version of PSO, in 
+which  each  particle  learns  from  its  historical  best  (pbest)  and 
+local  best  (lbest).  In  DMS-PSO,  several  randomly  grouped 
+small sized swarms form a whole population and use their own 
+members  to  search  the  space.  Every  R  generations,  the 
+population is regrouped randomly and starts searching using a 
+new neighborhood topology with the purpose to exchange the 
+good  information obtained  by  each  swarm  among  the  swarms 
+and  increase  the  diversity  of  the population  simultaneously.  R 
+is called regrouping period.  
+
+In DMS-PSO, a self-learning strategy which is inspired by 
+the  comprehensive  learning  particle  swarm  optimizer  [26]  is 
+employed.  Each  Particle  has  a  corresponding  Pci.  Every  R 
+generation, keep_idi is decided by Pci. If this random number is 
+larger  than  or  equal  to
+iPc ,  this  dimension  will  be  set  at  the 
+d  is  set  to  1  and  otherwise 
+value  of  its  own  pbest,  keep_idi
+d is set to 0 and it will learn from the lbest and its own 
+keep_idi
+pbest  as  the  PSO  with  constriction  coefficient.  The  position 
+updating  equation  for  the  dth  dimension  of  particle  i  which 
+belongs to the kth sub-swarm is presented below: 
+
+III.  DMS-MO-PSO 
+
+If  
+
+An  evolutionary  algorithm  is  a  search  algorithm  based  on 
+the  evolutionary  selection,  that  is,  mechanism  of  nature 
+selection  or  selection  by  fitness.  The  concept  is  introduced 
+from the evolutionary process of biological organisms in nature. 
+The  development  of  evolutionary  algorithms  has  attracted 
+much  interest  and  several  evolutionary  algorithms  have  been 
+suggested.  One  of  the  well  known  evolutionary  algorithms  is 
+particle swarm optimization (PSO). As introduced by Kennedy 
+and  Eberhart  in  1995  [24][25],  PSO  comprises  a  very  simple 
+concept. Every solution of a problem is considered as a particle 
+and  all  the  particles  have  velocities  and  fitness,  which  is 
+
+_
+keep id
+←
+
+d
+
+v
+i
+
+d
+
+=
+
+0
+
+i
+0.729
+
+∗
+
+v
+
++
+
+1.49445
+
+d
+
+d
+
+v
+i
+x
+
+i
+
+←
+
+min(
+v
+← +
+x
+i
+
+d
+
+d
+max
+v
+
+d
+
+i
+
+Otherwise
+←
+
+d
+
+x
+
+i
+
+pbest
+
+d
+
+i
+
+d
+
+i
+∗
+
++
+
+1.49445
+∗
+
+d
+
+rand
+
+∗
+
+rand
+
+(
+
+lbest
+
+k
+
+d
+
+1
+i
+−
+
+d
+
+, max(
+
+d
+max
+
+,
+
+v
+
+i
+
+d
+
+))
+
+2
+−
+
+i
+v
+
+∗
+
+(
+
+pbest
+
+d
+
+i
+
+−
+
+d
+
+x
+
+i
+
+)
+
+d
+
+x
+
+i
+
+)
+
+(5) 
+
+Base on DMS-PSO, an extended version for multi-objective 
+optimization is proposed in [31]. An external archive is added 
+
+2
+
+2013 IEEE Symposium on Swarm Intelligence (SIS)
+
+ 
+ 
+ 
+          
+ 
+to  keep  a  historical  record  of  the  non-dominated  solutions 
+obtained during the  search process. The  maximum  size of the 
+archive  Nmax  is  predefined.  The  technique  of  updating  the 
+external archive is similar to the NSGAII [32].  
+
+Different  from  other  multi-objective  PSOs,  in  DMS-MO-
+PSO,  lbest  are  chosen  from  the  best  non-dominated  solutions 
+set in  the external  archive.  And every  R  generations,  after the 
+sub-swarms are regrouped, the external archive is sorted based 
+on  a  randomly  chosen  objective  function.  Then  the  external 
+archive  is  divided  into  n  (the  number  of  sub-swarms)  parts 
+averagely according to that objective. For each sub-swarm, one 
+member from one corresponding part is randomly chosen as its 
+lbest. Thus, one sub-swarm searches for one part. The diversity 
+of  the  population  is  maintained  to  obtain  an  external  archive 
+with good diversity.  
+
+And  a  novel  pbest  and  lbest  updating  mechanism  is 
+employed  to  improve  the  search  efficiency  in  the  proposed 
+DMS-MO-PSO.  Different  from  the  DMS-PSO  for  single 
+objective  optimization  problems,  in  DMS-MO-PSO,  in  the 
+convergence  phase,  to  maintain  the  diversity  of  the  solutions, 
+instead of grouping the sub-swarms into one big swarm, Pci is 
+set  for  all  particles  to  stop  the  self  learning  and  speed  up  the 
+convergence. 
+
+R
+Every 
+Update 
+
+ generation, 
+Pc_mean
+
+, set 
+
+Pc_s
+
+=
+
+Pc_mean
+;
+
+Assign 
+Pc
+i
+>
+0.7
+
+(If  F
+1
+
+ and set 
+
+keep_id
+
+ for each particle;
+
+i
+
+N
+
+,
+
+Pc
+i
+
+max
+
+=
+
+0 for all particles)
+
+IV.  EXPERIMENTS AND RESULT 
+
+A.  Experimental Settings 
+
+All 
+
+the  experiments  are  conducted  using  standard 
+Markowitz (mean-variance) model. 100 days’ closing prices of 
+500 stocks of Chinese stock market were downloaded from 4th 
+January 2012 and used as the test data used in the simulation. 
+Experiments  are  conducted  on  200  and  500  stocks.  Thus  the 
+chromosome size is 200 and 500 respectively. And the number 
+of  function  evaluation  is  100000  and  300000  respectively  for 
+all the four algorithms and all algorithms are run 25 times with 
+random initialization.   
+
+Except  DMS-MO-PSO, 
+
+three  other  multiobjective 
+evolutionary  algorithms  are  also  tested  on  this  portfolio 
+optimization  problem  for  comparison.  For  real-coded  NSGA-
+II, a population size of 100 is used, crossover probability of 0.9 
+and  mutation  probability  of  1/ n ,  where  n  is  the  number  of 
+decision  variables,  distribution  indexes  for  crossover  and 
+mutation operators as 
+ as presented in [32].  
+and 
+MOPSO uses a population size of 100, a repository size of 100 
+and  30  divisions  for  the  adaptive  grid  with  mutation  as 
+presented  in  [33].    F  is  set  to  0.5  and  CR  is  set  to  0.1  for 
+MODE  [34].  DMS-MO-PSO  uses  the  following  parameter 
+values:  10  sub-swarms  with  3  particles  in  each  sub-swarm, 
+archive size
+
+, the other parameters are set as [31].  
+
+=
+max 100
+
+η =
+m
+
+η =
+c
+
+20
+
+20
+
+N
+
+B.  Performance Measures 
+
+In  order  to  measure  the  performance  of  MOEAs  on  the 
+large-scale portfolio optimization problems quantitatively, four 
+different  metrics  are  employed  to  evaluate  and  compare  the 
+algorithms: 
+
+Regroup the sub-swarms randomly;
+Choose 
+
+ for each sub-swa
+
+lbest
+
+rm from 
+
+k
+
+F
+1
+
+ of the external archive 
+
+P
+
+1)  Convergence Metric ( (cid:534) ):  
+
+Update the 
+
+X
+
+ and 
+
+V
+i
+
+i
+
+ the same as DMS-L-PSO
+
+If 
+
+X
+
+i
+
+ exceeds the bounds, set the exceeding dimensions to 
+
+a random position between the old positions and the bounds.
+
+f
+
+Calculate   (
+i
+i
+=
+FEs FEs
+
+X
+
++1
+
+),
+
+=
+
+i
+
+1,..,
+
+m
+
+Update 
+
+pbest
+
+ and 
+
+lbest
+
+k
+If the new solution is accept, 
+
+k
+
+Pc_s
+
+=
+
+[
+
+Pc_s
+
+,
+
+iPc
+
+]
+
+Y
+
+N
+
+N
+
+Y
+
+Figure 1.   Flowchart of DMS-MO-PSO 
+
+This  metric  finds  an  average  distance  between  non-
+dominated solutions found and the reference set RS, as follows: 
+
+= (cid:166)
+
+γ
+
+d
+
+i
+
+N
+
+=
+1
+i
+N
+
+(6) 
+
+where  N  is  the  number  of  non-dominated  solutions 
+obtained with an algorithm and 
+id  is the Euclidean distance (in 
+objective  space)  between  the  each  of  the  non-dominated 
+solutions  and  the  nearest  member  of  the  reference  set.  A 
+smaller  value  of  (cid:534)  demonstrates  a  better  convergence 
+performance.  
+
+2)  Spread Metric ( Δ ):  
+Deb  et  al.  [32]  proposed  such  a  metric  to  measure  the 
+spread  in  solutions  obtained  by  an  algorithm.  This  metric  is 
+defined as 
+
+(cid:166)
+
+Δ =
+
+M
+
+m
+
+d
+
++
+
+e
+m
+
+=
+1
+M
+
+(cid:166)
+
+m
+
+=
+1
+
+d
+
+e
+m
+
+(cid:166)
++
+(
+
+N
+
+−
+1
+
+=
+1
+
+i
+
+−
+
+d
+
+d
+
+i
+
+N
+
+−
+
+1)
+
+d
+
+ (7) 
+
+e
+
+Here,  the  parameters 
+
+md  are  the  Euclidean  distance  be-
+tween  the  extreme  solutions  of  Pareto  optimal  front  and  the 
+the  obtained  non-dominated  set 
+boundary  solutions  of 
+corresponding  to 
+id  is 
+
+thm  objective  function.  The  parameter 
+
+2013 IEEE Symposium on Swarm Intelligence (SIS)
+
+3
+
+ 
+ 
+ 
+          
+ 
+ 
+           
+ 
+ 
+ 
+ 
+          
+the  Euclidean  distance  between  neighboring  solutions  in  the 
+obtained non-dominated solutions set and  d  is the mean value 
+of  these  distances.  Δ  is  zero  for  an  ideal  distribution  when 
+md =  and  all 
+id  equal  to  d .  Smaller  the  value  of  Δ ,  the 
+better the diversity of the non-dominated set is. 
+
+0
+
+e
+
+3)  R indicator 
+(cid:166)
+
+=
+
+2RI
+u
+
+[30] 
+λ
+* ( ,
+
+λ
+
+∈Λ
+
+I
+
+R
+
+2
+
+λ
+* ( ,
+
+RS
+
+)
+
+−
+A u
+)
+Λ
+
+                          (8)  
+
+*u  is the maximum value reached by the utility function u 
+with  weight  vector  λ  on  an  approximation  set  A,  i.e., 
+u
+.  The  augmented  Tchebycheff  function  is 
+* max
+chosen as the utility function in this experiment. 
+
+zλμ∈
+( )
+
+z A
+
+=
+
+4)  Hypervolume indicator ( HI
+The  hypervolume  indicator  HI
+
+) 
+
+ measures  the  hypervolume 
+of  the  objective  space  that  is  weakly  dominated  by  an 
+approximation set A, and is to be maximized. Here we consider 
+the hypervolume difference to a reference set RS, and we  will 
+refer 
+is  defined  as 
+HI
+=
+HI
+higher quality as opposed to the original hypervolume HI
+
+ where  smaller  values  correspond  to 
+
+indicator  as 
+
+this 
+−
+
+,  which 
+
+RS
+
+to 
+
+A
+
+. 
+
+H
+
+H
+
+)
+
+I
+
+(
+
+I
+
+(
+
+)
+
+TABLE III.  
+
+R INDICATOR FOR PROBLEM WITH 200 STOCKS 
+
+NSGAII 
+
+MOPSO 
+
+MODE 
+
+DMSPSO 
+
+Mean 
+
+2.39E-01(cid:3)
+
+1.45E-01(cid:3)
+
+1.38E-01(cid:3)
+
+3.65E-03(cid:3)
+
+Var 
+
+Min 
+
+Max 
+
+5.53E-03(cid:3)
+
+1.36E-02(cid:3)
+
+1.01E-02(cid:3)
+
+2.51E-03(cid:3)
+
+2.35E-01(cid:3)
+
+1.26E-01(cid:3)
+
+1.24E-01(cid:3)
+
+2.15E-03(cid:3)
+
+2.48E-01(cid:3)
+
+1.61E-01(cid:3)
+
+1.48E-01(cid:3)
+
+7.93E-03(cid:3)
+
+TABLE IV.   H INDICATOR FOR PROBLEM WITH 200 STOCKS 
+
+NSGAII 
+
+MOPSO 
+
+MODE 
+
+DMSPSO 
+
+Mean 
+
+5.42E-01(cid:3)
+
+2.93E-01(cid:3)
+
+2.74E-01(cid:3)
+
+1.17E-02(cid:3)
+
+Var 
+
+Min 
+
+Max 
+
+1.94E-02(cid:3)
+
+3.54E-02(cid:3)
+
+1.76E-02(cid:3)
+
+3.13E-03(cid:3)
+
+5.20E-01(cid:3)
+
+2.41E-01(cid:3)
+
+2.50E-01(cid:3)
+
+6.77E-03(cid:3)
+
+5.65E-01(cid:3)
+
+3.26E-01(cid:3)
+
+2.95E-01(cid:3)
+
+1.49E-02(cid:3)
+
+C.  Experimental Results 
+
+The results for these four different metrics on problem with 
+200 stocks are shown in Table I-IV. The reference front RS is 
+obtained by selecting the best 100 points that generated by non-
+dominance  sorting  all  the  obtained  individual  running  results. 
+And the pareto-optimal fronts of the four algorithms of one run 
+are plotted in Figure 2 for comparison purpose.  
+
+TABLE I.  
+
+CONVERGENCE METRIC FOR PROBLEM WITH 200 STOCKS 
+
+NSGAII 
+
+MOPSO 
+
+MODE 
+
+DMSPSO 
+
+Mean 
+
+9.83E-05(cid:3)
+
+1.50E-05(cid:3)
+
+1.28E-05(cid:3)
+
+1.06E-05(cid:3)
+
+Var 
+
+Min 
+
+Max 
+
+4.01E-05(cid:3)
+
+4.53E-06(cid:3)
+
+4.38E-06(cid:3)
+
+2.63E-06(cid:3)
+
+6.68E-05(cid:3)
+
+8.21E-06(cid:3)
+
+8.99E-06(cid:3)
+
+6.96E-06(cid:3)
+
+1.45E-04(cid:3)
+
+1.97E-05(cid:3)
+
+1.98E-05(cid:3)
+
+1.43E-05(cid:3)
+
+Figure 2.   Pareto-optimal front for portfolio problem with 200 stocks 
+
+The  results  of  the  four  algorithms  on  problem  with  500 
+stocks  are  shown  in  Table  V-VIII  and  the  corresponding 
+pareto-optimal  fronts  of  the  four  algorithms  of  one  run  are 
+plotted in Figure 3. 
+
+TABLE II.  
+
+SPREAD METRIC FOR PROBLEM WITH 200 STOCKS 
+
+TABLE V.  
+
+CONVERGENCE METRIC PROBLEM WITH 500 STOCKS 
+
+NSGAII 
+
+MOPSO 
+
+MODE 
+
+DMSPSO 
+
+Mean 
+
+7.21E-01(cid:3)
+
+7.32E-01(cid:3)
+
+8.00E-01(cid:3)
+
+7.01E-01(cid:3)
+
+Var 
+
+Min 
+
+Max 
+
+6.42E-02(cid:3)
+
+7.28E-02(cid:3)
+
+3.08E-02(cid:3)
+
+1.08E-01(cid:3)
+
+6.48E-01(cid:3)
+
+6.22E-01(cid:3)
+
+7.58E-01(cid:3)
+
+5.50E-01(cid:3)
+
+7.90E-01(cid:3)
+
+8.27E-01(cid:3)
+
+8.38E-01(cid:3)
+
+8.25E-01(cid:3)
+
+NSGAII 
+
+MOPSO 
+
+MODE 
+
+DMSPSO 
+
+Mean 
+
+2.36E-04(cid:3)
+
+2.07E-05(cid:3)
+
+2.75E-05(cid:3)
+
+6.93E-06(cid:3)
+
+Var 
+
+Min 
+
+Max 
+
+1.92E-05(cid:3)
+
+7.71E-06(cid:3)
+
+1.66E-05(cid:3)
+
+2.88E-06(cid:3)
+
+2.17E-04(cid:3)
+
+1.29E-05(cid:3)
+
+1.49E-05(cid:3)
+
+4.30E-06(cid:3)
+
+2.56E-04(cid:3)
+
+3.13E-05(cid:3)
+
+5.15E-05(cid:3)
+
+1.10E-05(cid:3)
+
+4
+
+2013 IEEE Symposium on Swarm Intelligence (SIS)
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+TABLE VI.  
+
+SPREAD METRIC FOR PROBLEM WITH 500 STOCKS 
+
+V.  CONCLUSIONS 
+
+NSGAII 
+
+MOPSO 
+
+MODE 
+
+DMSPSO 
+
+Mean 
+
+6.59E-01(cid:3)
+
+6.98E-01(cid:3)
+
+7.40E-01(cid:3)
+
+8.02E-01(cid:3)
+
+Var 
+
+Min 
+
+Max 
+
+2.84E-02(cid:3)
+
+9.72E-02(cid:3)
+
+2.84E-02(cid:3)
+
+3.71E-02(cid:3)
+
+6.33E-01(cid:3)
+
+5.58E-01(cid:3)
+
+7.16E-01(cid:3)
+
+7.67E-01(cid:3)
+
+6.98E-01(cid:3)
+
+7.79E-01(cid:3)
+
+7.75E-01(cid:3)
+
+8.39E-01(cid:3)
+
+TABLE VII.   R INDICATOR FOR PROBLEM WITH 500 STOCKS 
+
+NSGAII 
+
+MOPSO 
+
+MODE 
+
+DMSPSO 
+
+Mean 
+
+1.55E-01(cid:3)
+
+1.67E-01(cid:3)
+
+1.32E-01(cid:3)
+
+1.30E-01(cid:3)
+
+Var 
+
+Min 
+
+Max 
+
+0.00E+00(cid:3)
+
+1.33E-02(cid:3)
+
+1.61E-02(cid:3)
+
+1.84E-02(cid:3)
+
+1.55E-01(cid:3)
+
+1.47E-01(cid:3)
+
+1.10E-01(cid:3)
+
+1.10E-01(cid:3)
+
+1.55E-01(cid:3)
+
+1.76E-01(cid:3)
+
+1.47E-01(cid:3)
+
+1.55E-01(cid:3)
+
+TABLE VIII.   H INDICATOR FOR PROBLEM WITH 500 STOCKS 
+
+NSGAII 
+
+MOPSO 
+
+MODE 
+
+DMSPSO 
+
+Mean 
+
+5.78E-01(cid:3)
+
+3.68E-01(cid:3)
+
+2.99E-01(cid:3)
+
+2.87E-01(cid:3)
+
+Var 
+
+Min 
+
+Max 
+
+1.04E-02(cid:3)
+
+2.86E-02(cid:3)
+
+4.37E-02(cid:3)
+
+4.24E-02(cid:3)
+
+5.69E-01(cid:3)
+
+3.25E-01(cid:3)
+
+2.38E-01(cid:3)
+
+2.50E-01(cid:3)
+
+5.91E-01(cid:3)
+
+3.86E-01(cid:3)
+
+3.42E-01(cid:3)
+
+3.51E-01(cid:3)
+
+that 
+
+This  paper  applied  Multi-objective  Dynamic  Multi-Swarm 
+Particle Swarm Optimization algorithm to solve the large scale 
+portfolio  optimization  problems.  The  experiments  conducted 
+on  portfolio  optimization  problems  with  200  and  500  stocks 
+the  proposed  algorithm  presented  a  better 
+show 
+performance  comparing  with  other 
+three  multi-objective 
+evolutionary  algorithms  and  was  a  potential  solution  for  this 
+kind of problems.  Consider that for large scale asset allocation 
+problems,  the  chromosome  size  and  the  complexity  of  the 
+problems  increases  with  the  increasing  number  of  assets 
+available  for  investing,  in  the  future  work,  an  asset  selection 
+to 
+incorporated 
+mechanism  will  be 
+dynamically  decrease  the  chromosome  size  in  the  evolution 
+process.  
+
+the  algorithm 
+
+in 
+
+REFERENCES 
+
+[1]  A.  Rubén  and  A.  L.  Jose,  “A  Multiobjective  Approach  to the  Portfolio 
+Optimization Problem,” IEEE Congress on Evolutionary Computation, v 
+2, p 1388-1395, 2005. 
+
+[2]  D. W. Blackwell, M. D. Griffiths, and D. B. Winters, Modern Financial 
+
+Markets. United States of America: John Wiley & Sons, 2007. 
+
+[3]  M.  Guidolin and  A.  Timmermann,  "Asset  allocation under  multivariate 
+regime  switching,"  Journal  of  Economic  Dynamics  &  Control,  vol.  31, 
+pp. 3503-3544, 2007. 
+
+[4]  C.  George,  "Portfolio  Selection  Based  on  Return  Risk  and  Relative 
+
+Performacnce," Financial Analysts Journal, p. 54, 1995. 
+
+[5]  E.  F.  Brigham  and  J.  F.  Houston,  Fundamentals  of  Financial 
+
+Management, Eleventhed.: International Student Edition. 
+
+[6]  C.  C.  Lin  and  Y.  T.  Liu,  "Genetic  algorithms  for  portfolio  selection 
+lots,"  European  Journal  of 
+
+problems  with  minimum 
+Operational Research, vol. 185, pp. 393-404, 2008. 
+
+transaction 
+
+[7]  R. H. Abiyev and M. Menekay, "Fuzzy portfolio selection using genetic 
+
+algorithm," Soft Computing, vol. 11, pp. 1157-1163, 2007. 
+
+[8]  C.-Y.  ChiangLin,  "Applications  of  genetic  algorithm  to  portfolio 
+optimization  with  practical  transaction  constraints,"  Taiwan,  ROC, 
+Taiwan, 2006, pp. -126. 
+
+[9]  F. S. Xu, W. Chen, and L. Yang, "Improved particle swarm optimization 
+for  realistic  portfolio  selection,"  Snpd  2007:  Eighth  Acis  International 
+Conference 
+Intelligence, 
+on  Software  Engineering,  Artificial 
+Networking,  and  Parallel/Distributed  Computing,  Vol  1,  Proceedings, 
+pp. 185-190, 2007. 
+
+[10]  S.  C.  Chiam,  A.  Al  Mamun,  and  Y.  L.  Low,  "A  realistic  approach  to 
+evolutionary  multiobjective  portfolio  optimization,"  Singapore,  2008, 
+pp. 204-211. 
+
+[11]  H.Markowitz,  W.  F.  Sharpe,  and  M.  Miller,  "Founders  of  Modern 
+Finance:  Their  Prize  Winning  Concepts  and  1990  Nobel  Lectures," 
+1991. 
+
+[12]  H. Markowitz, "Portfolio Selection," Journal of Finance, vol. 7, pp. 77-
+
+91, 1952. 
+
+[13]  W.  F.  Sharpe,  Portfolio  theory  and  Capital  Markets.  New  York: 
+
+McGraw-Hill, 1970. 
+
+[14]  J.  S.  Pang,  "A  New  and  Efficient  Algorithm  for  A  Class  of  Portfolio 
+
+Selection-problems," Operations Research, vol. 28, pp. 754-767, 1980. 
+
+[15]  M. J. Best and J. Hlouskova, "The efficient frontier for bounded assets," 
+Mathematical  Methods  of  Operations  Research,  vol.  52,  pp.  195-212, 
+2000. 
+
+[16]  M.G.  Speranza,  "A  heuristic  algorithm  for  a  portfolio  optimization 
+model  applied  to  the  Milan  Stock  Market,"  Computers  &  Operations 
+Research, vol. 23, pp. 433-441, 1996. 
+
+Figure 3.   Pareto-optimal front for portfolio problem with 500 stocks 
+
+From the results, it is observed that DMS-MO-PSO obtains 
+better  pareto-optimal  fronts  with  better  convergence  and 
+diversity  comparing  with  NSGAII,  MOPSO  and  MODE  on 
+both problems.   
+
+2013 IEEE Symposium on Swarm Intelligence (SIS)
+
+5
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+[17]  T.  J.  Chang,  N.  Meade,  J.  E.  Beasley,  and  Y. M.  Sharaiha,  "Heuristics 
+for  cardinality  constrained  portfolio  optimisation,"  Computers  & 
+Operations Research, vol. 27, pp. 1271-1302, 2000. 
+
+[18]  A.  Loraschi,  A.  Tettamanzi,  M.  Tomassini,  and  P.  Verda,  "Distributed 
+genetic algorithms with an application to portfolio selection problems," 
+Artificial Neural Nets and Genetic Algorithms, pp. 384-387, 1995. 
+[19]  A. Loraschi and A. Tettamanzi, "An evolutionary algorithm for portfolio 
+selection  in  a  downside  risk  framework,"  Working  Papers  in  Financial 
+Economics, pp. 8-12, 1995. 
+
+[20]  S.  Arnone,  A.  Loraschi,  and  A.  Tettamanzi,  "A  genetic  approach  to 
+
+portfolio selection," Neural Network World, pp. 597-604, 1993. 
+
+[21]  Y.Crama  and  M.Schyns,  "Simulated  annealing  for  complex  portfolio 
+
+selection problems," GEMME, 1999. 
+
+[22]  L.  Diosan,  "A  multi-objective  evolutionary  approach  to  the  portfolio 
+optimization  problem,"  International  Conference  on  Computational 
+Intelligence  for  Modelling,  Control  &  Automation  Jointly  with 
+International  Conference  on  Intelligent  Agents,  Web  Technologies  & 
+Internet Commerce, Vol 2, Proceedings, pp. 183-187, 2006. 
+
+[23]  H.  Konno  and  H.  Yamazaki,  "Mean-absolute  Deviation  Portfolio 
+Optimization  Model  and  Its  Applications  to  Tokyo  Stock-market," 
+Management Science, vol. 37, pp. 519-531, 1991. 
+
+[24]  R. C. Eberhart and J. Kennedy, "A new optimizer using particle swarm 
+theory,"  Proc.  of  the  Sixth  Int.  Symposium  on  Micromachine  and 
+Human Science, pp. 39-43, 1995. 
+
+[25]  J.  Kennedy  and  R.  C.  Eberhart,  "Particle  swarm  optimization,"  IEEE 
+International  Conference  on  Neural  Networks,  vol.  4,  pp.  1942-1948, 
+1995. 
+
+[26]  J. J. Liang and P. N. Suganthan, "Dynamic multi-swarm particle swarm 
+
+optimizer," Pasadena, CA, USA, 2005, pp. 124-9. 
+
+[27]  T.  Ray  and  K. M.  Liew,  "A  swarm  metaphor  for  multiobjective  design 
+optimization," Engineering Optimization, vol. 34, pp. 141-153, 2002. 
+[28]  X. H. Hu and R. Eberhart, "Multiobjective optimization using dynamic 
+neighborhood Particle Swarm Optimization," Cec'02: Proceedings of the 
+2002  Congress  on  Evolutionary  Computation,  Vols  1  and  2,  pp.  1677-
+1681, 2002. 
+
+[29]  S. Mostaghim and J. Teich, "Strategies for finding good local guides in 
+multi-objective particle swarm optimization (MOPSO)," Proceedings of 
+the  2003  IEEE  Swarm  Intelligence  Symposium  (Sis  03),  pp.  26-33, 
+2003. 
+
+[30]  E.  Zitzler,  L.  Thiele,  M.  Laumanns,  C.  M.  Fonseca,  and  V.  G.  Da 
+Fonseca,  "Performance  assessment  of  multiobjective  optimizers:  An 
+analysis and review," IEEE Transactions on Evolutionary Computation, 
+vol. 7, pp. 117-132, 2003. 
+
+[31]  J.  J.  Liang,  B.Y.  Qu  and  P.  N.  Suganthan,  "Dynamic  Multi-Swarm 
+Particle  Swarm  Optimization 
+for  Multi-Objective  Optimization 
+Problems", has been accepted by 2012 IEEE Congress on Evolutionary 
+Computation 
+
+[32]  K.  Deb,  A.  Pratap,  S.  Agarwal  and  T.  Meyarivan,  "A  fast  and  elitist 
+multi-objective  genetic  algorithms:  NSGA-II,"  IEEE  Transactions  on 
+Evolutionary Computation, vol. 6(2), pp. 182-197, 2002. 
+
+[33]  C.  A.  Coello  Coello  and  M.  S.  Lechunga,  "MOPSO:  A  Proposal  for 
+Multiple Objective Particle Swarm Optimization," in Proceedings of the 
+2002  Congress  on  Evolutionary  Computation,  part  of  the  2002  IEEE 
+World Congress on Computational Intelligence, pp. 2051-1056, 2002. 
+[34]  B.  Qu  and  P.  N  Suganthan,  “Multi-objective  evolutionary  algorithms 
+based  on  the  summation  of  normalized  objectives  and  diversified 
+selection”, Information Sciences, 180 (17), 3170-3181,2010. 
+
+6
+
+2013 IEEE Symposium on Swarm Intelligence (SIS)
+
+ 
+ 
+ 
+ 
+ 
+

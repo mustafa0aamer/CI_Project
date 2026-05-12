@@ -1,0 +1,2166 @@
+Expert Systems with Applications 38 (2011) 8327–8335
+
+Contents lists available at ScienceDirect
+
+Expert Systems with Applications
+
+j o u r n a l h o m e p a g e : w w w . e l s e v i e r . c o m / l o c a t e / e s w a
+
+Constrained Portfolio Selection using Particle Swarm Optimization
+
+Hamid Reza Golmakani
+
+⇑
+
+, Mehrshad Fazel
+
+Tafresh University, Industrial Engineering Department, Tehran Road, Tafresh, Iran
+
+a r t i c l e
+
+i n f o
+
+a b s t r a c t
+
+Keywords:
+Portfolio selection
+Minimum transaction lots
+Cardinality constraints
+Sector capitalization
+Particle swarm optimization
+
+This paper presents a novel heuristic method for solving an extended Markowitz mean–variance portfolio
+selection model. The extended model includes four sets of constraints: bounds on holdings, cardinality,
+minimum transaction lots and sector (or market/class) capitalization constraints. The ﬁrst set of con-
+straints guarantee that the amount invested (if any) in each asset is between its predetermined upper
+and lower bounds. The cardinality constraint ensures that the total number of assets selected in the port-
+folio is equal to a predeﬁned number. The sector capitalization constraints reﬂect the investors’ tendency
+to invest in sectors with higher market capitalization value to reduce their risk of investment.
+
+The extended model is classiﬁed as a quadratic mixed-integer programming model necessitating the
+use of efﬁcient heuristics to ﬁnd the solution. In this paper, we propose a heuristic based on Particle
+Swarm Optimization (PSO) method. The proposed approach is compared with the Genetic Algorithm
+(GA). The computational results show that the proposed PSO effectively outperforms GA especially in
+large-scale problems.
+
+(cid:2) 2011 Elsevier Ltd. All rights reserved.
+
+1. Introduction
+
+The selection of an appropriate portfolio of assets to invest is
+the major concern for fund management companies as well as indi-
+vidual investors. Markowitz established a quantitative framework
+for portfolio selection (Markowitz, 1952). In that framework, the
+attractiveness of a security to an investor is not only based on its
+arithmetic mean of return, but the standard deviation of the asset’s
+return and its correlation with other securities’ return in the port-
+folio play an important role in the selection process as well. Having
+deﬁned risk as the standard deviation of the portfolio’s return, the
+decision to be made is to select a subset of assets (with their cor-
+responding weights) out of a given set of assets in such a way that
+the constructed portfolio yields the minimum amount of risk for a
+given level of return. The sets of portfolios of assets that yield min-
+imum risk for a given level of return form the efﬁcient frontier. The
+optimal solution for the standard form of the Markowitz portfolio
+selection problem, which is classiﬁed as a quadratic programming
+model, can be determined using his proposed Critical Line Method
+(CLM) (Markowitz, 1952, 1959).
+
+However, the computational complexity increases when the to-
+tal number of available assets is high. In addition, when cardinality
+constraint is included, the model becomes a quadratic 0/1 integer
+programming model and CLM fails to work. A cardinality con-
+straint, which is often required in practical application of the port-
+
+⇑ Corresponding author.
+
+E-mail address: golmakni@mie.utoronto.ca (H.R. Golmakani).
+
+0957-4174/$ - see front matter (cid:2) 2011 Elsevier Ltd. All rights reserved.
+doi:10.1016/j.eswa.2011.01.020
+
+folio selection problem, limits the number of assets to be included
+into the selected portfolio. Adding other realistic constraints, such
+as sector capitalization constraints, increases the complexity of the
+problem even more and, thus, there have been a great attempt for
+the development of efﬁcient heuristics to ﬁnd the solution.
+
+Some heuristic methods based on Genetic Algorithm (GA) (e.g.
+Loraschi et al., 1995), Tabu Search (TS) (e.g. Rolland, 1996) have
+been reported in the literatures for the standard Markowitz portfo-
+lio selection problem. Research carried out by Chang, Meade, Beas-
+ley, and Sharaiha (2000) was an attempt to solve the standard
+problem in company with the cardinality constraint. They showed
+that the existence of the cardinality constraint affects the shape of
+the efﬁcient frontier and makes it discontinuous. They proposed
+three heuristics based on GA, TS, and Simulated Annealing (SA)
+to solve the problem and compared the results. In Busetti’s re-
+search in Busetti (2000), cardinality and non-linear transaction
+cost constraints were included into the standard model. He applied
+GA and TS to solve the problem. There have been many researches
+in which variety of practical constraints (including cardinality con-
+straint) were introduced and included into the standard Markowitz
+problem (e.g. Crama & Schyns, 2003; Fieldsend, Matatko, & Peng,
+2004; Jobst, Horniman, Lucas, & Mitra, 2001; Kellerer & Maringer,
+2001; Lin & Liu, 2007; Lin & Wang, 2002; Oh, Kim, Min, & Lee,
+2006; Schaerf, 2002; Streichert, Ulmer, & Zell, 2004; Zhang, Chen,
+& Wang, 2006). Soleimani (2007) and Soleimani et al. (2009) intro-
+duced sector capitalization constraint to the extended Markowitz
+model and showed that their proposed GA outperforms some other
+methods, namely, SA and TS.
+
+8328
+
+H.R. Golmakani, M. Fazel / Expert Systems with Applications 38 (2011) 8327–8335
+
+Xu, Chen, and Yang (2007) were the ﬁrst who proposed a meth-
+od based on Particle Swarm Optimization (PSO) algorithm to solve
+the standard Markowitz model. Their model includes the transac-
+tion cost constraints and lacks the cardinality, the minimum trans-
+action lots, and the sector capitalization constraints.
+
+In this paper, we propose a heuristic method based on PSO to
+solve the extended Markowitz portfolio selection model. The
+extended model includes four sets of constraints: bounds on hold-
+ings, cardinality, minimum transaction lots and sector capitaliza-
+tion constraints.
+In Section 2, portfolio selection problem is
+brieﬂy introduced and the effect of adding constraints is discussed.
+In Section 3, general speciﬁcations of PSO are reviewed. In Section
+4, the proposed approach is explained. The approach is employed
+to solve three test problems adopted from Soleimani (2007) and
+Soleimani et al. (2009) followed by the comparison with GA
+method. Some concluding remarks are made in Section 6.
+
+2. Portfolio selection problem
+
+The standard Markowitz mean–variance portfolio selection
+
+problem is formulated as follows (Markowitz, 1959):
+
+min r2
+
+Rp ¼ r2
+
+p ¼
+
+N
+X
+
+N
+X
+
+i¼1
+
+j¼1
+
+wiwjCovðRi; RjÞ
+
+Subject to
+
+N
+X
+
+i¼1
+
+wiRi P R
+
+Rp ¼ EðRpÞ ¼
+
+N
+X
+
+wi ¼ 1
+
+i¼1
+wi P 0; 8i 2 f1; 2; . . . ; Ng
+
+ð1Þ
+
+ð2Þ
+
+ð3Þ
+
+ð4Þ
+
+where N is the number of different available assets, Ri is the mean
+return of asset i; CovðRi; RjÞ is the covariance of returns of assets i
+and j, and R is the investor’s expected rate of return. The decision
+variable wi, represents the proportion of capital to be invested in as-
+set i, and, thus, the constraint (3) ensures that the total available
+budget is invested. The goal is to minimize the portfolio risk, r2
+p,
+for a given value of portfolio expected return, Rp.
+
+According to their important role in decision making in ﬁnancial
+market, bounds on holdings and cardinality constraints are re-
+quired (Chang et al., 2000; Kellerer & Maringer, 2001). The former
+guarantee that the amount invested (if any) in each asset is be-
+tween its predetermined upper and lower bounds while the latter
+ensures that the total number of selected assets in the portfolio is
+equal to a predeﬁned number. To make the model more practical,
+two other important constraints, namely, minimum transaction
+lots and sector capitalization are added (Chang et al., 2000; Solei-
+mani, 2007; Soleimani, Golmakani, & Salimi, 2009). The minimum
+transaction lots constraint requires that each asset can only be pur-
+chased in batch with a given number of units. The signiﬁcance of
+sector capitalization is discussed in Chang et al. (2000), Oh et al.
+(2006), and Soleimani et al. (2009). Investors tend to invest in
+assets belong to the sectors with higher value of market capitaliza-
+tion to reduce their risk of investment (Soleimani et al., 2009). The
+extended mean–variance model for the portfolio selection problem
+is, thus, formulated as follows:
+
+where
+
+N
+X
+
+zi ¼ M 6 N; M; N 2 N; 8i ¼ 1; . . . ; N zi 2 f0; 1g
+
+i¼1
+Subject to
+
+N
+X
+
+i¼1
+
+N
+X
+
+i¼1
+
+xiciziRi P BR
+
+xicizi 6 B
+
+0 6 BLowi
+X
+W is P
+
+6 xici 6 BUpi
+X
+W is0 ;
+
+6 B;
+
+i ¼ 1; . . . ; N
+
+is
+8ys; ys0 –0;
+
+is0
+
+s; s0 2 f1; . . . ; Sg; s < s0
+
+where
+8
+><
+
+ys ¼
+
+>:
+
+1 if P
+is
+0 if P
+is
+
+zi > 0
+
+zi ¼ 0
+
+ð7Þ
+
+ð8Þ
+
+ð9Þ
+
+ð10Þ
+
+ð11Þ
+
+ð12Þ
+
+is; is0 2 f1; . . . ; Ng:
+
+where M is the number of assets to be selected out of N available
+assets and B is the total budget. BLowi and BUpi are lower and upper
+limits of the budget that can be invested in asset i, respectively. S is
+the total number of sectors. To incorporate minimum transaction
+lots constraint, variable ci is deﬁned as the minimum transaction
+lot for asset i. xi denotes the number of ci’s that is purchased and,
+thus, xici represents the number of units of asset i in the selected
+portfolio. Both xi and ci are integer values. For cardinality constraint,
+decision variable zi is deﬁned; which is equal to 1 if asset i is in the
+portfolio and 0 otherwise. With these notations, inequality (7) indi-
+cates the cardinality constraint and inequality (8) is the same as (2).
+The budget constraint is presented by (9) and it is intentionally con-
+verted to inequality for the ease of search. Inequality (10) repre-
+sents bounds on holdings constraints and inequalities (11) and
+(12) incorporate sector capitalization constraint into the model.
+
+Sector capitalization constraint is held if some securities in the
+corresponding sectors are selected. The sector with more capitali-
+zation should have more proportion in ultimate portfolio, if se-
+lected. This constraint generally implies that investing in assets
+belong to the sector with higher capitalization value is preferable.
+Clearly, the assets with low return and/or high risks in those sec-
+tors must be excluded as well. Thus, to exclude such assets a 0/1
+variable ys, is deﬁned which is equal to 1 if the sector s has at least
+one selected asset, and 0 otherwise. This is shown in Eq. (12) where
+is is the set of asset indices which belong to Sector s. It is assumed
+that sectors are sorted in descending order by their capitalization
+value, namely, sector number 1 has the highest capitalization value
+and sector S has the lowest value.
+
+The extended model is classiﬁed as a quadratic mixed-integer
+programming model necessitating the use of efﬁcient heuristics
+to ﬁnd the solution. In next section, PSO is ﬁrst reviewed and, then,
+in Section 4 our novel approach to solve the extended model,
+which is based on PSO, is presented.
+
+3. Particle Swarm Optimization
+
+min r2
+
+Rp ¼
+
+N
+X
+
+N
+X
+
+i¼1
+
+j¼1
+
+wiwjCovðRi; RjÞ
+
+where
+
+wi ¼
+
+xicizi
+j¼1xjcjzj
+
+PN
+
+;
+
+i ¼ 1; . . . ; N
+
+ð5Þ
+
+ð6Þ
+
+James Kennedy and Russell Eberhart (Kennedy & Eberhart,
+1995a, 1995b; Kennedy, 1997) introduced Particle Swarm Optimi-
+zation (PSO) method. In PSO, a population of particles or their posi-
+tions (candidate solutions) ﬂy through a multi dimensional search
+space and, by calculating a ﬁtness equation, search for best value(s)
+of target function(s). This is done during a sequence of time steps
+until a condition e.g. a predeﬁned number of iterations, is met.
+
+H.R. Golmakani, M. Fazel / Expert Systems with Applications 38 (2011) 8327–8335
+
+8329
+
+The particles, during their ﬂight, tend to converge on the optimum
+point of the function.
+
+The difference vector of successive positions is named velocity.
+i0th particle in the population is denoted
+Position vector of
+as ~xiðtÞ ¼ ðxi1; xi2; . . . ; xiDÞ and its velocity vector as ~v iðtÞ ¼
+ðv i1; v i2; . . . ; v iDÞ. While traveling along its trajectory, i0th particle
+records its best ﬁtness valued position ever met. This is called its
+personal best (or pbest) position which is denoted as ~pi ¼ ðpi1;
+pi2; . . . ; piDÞ. The pbest position of the particle which has the best
+pbest among the population is referred to as the global best (or
+gbest) position and is denoted as ~pg ¼ ðpg1; pg2; . . . ; pgDÞ. At each
+time step t, d0th dimension of the position and the velocity of the
+i0th particle are updated as follows:
+
+(cid:2)
+
+v idðtÞ ¼ wv idðt (cid:2) 1Þ þ c1ri1ðpid (cid:2) xidðt (cid:2) 1ÞÞ þ c2ri2ðpgd (cid:2) xidðt (cid:2) 1ÞÞ
+xidðtÞ ¼ xidðt (cid:2) 1Þ þv idðtÞ
+
+ð13Þ
+
+where c1 and c2 are usually constant acceleration coefﬁcients and ri1
+and ri2 are random generated numbers in the interval [0, 1].
+
+Particles can communicate with each other. There are several
+ways of communications, a so-called topology. A fully connected
+topology of particles is necessary to determine gbest. Vmax and iner-
+tia weight (w) are two parameters for velocity control (Kennedy,
+1997; Shi & Eberhart, 1998). Every element of i0th particle velocity
+vector (vid(t)) is limited to [(cid:2)Vmax, Vmax] interval. w, as coefﬁcient of
+vid(t (cid:2) 1) in (13), trades off the local search against the global
+search and can be a positive constant, linear, or non-linear function
+of time (Shi & Eberhart, 1998). From empirical results, w = 0.7298
+and c1 = c2 = 1.49618 may lead to a good convergence of particles
+(Li & Engelbrecht, 2007).
+
+3.1. Binary PSO
+
+In contrast with continuous PSO, in binary PSO proposed in
+Kennedy and Eberhart (1997), search space is considered as all
+possible combinations of a two-state (0/1) bit string. The bit string
+forms the position vector. Each element in velocity vector is a real
+number and determines the probability of changing the state of the
+corresponding bit in position vector (from 0 to 1 and vice versa).
+Updating equations for binary PSO are deﬁned as follows:
+8
+><
+
+v idðtÞ ¼ v idðt (cid:2) 1Þ þ c1ri1ðpid (cid:2) xidðt (cid:2) 1ÞÞ þ c2ri2ðpgd (cid:2) xidðt (cid:2) 1ÞÞ
+(cid:3)
+
+(cid:2)
+
+xidðtÞ ¼
+
+>:
+
+1 if qid < sigðv idðtÞÞ
+0 Otherwise
+
+where qid is a random number generated from uniform distribution
+over [0, 1] interval and sig(.) is the sigmoid function deﬁned as
+follows:
+
+ð14Þ
+
+sigðv idÞ ¼
+
+1
+1 þ expð(cid:2)v idÞ
+
+where exp(.) is the exponential function.
+
+3.2. PSO and constrained optimization
+
+ð15Þ
+
+In general, a constrained optimization problem is shown as
+
+follows (Coath & Halgamuge, 2003):
+
+min or max f ð~xÞ; ~x ¼ ðx1; x2; . . . xnÞ 2 Rn
+Subject to
+
+gið~xÞ 6 0;
+hjð~xÞ ¼ 0;
+
+i ¼ 1; 2; . . . ; p
+
+j ¼ 1; 2; . . . ; m
+
+where xl
+i
+
+6 xi 6 xu
+i ;
+
+i ¼ 1; 2; . . . ; n
+
+It is assumed that functions f,gis, and hjs are continuously differen-
+tiable functions. For convenience, it is common to change equality
+constraints i.e. hjs, to inequality ones:
+
+jhjð~xÞj (cid:2) e 6 0 j ¼ 1; 2; . . . ; m
+
+ð17Þ
+
+where e is a very small positive value. The constraints divide the
+search space into two feasible (F) and infeasible regions.
+
+Zheng, Wu and Song proposed a so-called Improved PSO (IPSO)
+algorithm where a mutation operator is used to search in isolated
+regions and to prevent the particles from being stuck in local opti-
+mums (Zheng, Wu, & Song, 2007). IPSO collects some neighbor par-
+ticles to compose sub-populations. For constraint handling, it uses
+a simple penalty function. Therefore, the ﬁtness of a particle with
+position ~x is calculated as follows:
+
+Ffit ¼
+
+8
+><
+
+>:
+
+f ð~xÞ;
+maxðgið~xÞ; jðjhjð~xÞj (cid:2) eÞjÞ þ N ;
+
+~x 2 F
+
+i ¼ 1; 2; . . . ; p; j ¼ 1; 2; . . . ; m; ~x R F
+
+ð18Þ
+
+where N is a big number. When a particle is in infeasible region, its
+value does not help its ﬂying because its current value does not
+have useful information for the algorithm. However, particle dis-
+tance from feasible region can be effectively used to re-direct it to
+the feasible region and provides necessary information for compar-
+ing two particles. Actually, the feasible particle is better than infea-
+sible particle, and among the particles in infeasible region, the
+particle that is closer to the feasible region is better than the others
+(Zheng et al., 2007).
+
+Unlike the original PSO, in IPSO population is divided into some
+sub-populations. All particles in a sub-population take their gbest
+position from pbest position of the best-experienced particle in
+the sub-population called core leader. One of the sub-populations
+records the gbest position of the whole population. IPSO selects a
+particle as the core leader that has the best pbest value in the cur-
+rent population and leads some particles that are close to it to ﬂy to
+its pbest value in order to form a sub-population (Zheng et al.,
+2007). The closeness of particles to the core leader is checked by
+Euclidian distance. To form next sub-population, previous sub-
+population is omitted from the population and the procedure is re-
+peated until all sub-populations are formed. Obviously, in each
+time step, sub-populations may dynamically change.
+
+A mutation operator is used in IPSO to change the velocity and
+the position of the particles slightly based on a predeﬁned proba-
+bility, which is called mutation rate. To reduce the intervention
+of mutation operator at ﬁnal time steps, a decreasing formula is
+also deﬁned:
+
+temp ¼
+
+gen
+max gen
+
+pmutation ¼
+
+2ð1 (cid:2) tempÞ2
+var num
+
+ð19Þ
+
+ð20Þ
+
+where gen is the current iteration, max gen is the total number of
+iterations and pmutation is the probability of mutation. As the variable
+gen increases, pmutation asymptotically decreases such that converg-
+ing of the particles to the optimum point is not disturbed. Mutation
+for i0th particle is deﬁned as below:
+
+v id ¼ h (cid:3) v id (cid:3) 2 (cid:3) random
+xid ¼ xid þ v id;
+
+d ¼ 1; 2; . . . ; D
+
+ð16Þ
+
+ð21Þ
+ð22Þ
+
+where h 2 { (cid:2) 1, 1} is the random generated direction and random is
+a generated number between 0 and 1.
+
+8330
+
+H.R. Golmakani, M. Fazel / Expert Systems with Applications 38 (2011) 8327–8335
+
+4. The proposed approach: CBIPSO algorithm
+
+The proposed approach, named, herein, as CBIPSO algorithm, is
+based on two parts integrated to each other: one that selects M
+securities out of N available securities (satisfying the cardinality
+constraints) and other part that seeks best positive integer invest-
+0s), for the M selected securities. Thus, every parti-
+ment factors, (xd
+cle has two position sub-vectors, each of length N, Fig. 1. The ﬁrst
+sub-vector represents the amount invested and the second one
+represents the M selected securities. Let us call the former, PSUBV1
+0s) are either 0
+and the latter PSUBV2. The elements of PSUBV2 (zd
+
+or 1 representing the unselected and selected securities, respec-
+tively. Each particle velocity is also a row vector of length 2N.
+Again, there are two sub-vectors of length N, corresponding to
+the position sub-vectors, Fig. 2. The two velocity sub-vectors are
+named VSUBV1 and VSUBV2, respectively. Integer elements of
+VSUBV1 are limited to the interval ((cid:2)VmaxId, VmaxId) and real-valued
+elements of VSUBV2 are limited to ((cid:2)VmaxB, VmaxB). These are
+velocity-clamping parameters for d0th dimension of search spaces.
+Update of VSUBV2s and PSUBV2s is done according to binary
+PSO rules with mutation. In addition, update of VSUBV1s and
+PSUBV1s is performed according to modiﬁed IPSO rules. The
+
+PSUBV1
+
+PSUBV2
+
+Particle Position 
+Vector
+
+33
+
+125
+
+12
+
+56
+
+24
+
+89
+
+47
+
+101
+
+01101001
+
+Particle Position in Integer 
+Space (PSUBV1)
+
+33
+
+125
+
+12
+
+56
+
+24
+
+89
+
+47
+
+101
+
+Particle Position in Binary Space 
+(PSUBV2)
+Updated according to Binary PSO rules
+
+Point-wise multiplication of Particle 
+Positions in Integer and Binary 
+Spaces (PSUBV1 & PSUBV2):
+Non-zero elements are updated 
+according to Modified IPSO rules.
+
+x
+
+=
+
+01101001
+
+33
+
+0
+
+0
+
+56
+
+0
+
+89
+
+47
+
+0
+
+Fig. 1. An example of particle position vector in CBIPSO.
+
+VSUBV1
+
+VSUBV2
+
+Particle Velocity 
+Vector
+
+33
+
+125
+
+-12
+
+-56
+
+24
+
+-89
+
+-47
+
+101
+
+1.5
+
+5.69
+
+2.05
+
+-6
+
+1.1
+
+-1.9
+
+50.2
+
+-23
+
+Particle Velocity in Binary Space 
+(VSUBV2):
+Updated according to Binary PSO rules
+
+1.5
+
+5.69
+
+2.05
+
+-6
+
+1.1
+
+-1.9
+
+50.2
+
+-23
+
+Particle Velocity in Integer 
+Space (VSUBV1) 
+
+33
+
+125
+
+-12
+
+-56
+
+24
+
+-89
+
+-47
+
+101
+
+x
+
+=
+
+33
+
+0
+
+0
+
+-56
+
+0
+
+-89
+
+-47
+
+0
+
+Particle Position in Binary 
+Space (PSUBV2) 
+
+01101001
+
+Point-wise multiplication of Particle 
+Velocity in Integer Space and Particle 
+Position in Binary Space (VSUBV1&  
+PSUBV2): 
+Non-zero elements are updated according 
+to Modified IPSO rules.
+
+Fig. 2. An example of particle velocity vector in CBIPSO.
+
+H.R. Golmakani, M. Fazel / Expert Systems with Applications 38 (2011) 8327–8335
+
+8331
+
+modiﬁcations to binary PSO and IPSO under CBIPSO regulations
+will be explained later in this section. In calculations, elements of
+i0th PSUBV1 are multiplied by elements of i0th PSUBV2 accordingly
+(xidzid, d = 1, . . . ,N) and the resulted non-zero elements are up-
+dated, Fig. 1. Similarly, this is performed for VSUBV1s, Fig. 2.
+
+In binary part, every PSUBV2 is initialized with a random per-
+mutation of M 1s and M (cid:2) N 0s. Elements of initial VSUBV2 are real
+numbers randomly generated from the interval [(cid:2)2.5, 2.5]. This
+interval is half size the interval that VmaxB determines, which is
+set equal to ±5 in this study.
+
+In integer part, for PSUBV1, elements are initialized with ran-
+dom integer numbers between lower bound lbdd = BLowd /cd and
+upper bound ubdd ¼ BUpd =cd. Elements of VSUBV1 are also initial-
+ized with random integers in the interval of ((cid:2)VmaxId,VmaxId). It is
+shown that setting Vmax = Xmax for every dimension leads to better
+results, where Xmax is the dynamic range of variable in the search
+space in each dimension (Eberhart & Shi, 2000). Here, for each
+dimension or element d, VmaxId is used and is set equal to a fraction
+of (ubdd (cid:2) lbdd), e.g. 0.25.
+
+To speed up algorithm run, initial value for gbest and pbests of
+particles are set to a big number called BigN. Here, is set equal to
+B (total budget). It is notable that when initial pbests are big num-
+bers, the probability of changing them in the ﬁrst calculation of ﬁt-
+ness raises. Consequently, the particles, which are closer to the
+feasible region, have more chance to lead the sub-populations. If
+initial gbest is very large, then after calculation of particles ﬁtness
+and updating pbests, only feasible particles have the authority to
+determine gbest.
+
+In updating loop of velocity and position of particles, the stop-
+ping condition is the counter of feasible positions. If it becomes
+more than or equal to its maximum threshold or if the counter of
+iterations number reaches a value equal to 10 times of its pre-spec-
+iﬁed threshold, the procedure stops.
+
+The ﬁtness value is calculated for each particle. If the particle is
+
+in the feasible region, it is calculated using Eq. (23).
+
+!
+Ffit ¼ f ðx(cid:3)Þ
+where
+!
+x(cid:3)
+
+¼ ~x (cid:4)~z ¼ ðx1z1; . . . ; xdzdÞ
+
+ð23Þ
+
+ð24Þ
+
+is the point-wise multiplication of ~x (PSUBV1) and ~z (PSUBV2)
+
+!
+x(cid:3)
+vectors.
+
+If the particle is not in the feasible region then ﬁtness is deter-
+mined as shown below. For determining the amount of deviation of
+the particle position from the constraint (11), we have:
+if P
+ds0
+
+wds0 > P
+
+wds0 (cid:2) P
+
+wds ;
+
+8
+<
+
+wds
+
+P
+
+ds
+
+ds
+
+Otherwise
+
+ð25Þ
+
+D(cid:2)
+
+ss0 ¼
+
+ds0
+0
+
+:
+
+ys; ys0 –0; s0 > s
+
+where s0 is the next successive sector of sector s for which ys0 –0. The
+value of ys is determined by Eq. (12). In this sense, for every two
+successive sectors s and s0, for each ys; ys0 –0 we have:
+
+D(cid:2)
+
+S ¼
+
+X
+
+s;s0
+
+D(cid:2)
+ss0
+
+ð26Þ
+
+Calculating the deviations for other constraints is easy and,
+
+thus, the ﬁtness can be computed using Eq. (27).
+
+"
+
+Ffit ¼ max
+
+B (cid:2)
+
+N
+X
+
+d¼1
+
+!
+
+xdzdcd
+
+; BR (cid:2)
+
+N
+X
+
+d¼1
+
+!
+
+xdzdcdRd
+
+;
+
+(cid:4)
+N
+(cid:4)
+X
+(cid:4)
+(cid:4)
+(cid:4)
+
+d¼1
+
+zd (cid:2) M
+
+þ BigN
+
+#
+
+; D(cid:2)
+S
+
+(cid:4)
+(cid:4)
+(cid:4)
+(cid:4)
+(cid:4)
+ð27Þ
+
+where BigN is a big number and other variables are deﬁned as in
+(7)–(9).
+
+Having calculated the ﬁtness values, the particles’ pbests are up-
+dated. If the pbest of a particle is more than its ﬁtness value then it is
+replaced by ﬁtness value and the current position is saved as the
+pbest position. The minimum value among the ﬁtness values corre-
+sponding to all particles and previous gbest is saved as the current
+gbest. If the gbest is renewed by a new ﬁtness value, then the current
+position of the corresponding particle is also saved as gbest position.
+In each iteration, the number of sub-populations leaders is
+dynamically determined based on the number of current feasible
+particles. If there is no feasible particle in the iteration, then the
+number of leaders is set equal to 1. On the other hand, if the num-
+ber of feasible particles is greater than a pre-set number, then the
+number of leaders is set equal to that number. Brieﬂy, the number
+of leaders, which is equal to the maximum number of sub-popula-
+tions, is obtained from (28), which is unique to this research:
+
+MaxNoOfSubPops ¼
+
+(cid:2)
+
+minðNo of feasible particles; cteÞ; 9~xi 2 F
+9=~xi 2 F
+1;
+
+ð28Þ
+
+where cte is set to a predeﬁned number, e.g. 10.
+
+The method to determine the number of leaders in this paper is
+different from that of Zheng et al. (2007). Here, at ﬁrst all the par-
+ticles are sorted in descending order by their ﬁtness values. Then,
+using the number determined in (28), best particles are extracted
+from the sorted population. Then, from the rest of the population,
+and based on Euclidian distances, for each leader, the sub-popula-
+tion is created. This is done since when some close particles have
+very good ﬁtness values, the method proposed in Zheng et al.
+(2007) causes that they join in one sub-population and, thus, the
+other sub-populations may have poor pbest leaders. Therefore, this
+may lead to inefﬁcient search by poor-leader sub-populations.
+
+The Euclidian distance of PSUBV1 of particles from their leader
+in integer search space is compared with a neighborhood radius.
+The particles, which their distance from leader is less than the
+neighborhood radius, are within the neighborhood of leader and
+construct a sub-population with it. All particles of a sub-population
+including its leader use the pbest position of the leader instead of
+gbest position in the velocity update formula. The particles not in-
+cluded in any sub-population use the population gbest.
+
+Inertia weight (w) in every iteration changes decreasingly. It is
+
+calculated using the following formula:
+
+w ¼ wmax (cid:2)
+
+NoOfFeasiblePositions
+MaxFeasiblePositions
+
+ðwmax (cid:2) wminÞ
+
+ð29Þ
+
+where NoOfFeasiblePositions is the counter of feasible positions up to
+the current iteration and MaxFeasiblePositions is the maximum
+threshold of the counter. Because in each iteration, the number of
+feasible particles may be different, the inertia weight in Eq. (29)
+does not decrease linearly. It is notable that in the iteration that
+no feasible particle exists, inertia weight is not changed. The stop-
+ping condition of the update loop is when the number of feasible
+positions reaches a predeﬁned number. Here, we set wmax = 1.05
+and wmin = 0.4 as in Shi and Eberhart (1998).
+
+Dynamic mutation rate is calculated using Eq. (30). As the up-
+date loop iterates, the mutation rate decreases, but not linearly.
+This is another difference between the proposed CBIPSO and IPSO
+in Zheng et al. (2007), see Eq. (20).
+
+(cid:5)
+
+pmutation ¼ 0:5 1 (cid:2)
+
+NoOfFeasiblePositions
+MaxFeasiblePositions
+
+(cid:6)2
+
+ð30Þ
+
+In velocity update for binary and integer parts (VSUBV1 and
+VSUBV2), the value of acceleration coefﬁcients c1 and c2 are set
+equal to 1.496. The part of the particle velocity and the particle
+position related to binary search space (VSUBV2 and PSUBV2) are
+updated prior to the parts related to integer search space (VSUBV1
+
+ 
+ 
+8332
+
+H.R. Golmakani, M. Fazel / Expert Systems with Applications 38 (2011) 8327–8335
+
+and PSUBV1). The update process is done according to Eq. (14) with
+the exception that gbest position ð~pgÞ is replaced by pbest position
+of the sub-population leader ð~plÞ. r1 and r2 for each particle and
+each dimension of the search space are randomly selected from
+the interval [0, 1]. After the VSUBV2 is updated, the new velocity
+is limited to ((cid:2)VmaxB, VmaxB) for each vector dimension. PSUBV2
+is, then, updated. For each particle, PSUBV2 is mutated, if all the
+following conditions are fulﬁlled:
+
+Step 10 – Determine the leaders and exclude them from the
+
+population.
+
+Step 11 – Construct sub-populations.
+Step 12 – Calculate inertia weight according to (29).
+Step 13 – Calculate mutation rate according to (30).
+Step 14 – Update VSUBV2 and PSUBV2 for each particle.
+Step 15 – Mutate PSUBV2 of each particle using the rate calcu-
+
+lated in Step 13.
+
+Step 16 – Update VSUBV1 and PSUBV1 according to (31) and (13),
+
+– The size of the portfolio is less than available assets (M < N) as a
+
+respectively.
+
+result: $d 2 {1, 2, . . . ,N}; zd = 0.
+
+– At least one bit (dimension) of PSUBV2 is 1.
+– The number of bits of PSUBV2 that are equal to 1 is less than or
+
+equal the size of portfolio (M).
+
+To mutate PSUBV2, ﬁrst, a bit is randomly selected and if it is 1
+its value is changed to 0. If the bit value is 0, another bit is ran-
+domly chosen and this is repeated until a 1 is found. After that, a
+0 valued bit is randomly searched among the remaining bits and
+its value is changed to 1.
+
+For each particle, update of PSUBV1 is also done only for those
+dimensions for which their corresponding bits in PSUBV2 are 1. In
+other words, the investment factor sub-vector is only changed for
+the assets selected to be in the portfolio. This is logical and reduces
+a large amount of computation efforts as well. Acceleration coefﬁ-
+cients as in Coello Coello, Pulido, and Lechuga (2004) are randomly
+selected from the interval [0.5, 1.5].
+
+Each element of VSUBV1 is rounded. Thus, the velocity update
+formula for i0th particle and d0th dimension (asset) is written as fol-
+lows (update of VSUBV1 elements):
+
+v idðtÞ ¼ round wv idðt (cid:2) 1Þ þ c1rid1ðpid (cid:2) xidðt (cid:2) 1ÞÞ
+
+ð
+
+þc2rid2ðpld (cid:2) xidðt (cid:2) 1ÞÞÞ
+
+ð31Þ
+
+For each particle and each dimension, r1 and r2, similar to Pulido
+and Coello Coello (2004), are computed as rand + 0.5, where rand is
+a randomly generated number in the interval [0, 1]. If the calcu-
+lated velocity of d0th dimension (asset) is outside the ((cid:2)VmaxId,
+VmaxId), then, it is re-set to either (cid:2)VmaxId or VmaxId, accordingly.
+The elements of PSUBV1 are also updated according to (13), and,
+if necessary, they are limited to lbddor ubdd, accordingly.
+
+The elements of PSUBV1 are, then, mutated. The mutation is
+performed using Eqs. (21) and (22). After PSUBV1 is mutated, the
+upper and lower limits are checked again and re-setting is done
+if necessary, thus, satisfaction of constraints (10) is guaranteed.
+
+The general steps of the proposed CBIPSO algorithm are listed
+
+below:
+
+Step 1 – Generate initial population of m particle positions and
+
+their corresponding velocities.
+Step 2 – Evaluate target function for each particle.
+Step 3 – Set the initial pbest of each particle equal to the calcu-
+lated target function plus a big number, BigN. Set the
+initial gbest to maximum of target function calculations
+plus BigN.
+
+Step 4 – Set the initial pbest position of each particle to its initial
+
+position.
+
+Step 5 – Evaluate target function for each particle.
+Step 6 – For each particle:
+
+– If it is feasible, calculate ﬁtness value according to
+(23). Increase the feasible positions counter by one.
+– If it is infeasible, calculate ﬁtness value according to (27).
+
+Step 7 – Evaluate pbest of each particle and its position.
+Step 8 – Evaluate gbest of population and its position.
+Step 9 – Determine maximum number of sub-populations or
+
+the number of their leaders.
+
+Step 17 – Mutate PSUBV1 with the probability that a fraction of
+mutation rate (e.g. 0.2) obtained in Step 14 determines.
+
+Step 18 – Increase the iterations counter by one.
+Step 19 – If the stopping conditions are not met, go to Step 5.
+Step 20 – Indicate gbest as the minimum risk obtained and its
+
+position as the solution to the problem.
+
+5. Computational experiments
+
+The CBIPSO algorithm and the proposed GA in Soleimani (2007)
+are compared with each other using three sets of data of including
+9, 30 and 150 stocks. The data sets were originally used in Solei-
+mani (2007) and to make the problem more realistic and complex
+lower and upper bounds are also added to the data. In order to
+evaluate the time each algorithm requires to obtain the solutions,
+both algorithms are coded in MATLAB(cid:3) and run on a PC with Intel(cid:3)
+Pentium(cid:3) 4 3.0 GHz with 1024 KB RAM. For each data set and each
+parameter setting (the expected return and the number of assets to
+be included into the portfolio), the two algorithms are run 20
+times. For GA, according to settings of Soleimani (2007), the num-
+ber of iterations is set equal to 1000, the population size equal to
+20 and the mutation rate equal to 0.5. For CBIPSO algorithm, the
+maximum threshold of feasible positions counter is set equal to
+10,000. The decreasing mutation rate is set from 0.5 down to a va-
+lue near zero and the population size is set equal to 30.
+
+The comparisons of the results are performed based on four cri-
+
+teria. The criteria are:
+
+(1) best (lowest) variance (risk) among the risks obtained from
+
+the algorithm runs, showing the best solution found,
+
+(2) mean variance, the average of the value of the objective func-
+
+tion found by the algorithm,
+
+(3) standard deviation of variances, showing how solutions found
+
+by the algorithm are close to each other, and,
+
+(4) mean run time, measuring the amount of time needed to
+
+obtain the solutions.
+
+For the data set with 9 stocks, results are tabulated in Tables 1
+
+and 2, when using CBIPSO and GA, respectively.
+
+Table 3 is a comparison between Tables 1 and 2. In Table 3, po-
+sitive numbers show the percentage of improvement obtained
+when using CBIPSO compared to GA. Negative numbers show
+opposite situations.
+
+According to the results given in Table 3, when the size of the
+portfolio is 2, the best variance found by CBIPSO is 100% better than
+that of GA in average. However, the mean time spent to obtain the
+solutions is 14.84% more than the time GA takes in average. For the
+case where the size of the portfolio is 3, the average percentage of
+improvement in best variance is not high, but, the mean time is
+45.22% less than that of GA. When the size of the portfolio is 4,
+the average percentage of improvement in best variance is 98.66%
+and the mean time is 86.13% less than that of GA.
+
+Based on the results shown in Table 3, it is clearly concluded
+that, for the data set of 9 stocks, best variances found by CBIPSO
+are better than those found by GA. In addition, CBIPSO can achieve
+these superior solutions in less amount of time in average. With re-
+
+H.R. Golmakani, M. Fazel / Expert Systems with Applications 38 (2011) 8327–8335
+
+8333
+
+Table 1
+Results of applying CBIPSO algorithm to 9 stocks data set.
+
+Size of portfolio
+
+Expected rate of return
+
+5
+
+6
+
+7
+
+8
+
+9
+
+10
+
+11
+
+2
+
+3
+
+4
+
+Best (lowest) variance
+Mean variance
+Standard deviation of variances
+Mean time (s)
+
+Best (lowest) variance
+Mean variance
+Standard deviation of variances
+Mean time (s)
+
+Best (lowest) variance
+Mean variance
+Standard deviation of variances
+Mean time (s)
+
+0.00E+00
+3.468E(cid:2)11
+6.828E(cid:2)11
+8.5759290
+
+0.0050166
+0.0058651
+0.0014250
+9.6179164
+
+4.618E(cid:2)08
+0.0031086
+0.0074409
+13.061432
+
+0.00E+00
+1.62423E(cid:2)11
+3.16517E(cid:2)11
+9.12503155
+
+0.00E+00
+3.3624E(cid:2)11
+4.82611E(cid:2)11
+9.60366009
+
+0.00501661
+0.00554124
+0.00117293
+7.97014382
+
+0.00501661
+0.00537666
+0.00098562
+9.90841093
+
+6.85084E(cid:2)09
+0.00557191
+0.00958513
+12.9672356
+
+3.02616E(cid:2)08
+0.00551235
+0.00954704
+13.3581630
+
+0.00E+00
+1.92979E(cid:2)11
+3.73898E(cid:2)11
+10.6838445
+
+0.00501661
+0.00504551
+1.20553E(cid:2)05
+12.2365149
+
+3.60052E(cid:2)08
+0.00423060
+0.00844401
+14.5490438
+
+0.00E+00
+0.00058479
+0.00254906
+11.5333424
+
+0.00501661
+0.00505208
+3.03892E(cid:2)05
+12.7940695
+
+4.08776E(cid:2)09
+0.00219259
+0.00657657
+18.9126489
+
+0.00E+00
+1.60137E(cid:2)11
+2.66088E(cid:2)11
+14.1470228
+
+0.00E+00
+2.37653E(cid:2)11
+6.35571 E(cid:2)11
+17.9939907
+
+0.00501661
+0.00543510
+0.00162880
+18.0353263
+
+2.59156E(cid:2)08
+0.00526195
+0.00917241
+29.5477725
+
+0.00501661
+0.00503017
+1.66027E(cid:2)05
+28.5841467
+
+4.38989E(cid:2)05
+0.00568566
+0.00855097
+62.3502675
+
+Table 2
+Results of applying GA to 9 stocks data set.
+
+Size of portfolio
+
+Expected rate of return
+
+5
+
+6
+
+7
+
+8
+
+9
+
+10
+
+11
+
+2
+
+3
+
+4
+
+Best (lowest) variance
+Mean variance
+Standard deviation of variances
+Mean time (s)
+
+Best (lowest) variance
+Mean variance
+Standard deviation of variances
+Mean time (s)
+
+Best (lowest) variance
+Mean variance
+Standard deviation of variances
+Mean time (s)
+
+2.89E(cid:2)08
+9.343E(cid:2)05
+0.0001992
+5.9199956
+
+0.0050611
+0.0067909
+0.0016848
+10.771415
+
+3.135E(cid:2)05
+0.0007768
+0.0007250
+49.082056
+
+5.57E(cid:2)09
+3.9055E(cid:2)05
+9.3783E(cid:2)05
+6.83142118
+
+0.00505221
+0.00667328
+0.00169722
+13.2299597
+
+9.0203E(cid:2)05
+0.00082257
+0.00063435
+53.4854015
+
+7.55E(cid:2)09
+7.7596E(cid:2)05
+0.00012749
+7.5085793
+
+0.00514064
+0.00717176
+0.00178479
+14.816532
+
+7.3351 E(cid:2)05
+0.00099305
+0.00070735
+71.2389745
+
+1.11E(cid:2)07
+0.00023364
+0.0008117
+8.90331838
+
+0.00505827
+0.00735858
+0.00177102
+18.6388616
+
+2.1175E(cid:2)05
+0.00140161
+0.00158779
+113.808023
+
+4.59E(cid:2)09
+0.00103681
+0.00284854
+10.6253727
+
+0.00507855
+0.00636324
+0.00162639
+29.4446927
+
+2.05E(cid:2)09
+0.00033924
+0.00103222
+14.5555077
+
+0.00507083
+0.00632523
+0.00176300
+50.9911239
+
+9.42964E(cid:2)05
+0.00088428
+0.00071776
+225.446984
+
+6.42387E(cid:2)05
+0.00096978
+0.00086213
+667.146823
+
+1.67E(cid:2)08
+0.00076369
+0.00255865
+25.0700490
+
+0.00505425
+0.00648158
+0.00191291
+126.426485
+
+0.00048999
+0.00287112
+0.00218174
+3298.67730
+
+Table 3
+Comparison of CBIPSO and GA for data set of 9 stocks. Positive numbers show the percentage of improvement obtained when using CBIPSO compared to GA.
+
+Size of portfolio
+
+Expected rate of return
+
+5
+
+6
+
+7
+
+8
+
+9
+
+10
+
+11
+
+Average
+
+2
+
+3
+
+4
+
+Best (lowest) variance
+Mean variance
+Standard deviation of variances
+Mean time
+
+Best (lowest) variance
+Mean variance
+Standard deviation of variances
+Mean time
+
+Best (lowest) variance
+Mean variance
+Standard deviation of variances
+Mean time
+
+100.00
+100.00
+100.00
+(cid:2)44.86
+
+0.88
+13.63
+15.42
+10.71
+
+99.85
+(cid:2)300.18
+(cid:2)926.33
+73.39
+
+100.00
+100.00
+100.00
+(cid:2)33.57
+
+0.70
+16.96
+30.89
+39.76
+
+100.00
+100.00
+100.00
+(cid:2)27.90
+
+2.41
+25.03
+44.78
+33.13
+
+99.99
+(cid:2)577.38
+(cid:2)1411.02
+75.76
+
+99.96
+(cid:2)455.09
+(cid:2)1249.69
+81.25
+
+100.00
+100.00
+100.00
+(cid:2)20.00
+
+0.82
+31.43
+99.32
+34.35
+
+99.83
+(cid:2)201.84
+(cid:2)431.81
+87.22
+
+100.00
+43.60
+10.51
+(cid:2)8.55
+
+1.22
+20.61
+98.13
+56.55
+
+100.00
+(cid:2)147.95
+(cid:2)816.26
+91.61
+
+100.00
+100.00
+100.00
+2.81
+
+1.07
+14.07
+7.61
+64.63
+
+99.96
+(cid:2)442.59
+(cid:2)963.92
+95.57
+
+100.00
+100.00
+100.00
+28.23
+
+0.74
+22.39
+99.13
+77.39
+
+91.04
+(cid:2)98.03
+(cid:2)291.93
+98.11
+
+Table 4
+Comparison of CBIPSO and GA for data set of 30 stocks. Positive numbers show the percentage of improvement obtained when using CBIPSO compared to GA.
+
+Size of portfolio
+
+Expected rate of return
+
+2
+
+3
+
+4
+
+Best (lowest) variance
+Mean variance
+Standard deviation of variances
+Mean time
+
+Best (lowest) variance
+Mean variance
+Standard deviation of variances
+Mean time
+
+Best (lowest) variance
+Mean variance
+Standard deviation of variances
+Mean time
+
+5
+
+0.00
+(cid:2)114.87
+(cid:2)284.52
+(cid:2)3.86
+
+6.54
+43.99
+(cid:2)41.22
+1.78
+
+99.98
+85.63
+54.26
+31.73
+
+6
+
+0.00
+(cid:2)158.18
+(cid:2)446.72
+(cid:2)4.71
+
+64.51
+18.65
+(cid:2)54.39
+6.21
+
+100.00
+83.84
+57.19
+37.36
+
+7
+
+0.00
+(cid:2)114.85
+(cid:2)383.70
+4.88
+
+8.37
+28.31
+(cid:2)36.30
+9.06
+
+99.99
+52.14
+12.88
+43.74
+
+8
+
+0.00
+(cid:2)75.40
+(cid:2)190.19
+11.32
+
+67.99
+(cid:2)0.70
+(cid:2)55.81
+10.56
+
+100.00
+83.53
+64.99
+64.34
+
+9
+
+0.85
+(cid:2)312.54
+(cid:2)677.96
+32.56
+
+89.53
+(cid:2)28.92
+(cid:2)102.08
+41.52
+
+99.99
+84.36
+71.99
+87.93
+
+100.00
+91.94
+87.22
+(cid:2)14.84
+
+1.12
+20.59
+56.47
+45.22
+
+98.66
+(cid:2)317.58
+(cid:2)870.14
+86.13
+
+Average
+
+0.17
+(cid:2)155.17
+(cid:2)396.62
+8.04
+
+47.39
+12.27
+(cid:2)57.96
+13.83
+
+99.99
+77.90
+52.26
+53.02
+
+8334
+
+H.R. Golmakani, M. Fazel / Expert Systems with Applications 38 (2011) 8327–8335
+
+Table 5
+Comparison of CBIPSO and GA for data set of 150 stocks. Positive numbers show the percentage of improvement obtained when using CBIPSO compared to GA.
+
+Size of portfolio
+
+Expected rate of return
+
+2
+
+3
+
+4
+
+Best (lowest) variance
+Mean variance
+Standard deviation of variances
+Mean time
+
+Best (lowest) variance
+Mean variance
+Standard deviation of variances
+Mean time
+
+Best (lowest) variance
+Mean variance
+Standard deviation of variances
+Mean time
+
+5
+
+2.94
+(cid:2)14.79
+(cid:2)206.21
+22.93
+
+100.00
+63.42
+37.51
+14.53
+
+100.00
+90.60
+79.78
+30.44
+
+6
+
+47.82
+55.81
+69.41
+14.97
+
+100.00
+67.10
+43.98
+10.99
+
+100.00
+86.93
+54.34
+18.94
+
+7
+
+100.00
+15.28
+(cid:2)0.10
+20.20
+
+99.50
+43.04
+(cid:2)7.46
+21.03
+
+100.00
+94.61
+84.42
+36.61
+
+8
+
+100.00
+8.63
+(cid:2)109.01
+13.52
+
+100.00
+68.00
+31.38
+32.50
+
+99.99
+86.67
+65.32
+38.80
+
+9
+
+32.15
+(cid:2)30.65
+(cid:2)290.31
+35.97
+
+100.00
+60.75
+36.08
+53.94
+
+100.00
+87.49
+63.86
+74.40
+
+Average
+
+56.59
+6.86
+(cid:2)107.24
+21.52
+
+99.90
+60.46
+28.30
+26.60
+
+100.00
+89.26
+69.54
+39.84
+
+spect to mean variance and standard deviation of variance criteria,
+numbers imply that the solutions found by CBIPSO have worse
+mean variance with higher standard deviation than that of GA,
+meaning that the solutions found by CBIPSO are not as close-to-
+each-other as those found by GA. This could be interpreted as an
+advantage for CBIPSO in a way that since CBIPSO go through a lar-
+ger space to examine possible solutions, solutions found are not
+close to each other, mainly, some solutions are very good and some
+others are very bad, and, thus, mean variance and standard deviation
+of variance may not be satisfactory. However, it is notable that in
+portfolio selection problem, investors are interested in lowest (best)
+variance and not lowest mean variance.
+
+To evaluate the efﬁciency of the proposed CBIPSO algorithm in
+more complex situations, similar comparisons are performed for
+two larger data sets, i.e. data sets of 30 and 150 stocks. In Tables
+4 and 5 the comparison results are given.
+
+Results in Tables 4 and 5 verify that when the size of the prob-
+lem increases, the best variances found by CBIPSO are still better
+than those obtained by GA. With respect to mean time, it can be
+seen in Table 4 that as the size of portfolio increases from 2 to 3
+and 4, the percentage of improvement also increases from 8.04
+to 13.83 and 53.02, respectively. Same trend is observed in Table 5.
+
+6. Conclusion
+
+In this paper, a heuristic approach for the solution of the
+extended Markowitz portfolio selection problem is proposed. The
+extended model includes four sets of constraints: bounds on hold-
+ings, cardinality, minimum transaction lots and sector capitaliza-
+tion constraints
+a quadratic
+mixed-integer programming model necessitating the use of efﬁ-
+cient heuristic to ﬁnd the solution. The proposed heuristic ap-
+proach, called CBIPSO, which is a combination of binary PSO and
+Improved PSO, is presented to tackle the complexity of the ex-
+tended model.
+
+classiﬁed as
+
+thus,
+
+and,
+
+is
+
+In order to evaluate the performance of the proposed approach,
+it is compared by GA proposed in Soleimani (2007). Three different
+(small, medium, and large) data sets previously used in Soleimani
+(2007), are used and the two algorithms, i.e. CBIPSO and GA are
+employed under different portfolio sizes and investor’s expected
+returns. The comparison is carried out based on the four perfor-
+mance criteria already referred by other researchers in the litera-
+ture. The results clearly prove that
+the proposed approach
+outperforms GA, namely, it can achieve better solutions in less
+amount of time.
+
+References
+
+Busetti, F. R. (2000). Metaheuristic approaches to realistic portfolio optimisation. MS
+
+Degree Dissertation, University of South Africa.
+
+Chang, T. J., Meade, N., Beasley, J. E., & Sharaiha, Y. M. (2000). Heuristics for
+cardinality constrained portfolio optimisation. Computers & Operations Research,
+27, 1271–1302.
+
+Coath, G., & Halgamuge, S. K. (2003). A comparison of constraint-handling methods for
+the application of Particle Swarm Optimization to constrained nonlinear
+optimization problems (pp. 2419–2425). IEEE.
+
+Coello Coello, C. A., Pulido, G. T., & Lechuga, M. S. (2004). Handling multiple
+objectives with Particle Swarm Optimization. Transactions on Evolutionary
+Computation, 8(3), 256–279.
+
+Crama, Y., & Schyns, M. (2003). Simulated annealing for complex portfolio selection
+
+problems. European Journal of Operational Research, 150, 546–571.
+
+Eberhart, R. C., & Shi, Y. (2000). Comparing inertia weights and constriction factors in
+
+Particle Swarm Optimization (pp. 84–88). IEEE.
+
+Fieldsend, J. E., Matatko, J., & Peng, M. (2004). Cardinality constrained portfolio
+optimisation. Intelligent data engineering and automated learning (IDEAL 2004)
+(Vol. 3177, pp. 788–793). Berlin, Heidelberg: Springer.
+
+Jobst, N. J., Horniman, M. D., Lucas, C. A., & Mitra, G. (2001). Computational aspects
+of alternative portfolio selection models in the presence of discrete asset choice
+constraints. Quantitative Finance, 1, 489–501.
+
+Kellerer, H., & Maringer, D. (2001). Optimization of Cardinality Constrained
+Portfolios with an Hybrid Local Search Algorithm.
+In MIC’2001 - 4th
+Metaheuristics International Conference (pp. 585–589). Springer. Porto, Portugal.
+Kennedy, J. (1997). The particle swarm: Social adaptation of knowledge (pp. 303–308).
+
+IEEE.
+
+Kennedy, J., & Eberhart, R. (1997). A discrete binary version of the particle swarm
+
+algorithm (pp. 4104–4108). IEEE.
+
+Kennedy, J., & Eberhart, R. (1995a). A new optimizer using particle swarm theory. In
+Sixth international symposium on micro machine and human science (pp. 39–43).
+IEEE.
+
+Kennedy, J., & Eberhart, R. (1995b). Particle Swarm Optimization. In Proceeding of
+
+international conference on neural networks (pp. 1942–1948). IEEE.
+
+Li, X., & Engelbrecht, A. P. (2007). Particle Swarm Optimization – An introduction
+and its recent developments (A tutorial). In GECCO’07 (pp. 3391–3414). London:
+ACM.
+
+Lin, C. C., & Liu, Y. T. (2007). Genetic algorithms for portfolio selection problems
+with minimum transaction lots. European Journal of Operational Research, 185,
+393–404.
+
+Lin, D., & Wang, S. (2002). A genetic algorithm for portfolio selection problems.
+
+Advanced Modeling and Optimization, 4(1), 13–27.
+
+Loraschi, A., Tettamanzi, A., Tomassini, M., Svizzero, C., Scientiﬁco, C., & Verda, P.
+(1995). Distributed genetic algorithms with an application to portfolio
+selection. In D. W. Pearson, N. C. Steele, & R. F. Albrecht (Eds.), Proceedings of
+the international conference on artiﬁcial neural networks and genetic algorithms
+(ICANNGA95) (pp. 384–387). Berlin: Springer-Verlag.
+
+Markowitz, H. M. (1952). Portfolio selection. The Journal of Finance, 7(1), 77–91.
+Markowitz, H. M. (1959). Portfolio selection: Efﬁcient diversiﬁcation of investments.
+
+New York: Wiley.
+
+Oh, K. J., Kim, T. Y., Min, S.-H., & Lee, H. Y. (2006). Portfolio algorithm based on
+portfolio beta using genetic algorithm. Expert Systems with Applications, 30,
+527–534.
+
+Pulido, G. T., & Coello Coello, C. A. (2004). A constraint-handling mechanism for
+
+Particle Swarm Optimization (pp. 1396–1403). IEEE.
+
+Rolland, E. (1996). A tabu search method for constrained real-number search:
+State University,
+
+Applications
+Department of Accounting & Management Information Systems.
+
+selection. Columbus: Ohio
+
+portfolio
+
+to
+
+Schaerf, A. (2002). Local search techniques for constrained portfolio selection
+
+problems. Computational Economics, 20(3), 177–190.
+
+Shi, Y., & Eberhart, R. (1998). A modiﬁed Particle Swarm Optimizer (pp. 69–73). IEEE.
+Soleimani, H. (2007). Portfolio selection using genetic algorithm. MS Degree Thesis,
+Amirkabir University of Technology, Industrial Engineering Department, Tehran.
+Soleimani, H., Golmakani, H. R., & Salimi, M. H. (2009). Markowitz-based portfolio
+selection with minimum transaction lots, cardinality constraints and regarding
+sector capitalization using genetic algorithm. Expert Systems with Applications,
+36(3), 5058–5063.
+
+Streichert, F., Ulmer, H., & Zell, A. (2004). Evolutionary algorithms and the
+cardinality constrained portfolio optimization problem. In D. Ahr, R. Fahrion,
+
+H.R. Golmakani, M. Fazel / Expert Systems with Applications 38 (2011) 8327–8335
+
+8335
+
+M. Oswald, & G. Reinelt (Eds.), Operations research proceedings 2003: Selected
+papers of the international conference on operations research (OR 2003) Heidelberg,
+September 3–5, 2003 (pp. 253–260). Heidelberg: Springer.
+
+Zhang, W.-G., Chen, W., & Wang, Y.-L. (2006). The adaptive genetic algorithms for
+Journal of Computer Science and
+International
+
+portfolio selection problem.
+Network Security, 6(1), 196–200.
+
+Xu, F., Chen, W., & Yang, L. (2007). Improved Particle Swarm Optimization for
+realistic portfolio selection. In Eighth ACIS international conference on software
+engineering, artiﬁcial intelligence, networking, and parallel/distributed computing
+(pp. 185–190). IEEE Computer Society.
+
+Zheng, J., Wu, Q., & Song, W. (2007). An improved particle swarm algorithm for
+solving nonlinear constrained optimization problems. In Third International
+Conference on Natural Computation (ICNC 2007). IEEE Computer Society.
+
+

@@ -1,0 +1,1066 @@
+Improved Set-based Particle Swarm Optimization
+for Portfolio Optimization
+
+Kyle Erwin
+Computer Science Division
+Stellenbosh University
+South Africa
+kyle.erwin24@gmail.com
+
+Andries Engelbrecht
+Department of Industrial Engineering and
+Computer Science Division
+Stellenbosh University
+South Africa
+engel@sun.ac.za
+
+Abstract—Recently, a set-based particle swarm optimization
+algorithm was proposed for portfolio optimization. The algorithm
+used a bi-stage search process that ﬁrst selected assets and then
+determined the weights for said assets. Unlike other approaches
+before it, weight determination was accomplished by the use of a
+nature-inspired algorithm as opposed to quadratic programming.
+The algorithm was shown to be capable of obtaining good-
+quality solutions while being relatively fast. However, there were
+several aspects of the algorithm that could be improved upon,
+namely, convergence, efﬁciency, and in some cases, the ability
+to approximate the known Pareto optimal front. This paper
+suggests and investigates two modiﬁed versions of to the set-
+based algorithm that are shown to yield substantial gains in
+performance. The later, referred to as improved set-based particle
+swarm optimization, was able to ﬁnd portfolios that are more,
+or as proﬁtable as those obtained by the original approach, but
+faster and with lower levels of risk.
+
+Index Terms—Portfolio optimization, swarm optimization, Set-
+
+based particle swarm optimization.
+
+I. INTRODUCTION
+
+Financial portfolios are often constructed under a risk versus
+reward premise. That is, the higher the risk that one is willing
+to take, the more one has to potentially gain. Striking an
+optimal balance between risk and reward is a non-trivial task.
+The complexity of the task further increases as the number
+of assets under consideration increases. Portfolio optimization
+models have been used to assist investors in the identiﬁcation
+is the
+and investment of suitable assets. One such model
+mean-variance model, a portfolio optimization model
+that
+allows investors to optimize a portfolio given a level of risk
+tolerance [1], [2]. The model uses an investment strategy
+known as diversiﬁcation which reduces the overall riskiness
+of a portfolio by selecting fruitful yet unrelated assets [3].
+
+Research in portfolio optimization has shown that many
+algorithms are capable of identifying optimal solutions subject
+to real-world constraints [4], [5]. Moreover, set-based meta-
+heuristics have the ability to ﬁnd good or better solutions by
+redeﬁning portfolio optimization as a set-based optimization
+problem [6]–[8]. Non-set based algorithms attempt to optimize
+the contribution of each asset to a portfolio while considering
+every given asset at once. This causes scalability issues when
+the number of assets increases [8], [9]. Furthermore, the time
+for population-based meta-heuristics to converge on a solution
+
+increases, too. Redeﬁnition of the portfolio optimization prob-
+lem as a set-based optimization problem allows for subsets of
+the search space to be evaluated and aid in the identiﬁcation
+well performing assets.
+
+Although SBPSO was shown to ﬁnd good-quality solutions,
+there are aspects of the proposed approach that can be im-
+proved upon. The time for the PSO to optimize the contribu-
+tion of each asset selected by SBPSO was limited, resulting in
+less ﬁnely tuned portfolios than the GA. SBPSO also wastes
+computational budget trying to optimize a portfolio containing
+a single asset when the contribution weight can only ever
+be one. Assets that were identiﬁed to have a contribution
+weight of zero were not removed from the candidate solution,
+meaning that they were more likely to reappear in future
+position update calculations. Furthermore, the zero-weighted
+assets would affect the algorithm’s ability to converge on
+a single solution. Candidate solutions with different zero-
+weighted assets and the same positively-weighted assets could
+have the same objective function value, and prevent the set-
+swarm from converging on a single set-solution.
+
+This paper proposes several modiﬁcations to SBPSO in an
+attempt to address the above issues. The proposed modiﬁ-
+cations are seen in two variants of SBPSO. The proposed
+improvements are shown to yield considerable performance
+gains over the original SBPSO for portfolio optimization. Par-
+ticularly the second variant, later referred to as the improved
+SBPSO, is capable of identifying portfolios with high-levels
+of return values while being extremely risk-averse.
+
+The remainder of this paper is structured as follows: Back-
+ground information is given in section 2. Then the proposed
+modiﬁcations are discussed in Section 3. Section 4 explains
+the experimental procedure conducted. Section 5 discusses the
+ﬁndings of the paper. This is followed by section 6 which
+concludes the paper and outlines future work.
+
+II. BACKGROUND
+
+This section presents the necessary background for the
+work presented in this paper. Section 2.A discusses portfolio
+optimization. Section 2.B reviews particle swarm optimization.
+Set-based particle swarm optimization and its application to
+portfolio optimization are explained in sections 2.C and 2.D,
+respectively.
+
+A. Portfolio Optimization
+
+The mean–variance portfolio model proposed by Markovits
+is a portfolio optimization model that allows investors to ﬁnd
+an optimal balance between return and risk, given a level of
+risk tolerance [1], [2]. The risk tolerance value, λ, lies in
+the range [0,1]. A variety of efﬁcient portfolios with different
+return and risk characteristics can be identiﬁed by varying λ
+within the speciﬁed range. Risk tolerance values closer to zero
+prioritize return, whereas values that are closer to one increase
+the importance of risk avoidance. For the case that λ is equal
+to zero, return is maximized and risk is ignored. In contrast,
+when λ is equal to one, risk is minimized regardless of return
+values. The model is formulated as follows:
+
+minimize λ¯σ − (1 − λ)R
+
+(1)
+
+where ¯σ is the total risk of the portfolio, and R is the total
+return of the portfolio. Risk is calculated using
+
+¯σ =
+
+n
+(cid:88)
+
+n
+(cid:88)
+
+i=1
+
+j=1
+
+σijwiwj
+
+(2)
+
+where n is the number of assets, wi and wj are the weightings
+of assets i and j, respectively, and σij is the covariance
+between the return of assets i and j. R is calculated using
+
+R =
+
+n
+(cid:88)
+
+i=1
+
+Riwi
+
+(3)
+
+where Ri is the return of asset i.
+
+The mean–variance portfolio model requires that all assets
+in the portfolio be either zero or positively weighted. This
+constraint is formulated as
+
+wi ≥ 0
+
+(4)
+
+Furthermore, the total weight of all assets must be equal to
+one, i.e. the total budget is allocated amongst the positively
+weighted assets. This is referred to as the budget constraint,
+and is formally expressed as
+
+n
+(cid:88)
+
+i=1
+
+wi = 1
+
+as
+
+(5)
+
+B. Particle Swarm Optimization
+
+Particle swarm optimization (PSO) is a meta-heuristic in-
+spired by the ﬂocking behavior of birds [10], [11]. The al-
+gorithm was proposed to solve continuous-optimization prob-
+lems. A particle’s position represents a candidate solution to
+the optimization problem under consideration. Each particle in
+the swarm has a velocity, initially zero, which is used to update
+a particle’s position at each time step. Velocity is inﬂuenced by
+social and cognitive guides, as well as the previous velocity
+of the particle. The social guide is the best-known solution
+in a neighbourhood of particles. Neighbourhoods are formed
+through topologies, such as the star and ring topologies
+[10], [11]. The cognitive guide attracts a particle towards its
+
+personal best solution found thus far. Velocity updates are
+calculated using
+
+(6)
+
+vi(t + 1) = wvi(t) + c1r1,i(t)(yi(t) − xi(t))+
+c2r2,i(t)(ˆyi(t) − xi(t))
+where r1 and r2 are vectors of random values, each sampled
+from a standard uniform distribution in the range [0,1]; c1 and
+c2 are positive constants referred to as the cognitive and social
+acceleration coefﬁcients, respectively; yi is the personal best
+position of particle i and ˆyi is the best position within the
+particle’s neighbourhood. The inertia weight, w, introduced
+by Shi and Eberhart [12], controls how much inﬂuence the
+previous velocity has on the step size. A particle’s position is
+updated using
+
+xi(t + 1) = xi(t) + vi(t + 1)
+
+(7)
+
+C. Set-based Particle Swarm Optimization
+
+Set-based PSO is an algorithm that combines PSO and
+set-theory to ﬁnd solutions to combinatorial optimization
+problems. The algorithm uses sets as means of representing
+candidate solutions, while velocity is represented as a set of
+operator pairs that either add or remove elements. Formally,
+a set-particle’s position is deﬁned as P(U ), where U is the
+universe of all elements with regards to a speciﬁc problem
+domain. An operation pair is denoted as (±, e), where (+, e)
+denotes the addition of element e ∈ U , and (−, e) represents
+the removal of element e. The following set-operators are used
+to implement the velocity and position update equations:
+
+The addition of two velocities, V1 ⊕ V2, is implemented as
+
+the union of the two sets of operation pairs:
+
+⊕ : P({+, −} × U )2 → P({+, −} × U )
+V1 ⊕ V2 = V1 ∪ V2
+The difference between two positions, X1 ⊕ X2, is deﬁned
+as a set of operation pairs that indicate the steps required to
+convert X2 into X1:
+
+(8)
+
+(cid:9) : P(U )2 → P({+, −} × U )
+X1 (cid:9) X2 = ({+} × (X1 \ X2)) ∪ ({−} × (X2 \ X1))
+The multiplication of a velocity by a scalar, is implemented
+
+(9)
+
+η ⊗ : [0, 1] × P({+, −} × U ) → P({+, −} × U )
+
+η ⊗ V = B ⊆ V
+
+(10)
+
+where B is the random selection of (cid:98)η × |V |(cid:99) elements from
+V .
+
+The addition of a velocity and a position is deﬁned as the
+
+application of the velocity function V to the position X:
+
+X (cid:1) V : P(U ) × P({+, −} × U ) → P(U )
+X (cid:1) V = V (X)
+
+(11)
+
+Cognitive, social and X(t) elements are removed from
+
+position X(t) using:
+
+(cid:12)− : [0, |S|] × P(U ) → P({+, −} × U )
+
+β (cid:12)− S = {−} × (
+
+Nβ,S
+|S|
+
+⊗ S)
+
+(12)
+
+where Y (t) and ˆY (t) are the cognitive and social guides,
+respectively, and S is shorthand for X(t) ∪ Y (t) ∪ ˆY (t). Nβ,S
+is deﬁned as
+
+1Iβ =
+
+(cid:40)
+1
+0
+
+if r < β − (cid:98)β(cid:99)
+otherwise
+
+Nβ,X = min {|X|, (cid:98)β(cid:99) + 1Iβ}
+
+(13)
+
+(14)
+
+where β is an element of R+ and r is a uniformly randomly
+sampled value from (0, 1).
+
+Elements outside of X(t) ∩ Y (t) ∩ ˆY (t) are added to X(t)
+
+using:
+
+(cid:12)+ : [0, |A|] × P(U ) → P({+, −} × U )
+
+β (cid:12)+
+
+k A = {+} × k-Tournament Selection(A, Nβ,A)
+
+(15)
+
+where A is shorthand for U (X(t) ∩ Y (t) ∩ ˆY (t)), k is the
+number of individuals, and each tournament consists of Nβ,A
+elements. The element added to X(t) that yields the best
+objective function value is selected as the winner.
+
+The SBPSO velocity update function is then expressed as
+
+Vi(t + 1) = c1r1 ⊗ (Yi(t) (cid:9) Xi(t)) ⊕ c2r2 ⊗ ˆYi(t) (cid:9) Xi(t))
+
+⊕ (c3r3 (cid:12)+
+
+k Ai(t)) ⊕ (c4r4 (cid:12)− Si(t))
+
+(16)
+
+where r1, r2, r3, and r4 are random values, each sampled
+from a standard uniform distribution in the range [0,1], and
+c3 and c4 are positive acceleration constants for the addition
+and removal of elements, respectively. The position update, is
+then the application of the velocity to the position, as shown
+in the following equation:
+
+Xi(t + 1) = Xi (cid:1) Vi(t + 1)
+
+(17)
+
+III. IMPROVED SET-BASED PARTICLE SWARM
+OPTIMIZATION FOR PORTFOLIO OPTIMIZATION
+
+Although SBPSO demonstrated good performance for port-
+folio optimization problems, there were several design ﬂaws.
+These design ﬂaws are discussed in Section 3.A, and proposed
+improvements to overcome them are given in Section 3.B.
+Sections 3.C and 3.D propose modiﬁed versions of SBPSO
+that utilize the suggested improvements.
+
+A. Design Flaws
+
+the weight of an asset
+
+The ﬁrst design ﬂaw is the ﬁxed weight-determination
+budget of 10 iterations. For the case that a set-particle contains
+only one asset, SBPSO would still spend the next 10 iterations
+determining the asset’s weight. However, considering equation
+5,
+in a single-asset portfolio can
+only ever have a value of one. Thus, 10 iterations would
+then be unnecessarily wasted and increase the time to reach
+the stopping condition. Furthermore, 10 iterations are not
+sufﬁcient to ﬁnely tune the weights of a candidate solution.
+After the weight determination, it may be the case that the
+weights of certain assets are zero, meaning that they have no
+impact on the value of a portfolio. Yet, these assets remained
+in the position of a particle, making them likely to re-appear in
+the future. Furthermore, convergence to a single solution will
+not happen as zero-weight assets allows differing set-particles
+to have the same objective function value. For example, if the
+weight determination process for three candidate solutions, {5,
+1, 2}, {5, 3, 4} and {5, 6, 7}, assigns a weight of one to asset
+5, while all other assets have a weight of zero, all candidate
+solutions will have the same objective function value. Lastly,
+the ability of SBPSO to converge on a single solution could
+be improved.
+
+D. Set-based Particle Swarm Optimization for Portfolio Opti-
+mization
+
+B. Suggested Improvements
+
+Erwin and Engelbrecht proposed SBPSO for portfolio opti-
+mization as an efﬁcient algorithm to overcome the stability
+issues of traditional approaches [9]. Traditional approaches
+suffer from deterring performance as the search space in-
+creases [8]. SBPSO required redeﬁnition of the portfolio opti-
+mization problem as a set-based optimization problem where
+assets were ﬁrst selected, and then the corresponding asset
+weights were optimized. Thus, each candidate solution for
+SBPSO represented the search space of the weight optimizer.
+Erwin and Engelbrecht used an inertia-weight PSO as the
+weight optimzer [9], [12]. After each set-particle update, the
+PSO optimizes the mean-variance portfolio model for 10
+iterations using the set-particle’s assets to deﬁne the search
+space. The best objective function value obtained by the PSO
+is then assigned to the set-particle. This process repeats until
+a stopping condition is met. For performance reasons, the (cid:12)+
+was re-implemented as the random selection of Nβ,A elements
+from A. It was shown that the SBPSO scaled well to portfolio
+optimization problems with many assets [9].
+
+The modiﬁcations proposed below work to create a more
+intuitive and problem speciﬁc version of SBPSO for portfolio
+optimization by leveraging the relationship with the weight
+optimizer.
+
+1) Non-wasteful Optimization of Single Asset Portfolios: If
+a set-based particle’s position contains exactly one asset, then
+a contribution weight of one is assigned to that asset and the
+objective function is immediately calculated. Thus, no weight
+determination process is required.
+
+2) Weight Determination Until Convergence:
+
+Instead of
+allocating 10 iterations to the weight optimization process for
+selected assets, this improvement allows the weight optimizer
+to execute until there is no improvement in solution quality.
+Solution quality is measured as the best objective function, and
+if the best objective function does not change value over three
+iterations, the weight optimization process stops. It is expected
+that this will improve the weightings of each asset, and thus,
+improve the proﬁtably of found portfolios while decreasing
+the risk.
+
+3) Removal of Zero-weighted Assets: After the weight
+determination process, assets that are found to have a con-
+tribution weight of exactly zero are removed from the set-
+particle’s position. Thus, set-positions become smaller and
+reduce the dimensionality of future PSO searches. The reduced
+dimensionality means that there is less noise, making it easier
+and faster for the PSO to identify good-quality weights.
+
+4) Dropping the (cid:12)− Operator: The (cid:12)− operator removes
+elements X(t)∪Y (t)∪ ˆY (t) from X(t), however it is possible
+that good-quality assets are removed because of this. By
+excluding (cid:12)− from the velocity update function and using
+improvement 3, assets can then only be removed via the
+weight determination process. This is arguably a more intuitive
+approach to asset removal, because it uses the information
+gained via weight determination to make intelligent decisions.
+5) Fast Converging Velocity Update Function: SBPSO is
+responsible for the ﬁrst stage of the bi-stage search process,
+which is to identify sets of good-quality assets. The minimum
+requirement for an asset to be considered as good-quality
+would be to have a positive weighting. With this in mind,
+SBPSO’s responsibility of good-quality asset identiﬁcation can
+be restated as the responsibility to identify and maintain sets of
+positively-weighted assets. Furthermore, it would be beneﬁcial
+if SBPSO were able to identify sets of positively-weighted
+assets early on to allow more time for the weight determination
+stage. Eliminating acceleration coefﬁcients c1 and c2, as well
+as r1 and r2, would ensure a fast convergence on a set of
+positively-weighted assets, although at a signiﬁcant loss in
+exploration. Despite the loss in exploration, it is believed that
+the extreme focus on the set of positively-weighted assets will
+allow the weight optimizer to obtain better-quality weights.
+Due to the paper length restrictions, the impact of each change
+can not be individually illustrated. The redeﬁned velocity
+function, in conjunction with improvement 4, is
+
+Vi(t + 1) = (Yi(t) (cid:9) Xi(t)) ⊕ ( ˆYi(t) (cid:9) Xi(t))
+
+⊕ (c3r3 (cid:12)+
+
+k Ai(t))
+
+(18)
+
+C. Modiﬁed SBPSO 1
+
+The ﬁrst variant, modiﬁed SBPSO1 (MSBPSO1), uses im-
+provements 1, 2 and 3 which relate to the determination and
+the handling of the asset weights. MSBPSO1 is expected to
+perform as well or, better than SBPSO due to the improved
+weight determination process. MSBPSO1 is also expected to
+be faster than SBPSO, because the objective function value of
+single asset portfolios can be calculated instantly, and due to
+the likelihood of smaller set-particles as a result of the zero-
+weighted asset removal.
+
+D. Modiﬁed SBPSO 2
+
+Modiﬁed SBPSO2 (MSBPSO2), extends MSBPSO1 with
+improvements 4 and 5. Likewise, it is expected to perform
+similar to SBPSO or better. The key difference between
+MSBPSO1 and MSBPSO2, is that MSBPSO2 uses suggested
+improvements that modify the way SBPSO is formulated.
+These modiﬁcations are an attempt to improve solution quality
+
+by using a fast convergence approach that results in more time
+spent optimizing the weights of well-performing assets. MS-
+BPSO2 is, therefore, expected to ﬁnd better quality solutions
+than MSBPSO1.
+
+IV. EMPIRICAL PROCESS
+
+This section describes the empirical process used to assess
+the performance of the proposed SBPSO variants. Section 4.A
+describes the implementation of the algorithms. The bench-
+marks used are then discussed in Section 4.B. The parameter
+conﬁgurations for each benchmark are presented in Section
+4.C. Constraint satisfaction is described in section 4.D. Section
+4.E deﬁnes the performance measures.
+
+A. Implementation
+
+The algorithms were implemented using the Computational
+Intelligence library1, a highly concurrent functional program-
+ming library with composable algorithmic abstractions.
+
+B. Benchmarks
+
+This paper used ﬁve portfolio optimization benchmarks2,
+each containing real-world data from different stock mar-
+kets with varying numbers of assets [13]. The benchmarks,
+summarized in Table I, are used to test the scalability and
+accuracy of SBPSO and the variants’ ability to solve the
+portfolio optimization problem. Each benchmark contains the
+following: the number of assets, the mean return and the
+standard deviation of returns for each asset and the correlation
+value for all possible pairs of assets. The covariance between
+assets i and j is calculated as the product of the standard
+deviation of assets i and j and the correlation value of i
+and j. Each algorithm was tasked with optimizing the mean-
+variance model, equation (1), for 50 evenly-spaced λ values
+in the range [0,1]. One hundred iterations was used for each
+λ value. This process was repeated over 30 independent runs.
+Lastly, a known Pareto optimal front (POF) of 2000 pairs of
+R and ¯σ values was used in the performance measures [13].
+
+Table I: Portfolio optimization benchmarks
+
+Stock Market Region
+
+Number of Assets
+
+Hang Seng
+DAX 100
+FTSE 100
+S&P 100
+Nikkei 225
+
+Hong Kong 31
+85
+Germany
+89
+UK
+98
+USA
+255
+Japan
+
+C. Parameters
+
+The parameters used were those identiﬁed by Erwin and
+Engelbrecht [9], as listed in Table II. Furthermore, each
+algorithm was allocated a swarm size of 20 for both the
+SBPSO and the weight optimizer PSO. Parameters for the PSO
+were w = 0.729844 and c1 = c2 = 1.496180. These parameters
+satisfy stability conditions and guarantee that an equilibrium
+state will be reached [14].
+
+1https://github.com/ciren/cilib
+2http://people.brunel.ac.uk/\mastjjb/jeb/orlib/portinfo.html
+
+Table II: SBPSO parameters for each benchmark
+
+Stock Market
+
+c1
+
+c2
+
+c3
+
+c4
+
+Hang Seng
+DAX 100
+FTSE 100
+S&P 100
+Nikkei 225
+
+0.375000 0.375000 3.312500 4.437500
+0.117188 0.117188 3.488281 2.714844
+0.367188 0.867188 2.363281 3.839844
+0.828125 0.484380 2.960938 2.257813
+0.828125 0.484380 2.960938 2.257813
+
+D. Constraint Satisfaction
+
+To ensure the feasibility of solutions obtained by the inertia
+PSO, the positions are transformed such that any negative
+number is treated as zero, satisfying equation (4). Then, the
+position is normalised to ensure that the constraint of equation
+(5) is met. Thus, the asset weights represent the total value of
+the portfolio invested in a particular asset as a percentage. For
+the case that all asset weights are assigned a weight of zero,
+a sufﬁciently large objective function value is given to deter
+the algorithm from that area of the search space.
+
+E. Performance Measures
+
+This subsection details the measures used to evaluate the
+performance of each algorithm. The results were recorded after
+each iteration and averaged over the 30 independent runs. The
+set-particle with the best objective function value at the end
+of every search process for a given λ was considered the best
+solution, and the return and risk values formed a solution
+on the obtained POF. Thus, each independent run resulted
+in a POF. Any duplicated points on the obtained POF were
+removed, as well as any points that were not present in the true
+POF. The mean and standard deviation for each performance
+measure was recorded and tabulated. Furthermore, to test for
+any meaningful statistical difference between two algorithms,
+one-tailed Mann Whitney U tests with a level of signiﬁcance
+of 95% were used.
+
+1) Portfolio Related Measures: The number of optimal
+portfolios, that is the number of points in the obtained POF,
+was recorded. The return, R and risk, ¯σ, was also recorded.
+2) Closeness and Diversity of the Pareto Optimal Front:
+Generational distance (GD),
+inverted generational distance
+(IGD) and hypervolume (HV) were used to measure an algo-
+rithm’s ability to approximate the true POF. GD is calculated
+as
+
+(cid:113)
+
+(cid:80)|Q|
+
+i=1 di
+|Q|
+
+GD =
+
+2
+
+(19)
+
+where Q is the obtained POF and di is the Euclidean distance
+between the i’th solution in the obtained POF and the nearest
+solution in the true POF, Qtrue [15], [16]. GD is to be
+minimized.
+
+IGD, also to be minimized, measures the diversity of an
+obtained POF with reference to the true POF [17], [18]. IGD
+is calculated using
+
+IGD =
+
+(cid:113)
+
+(cid:80)|Qtrue|
+i=1
+|Qtrue|
+
+2
+
+di
+
+(20)
+
+HV quantiﬁes the volume of the objective space dominated
+by an obtained POF bounded by a reference point [19]. For
+this paper, a reference point of (1.1,1.1) was used. HV, to be
+maximized, is calculated using
+
+HV = volume(∪Vk) ∀qk ∈ Q
+
+(21)
+
+where Vk is the hypercube constructed between the reference
+point for each solution qk ∈ Q.
+
+3) Efﬁciency: The computational time for an algorithm to
+complete the search process for a λ value was recorded. Each
+algorithm was run on an isolated node using the Java virtual
+machine (JVM). Adequate memory was allocated to the JVM
+to avoid too much time spent on garbage collecting.
+
+4) Behaviour: Measuring the behaviour of the algorithms
+was done by tracking the diversity of the set-swarm over time.
+Traditional diversity measures are not applicable for measuring
+the diversity of set-based meta-heuristics, since sets lack
+spatial-structure. Erwin and Engelbrecht [20] found Jaccard
+distance [21], a well establish set-based distance measure, to
+be capable of measuring the diversity of sets. This is done
+by calculating the average Jaccard distance between each set-
+particle. Jaccard distance is deﬁned as
+
+dJ (A, B) = 1 −
+
+A ∩ B
+A ∪ B
+
+V. RESULTS
+
+(22)
+
+Table III shows that the original SBPSO for portfolio opti-
+mization was statistically signiﬁcantly better than both variants
+in the number of solutions obtained, except for the second vari-
+ation for DAX 100. Furthermore, MSBPSO2 was better than
+MSBPSO1 in obtaining solutions for all problems. However,
+the difference in number of solutions between all algorithms is
+small. Likewise, the standard deviations are also similar across
+all algorithms. Although the proﬁtability of solutions are alike,
+the second variant had in general statistically signiﬁcantly
+lower return values. However, MSBPSO2 was statistically
+signiﬁcantly better than the other SBPSO approaches when it
+comes to risk. For example, MSBPSO2 obtained a signiﬁcantly
+lower risk value of 0.028 for Nikkei 225 while MSBPSO1 and
+SBPSO achieved values of 0.0331 and 0.0341, respectively.
+Yet, MSBPSO2 obtained the second best return value for the
+same benchmark. Similarly, MSBPSO2 had the lowest risk
+value for DAX 100, but again the second highest return value.
+The results show that the MSBPSO2 is capable of identifying
+portfolios with good return values while being very risk averse,
+making it a competitive approach. MSBPSO1 in comparison to
+SBPSO, delivered statistically the same performance or better
+than SBPSO with regards to return, while risk was statistically
+the same or worse.
+
+The second proposed variant generally achieved better
+scores for GD and IGD than the other two approaches. Specif-
+ically, MSBPSO2 had statistically signiﬁcantly better GD val-
+ues across all benchmarks. Furthermore, MSBPSO2 obtained
+statistically signiﬁcantly better IGD results than MSBPSO1
+for all problems, except for FTSE 100 for which there was no
+signiﬁcant difference. There was also no signiﬁcant between
+
+Table III: Mean and standard deviations for each performance measure
+
+N
+
+R
+
+¯σ
+
+GD
+
+IGD
+
+HV
+
+Time
+
+Hang Seng SBPSO
+
+¯x 33 0.246909 0.059617 0.000256 0.000227 1.184250 35.576800
+σ 1 0.002645 0.000994 0.000013 0.000009 0.001281
+2.794166
+
+MSBPSO1 ¯x 32 0.247092 0.059962 0.000440 0.000239 1.183873 18.654600
+σ 1 0.004375 0.001815 0.000128 0.000013 0.001584
+5.733683
+
+MSBPSO2 ¯x 31 0.235894 0.055408 0.000196 0.000224 1.182703 31.157200
+σ 1 0.010807 0.004373 0.000007 0.000009 0.001835 13.666657
+
+DAX 100
+
+SBPSO
+
+¯x 37 0.278924 0.031201 0.002149 0.000342 1.192521 108.212000
+σ 5 0.034468 0.005159 0.000442 0.000032 0.003786 10.316822
+
+MSBPSO1 ¯x 41 0.352718 0.039657 0.000421 0.000341 1.197068 28.368600
+σ 1 0.012293 0.001759 0.000157 0.000028 0.001955
+9.726496
+
+MSBPSO2 ¯x 36 0.294633 0.030847 0.000227 0.000309 1.196176 34.217600
+σ 4 0.034154 0.005071 0.000012 0.000016 0.003133 12.914837
+
+FTSE 100 SBPSO
+
+¯x 31 0.201156 0.023065 0.000842 0.000256 1.184925 45.207600
+σ 4 0.022662 0.002604 0.000519 0.000023 0.002618 27.587504
+
+MSBPSO1 ¯x 29 0.191750 0.022122 0.000339 0.000252 1.183886 30.624000
+σ 0 0.001356 0.000163 0.000036 0.000021 0.002595 14.253155
+
+MSBPSO2 ¯x 28 0.189983 0.021683 0.000190 0.000248 1.183798 48.174200
+σ 1 0.003151 0.000537 0.000007 0.000019 0.002940 17.106678
+
+S&P 100
+
+SBPSO
+
+¯x 45 0.335762 0.051973 0.001130 0.000277 1.199537 103.643400
+σ 2 0.015603 0.006917 0.000589 0.000028 0.001457 33.742339
+
+MSBPSO1 ¯x 43 0.337432 0.053741 0.000293 0.000264 1.199042 38.729000
+σ 1 0.002620 0.000840 0.000037 0.000013 0.001198 14.781103
+
+MSBPSO2 ¯x 43 0.329812 0.051114 0.000213 0.000255 1.199283 53.567800
+σ 1 0.008345 0.002285 0.000006 0.000014 0.001532 12.265193
+
+Nikkei 225 SBPSO
+
+¯x 47 0.121780 0.034060 0.001768 0.000310 1.194127 68.029600
+σ 3 0.023018 0.002543 0.000656 0.000060 0.002727 10.543869
+
+MSBPSO1 ¯x 42 0.142131 0.033065 0.000285 0.000237 1.196924 57.087600
+σ 1 0.003892 0.001375 0.000025 0.000010 0.001343
+6.928363
+
+MSBPSO2 ¯x 39 0.126001 0.027986 0.000138 0.000216 1.196186 41.742000
+σ 2 0.009403 0.002980 0.000006 0.000006 0.001894 13.690180
+
+MSBPSO2 and SBPSO for FTSE 100 and Hang Seng, while
+for all other benchmarks MSBPSO2 had statistically signiﬁ-
+cantly better results. The results indicate that MSBPSO2 is an
+effective approach to obtaining a diverse set of solutions that
+are extremely close to the known POF. MSBPSO1 generally
+also obtained superior results than SBPSO with respect to
+GD and IGD,
+just not as frequently as MSBPSO2. The
+original SBPSO for portfolio optimization had larger standard
+deviations for GD and IGD than the two variants for each
+benchmark, while MSBPSO2 had the smallest. Thus, it can
+be said that SBPSO is the least consistent algorithm with
+respect to IGD and GD and MSBPSO2 is extremely consistent
+in its performance. The hypervolume results obtained by all
+algorithms were largely similar, indicating that all approaches
+can approximate the same volume of the known POF.
+
+Both variants were shown to be statistically signiﬁcantly
+faster than SBPSO in obtaining optimal solutions. This is
+due both variants not wasting time on weight determination
+for a solution containing only one asset. Secondly, the re-
+moval of zero-weighted assets from set-positions reduces the
+dimensionality of PSO searches later on, as seen in Figure 1.
+MSBPSO1 is shown to be faster than MSBPSO2, although
+
+not by much. Furthermore, as the asset space increases,
+the difference in time between MSBPSO1 and MSBPSO2
+decreases.
+
+Figure 2 shows the average diversity and personal-best
+diversity for all algorithms for Hang Seng, FTSE 100, and
+Nikkei 225. Personal-best diversity is the diversity of the cog-
+nitive guides. The benchmarks shown represent small, medium
+and large-sized portfolio optimization problems, respectively.
+The diversity and personal-best diversity for SBPSO is very
+similar, but fails to reach convergence, that is to approach
+zero. However, candidate solutions of SBPSO can contain
+common assets with positive weightings and different zero-
+weighted asset, resulting in a misleading sense of diversity.
+On the other hand, MSBPSO2 shows as expected, the fast
+convergence of the swarm with lower values of diversity.
+A small amount of diversity is maintained throughout the
+search as a result of the (cid:12)+ operator. The replacement of
+the (cid:12)− operator in favour of a weight-determination removal
+strategy, with the full inﬂuence of the cognitive and social
+guides, better promotes the convergence of the set-swarm on
+a single solution than the other two approaches. However the
+fast convergence, or premature convergence, of the swarm may
+
+(a) SBPSO
+
+(b) MSBPSO1
+
+(c) MSBPSO2
+
+Figure 1: Average Number of Elements per Set-particle for Hang Seng with λ = 0.98
+
+lead to inadequate exploration of the set-search space. Despite
+the fast convergence, MSBPSO2 obtained very competitive
+results. Thus the fast convergence allows more time for the
+weight determination of good-quality assets.
+
+Although both variants demonstrated many improvements
+over the original SBPSO, all approaches do not make use of
+previously determined weights for future inertia PSO searches.
+The positions for the inertia PSO particles are randomly
+initialised at the start of every weight determination process.
+Thus, assets’ weights have to be re-learnt again. The use
+of previously found weights could lend towards reﬁning the
+weights overtime, and thus improving solution quality, as
+well as reducing the time required to do so. Although, the
+repetitive weight determination process allows for the inertia
+PSO swarms to explore and exploit the same search space.
+Therefore, even if the inertia PSO converges on a local
+optimum, it is still possible that thereafter it is able to reach
+a global optimum. A combination of the two strategies could
+yield better results. Future work will investigate this.
+
+VI. CONCLUSION
+
+This paper presented several improvements to set-based par-
+ticle swarm optimization (SBPSO) for portfolio optimization,
+initially proposed by Erwin and Engelbrecht [9]. The ﬁrst
+improvement was to not waste computational time determining
+the weight for a single-asset portfolio. Secondly, the weight
+optimizer run until no improvement in objective function value
+was seen. Assets that were assigned a weighting of zero were
+removed from a set-particle’s position. The (cid:12)− operator from
+the SBPSO velocity update calculation was removed. Assets
+would then only be removed by the weight determination
+process. Lastly, a fast-convergence velocity update function
+was proposed. These improvements were demonstrated in
+two proposed variants. The ﬁrst variant, modiﬁed SBPSO 1
+(MSBPSO1), consisting of the ﬁrst two improvements, and
+the second variant, modiﬁed SBPSO 2 (MSBPSO2) made use
+of all suggested improvements. Both variants demonstrated
+improved performance over the original SBPSO for portfolio
+optimization. MSBPSO2, however, obtained better quality
+solutions than the other two approaches. Furthermore, the
+convergence of the second variant was shown to be better
+
+than the ﬁrst. The fast convergence of the set-swarm meant
+more time could be allocated to the weight determination of
+good-quality assets. MSBPSO2 was also shown to produce
+comparably high levels of return while having the lowest levels
+of risk. Based on the substantial gains in performance, it would
+then be appropriate to refer to MSBPSO2 as an improved
+SBPSO. Future work will explore strategies for maintaining
+and sharing good quality weights between weight optimization
+searches. Futhermore, alternative weight optimizers, and an
+adaption to multi-objective portfolio optimization will also be
+investigated.
+
+ACKNOWLEDGEMENTS
+
+The authors acknowledge the Centre for High Performance
+Computing (CHPC), South Africa, for providing computa-
+tional resources to this research project.
+
+REFERENCES
+
+[1] H. Markowitz, “Portfolio selection,” The Journal of Finance, vol. 7,
+
+no. 1, pp. 77–91, 1952.
+
+[2] A. Stuart and H. M. Markowitz, “Portfolio selection: Efﬁcient diversi-
+ﬁcation of investments,” A Quarterly Journal of Operations Research,
+vol. 10, no. 4, p. 253, 1959.
+
+[3] B. Graham, The Intelligent Investor, Rev. Ed. HarperCollins e-books,
+
+2009.
+
+[4] O. Ertenlice and C. B. Kalayci, “A survey of swarm intelligence
+for portfolio optimization: Algorithms and applications,” Swarm and
+Evolutionary Computation, vol. 39, pp. 36 – 52, 2018.
+
+[5] C. B. Kalayci, O. Ertenlice, and M. A. Akbay, “A comprehensive review
+of deterministic models and applications for mean-variance portfolio
+optimization,” Expert Systems with Applications, vol. 125, pp. 345 –
+368, 2019.
+
+[6] R. Moral-Escudero, R. Ruiz-Torrubiano, and A. Suarez, “Selection of
+optimal investment portfolios with cardinality constraints,” in 2006 IEEE
+International Conference on Evolutionary Computation, Jul. 2006, pp.
+2382–2388.
+
+[7] R. Ruiz-Torrubiano and A. Suarez, “Hybrid approaches and dimension-
+ality reduction for portfolio selection with cardinality constraints,” IEEE
+Computational Intelligence Magazine, vol. 5, no. 2, pp. 92–107, May
+2010.
+
+[8] M. Woodside-Oriakhi, C. Lucas, and J. Beasley, “Heuristic algorithms
+for the cardinality constrained efﬁcient frontier,” European Journal of
+Operational Research, vol. 213, no. 3, pp. 538–550, 2011.
+
+[9] K. Erwin and A. Engelbrecht, “Set-based particle swarm optimization for
+portfolio optimization,” in Swarm Intelligence. Springer International
+Publishing, 2020.
+
+[10] R. Eberhart and J. Kennedy, “A new optimizer using particle swarm
+theory,” in MHS’95. Proceedings of the Sixth International Symposium
+on Micro Machine and Human Science, Oct. 1995, pp. 39–43.
+
+(a) SBPSO
+
+(b) MSBPSO1
+
+(c) MSBPSO2
+
+(d) SBPSO
+
+(e) MSBPSO1
+
+(f) MSBPSO2
+
+(g) SBPSO
+
+(h) MSBPSO1
+
+(i) MSBPSO2
+
+Figure 2: Average Set-diversity of Set-particles’ Positions (Blue Line) and Personal-best Positions (Orange Line) for Hang
+Seng (First Row), FTSE 100 (Second Row), and Nikkei 225 (Third Row)
+
+[18] S.-J. Tsai, T.-Y. Sun, C.-C. Liu, S.-T. Hsieh, W.-C. Wu, and S.-Y.
+Chiu, “An improved multi-objective particle swarm optimizer for multi-
+objective problems,” Expert Systems with Applications, vol. 37, no. 8,
+pp. 5872–5886, 2010.
+
+[19] E. Zitzler, L. Thiele, M. Laumanns, C. M. Fonseca, and V. G. da
+Fonseca, “Performance assessment of multiobjective optimizers: an
+analysis and review,” IEEE Transactions on Evolutionary Computation,
+vol. 7, no. 2, pp. 117–132, Apr. 2003.
+
+[20] K. Erwin and A. Engelbrecht, “Diversity measures for set-based meta-
+
+heuristics,” in Soft Computing Machine Intelligence, 2020.
+
+[21] P. JACCARD, “Etude comparative de la distribution ﬂorale dans une
+portion des alpes et des jura,” Bull Soc Vaudoise Sci Nat, vol. 37, pp.
+547–579, 1901.
+
+[11] A. Engelbrecht, Computational Intelligence - An Introduction (2. ed.).
+
+Wiley, 2007.
+
+[12] Y. Shi and R. Eberhart, “A modiﬁed particle swarm optimizer,” in
+the IEEE International Conference on Evolutionary
+Proceedings of
+Computation. Washington, DC, USA: IEEE Computer Society, May
+1998, pp. 69–73.
+
+[13] T. Chang, N. Meade, J. Beasley, and Y. Sharaiha, “Heuristics for
+cardinality constrained portfolio optimisation,” Computers & Operations
+Research, vol. 27, no. 13, pp. 1271–1302, 2000.
+
+[14] F. van den Bergh, “An analysis of particle swarm optimizers,” Ph.D.
+
+dissertation, University of Pretoria, 2007.
+
+[15] D. A. Van Veldhuizen and G. B. Lamont, “On measuring multiobjec-
+tive evolutionary algorithm performance,” in Proceedings of the 2000
+Congress on Evolutionary Computation. CEC00 (Cat. No.00TH8512),
+vol. 1, Jul. 2000, pp. 204–211 vol.1.
+
+[16] D. A. V. Veldhuizen and G. B. Lamont, “Multiobjective evolutionary
+algorithm research: A history and analysis,” Department of Electrical
+and Computer Engineering. Graduate School of Engineering, Air Force
+Inst Technol, Wright Patterson, Tech. Rep. TR-98-03, Tech. Rep, 1998.
+[17] C. A. Coello Coello and M. Reyes Sierra, “A study of the paral-
+lelization of a coevolutionary multi-objective evolutionary algorithm,” in
+MICAI 2004: Advances in Artiﬁcial Intelligence, R. Monroy, G. Arroyo-
+Figueroa, L. E. Sucar, and H. Sossa, Eds. Berlin, Heidelberg: Springer
+Berlin Heidelberg, 2004, pp. 688–697.
+
+
