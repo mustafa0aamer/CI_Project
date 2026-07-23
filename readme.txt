@@ -1,5 +1,3 @@
-
-
 ### 1. The Best 3 Papers to Summarize (Requirement A)
 If you are required to summarize exactly 3 papers, these are the best choices because they perfectly cover the complex mathematical modeling, the PSO algorithm, and the constraint-handling techniques you need to document:
 
